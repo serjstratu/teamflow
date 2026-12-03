@@ -5,188 +5,33 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0a0e5a10-fc04-43de-9335-535e5ee9ff98" name="Changes" comment="chore: config db &amp; prisma">
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/agent-safety.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/complete.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/db-execute.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/db-pull.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/db-push.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/db-seed.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/debug.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/dev.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/format.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/generate.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/init.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/mcp.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/migrate-deploy.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/migrate-dev.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/migrate-diff.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/migrate-reset.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/migrate-resolve.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/migrate-status.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/studio.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-cli/references/validate.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-client-api/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-client-api/references/client-methods.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-client-api/references/constructor.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-client-api/references/filters.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-client-api/references/model-queries.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-client-api/references/query-options.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-client-api/references/raw-queries.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-client-api/references/relations.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-client-api/references/transactions.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/app-composer-setup.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/app-framework-builds.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/automation-create-prisma.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/automation-rest-api.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/cli-command-map.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/debug-deploy-failures.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/deploy-cli-and-ci.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/deploy-existing-app.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/deploy-on-push.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/ops-services-and-config.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-compute/references/runtime-requirements.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-database-setup/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-driver-adapter-implementation/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-mongodb-upgrade/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-mongodb-upgrade/references/client-api-mapping.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-mongodb-upgrade/references/decision-stay-or-migrate.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-mongodb-upgrade/references/migrations-mapping.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-mongodb-upgrade/references/schema-contract-mapping.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-mongodb-upgrade/references/verify-cutover-checklist.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-orm-setup/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-orm-setup/references/v6-mongodb.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-orm-setup/references/v7-client-setup.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-orm-setup/references/v7-cockroachdb.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-orm-setup/references/v7-mysql.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-orm-setup/references/v7-postgresql.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-orm-setup/references/v7-prisma-postgres.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-orm-setup/references/v7-sqlite.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-orm-setup/references/v7-sqlserver.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-postgres-setup/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-postgres-setup/references/operations.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-postgres-setup/references/provisioning.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-postgres-setup/references/vercel-marketplace.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-postgres-upgrade/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-postgres-upgrade/references/adopt-schema-and-migrations.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-postgres-upgrade/references/client-api-mapping.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-postgres-upgrade/references/verify-upgrade-checklist.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-postgres/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-upgrade-v7/SKILL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-upgrade-v7/references/accelerate-users.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-upgrade-v7/references/driver-adapters.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-upgrade-v7/references/env-variables.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-upgrade-v7/references/esm-support.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-upgrade-v7/references/prisma-config.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-upgrade-v7/references/removed-features.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.agents/skills/prisma-upgrade-v7/references/schema-changes.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-cli" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-client-api" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-compute" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-database-setup" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-driver-adapter-implementation" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-mongodb-upgrade" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-orm-setup" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-postgres" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-postgres-setup" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-postgres-upgrade" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.claude/skills/prisma-upgrade-v7" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-cli" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-client-api" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-compute" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-database-setup" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-driver-adapter-implementation" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-mongodb-upgrade" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-orm-setup" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-postgres" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-postgres-setup" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-postgres-upgrade" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/.windsurf/skills/prisma-upgrade-v7" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/prisma/migrations/20261201213031_create_user/migration.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/prisma/migrations/migration_lock.toml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/prisma/schema.prisma" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/prisma7.config.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/skills-lock.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/src/prisma/prisma.module.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/apps/api/src/prisma/prisma.service.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compose.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/apps/api/prisma/migrations/20261202000000_add_usernames_and_roles/migration.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/apps/api/prisma/seed.mjs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/apps/api/src/auth/auth.controller.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/apps/api/src/auth/auth.module.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/apps/api/src/auth/auth.service.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/apps/api/src/auth/auth.types.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/dist/app.controller.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/app.controller.d.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/api/dist/app.controller.js" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/app.controller.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/api/dist/app.controller.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/app.controller.js.map" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/api/dist/app.module.js" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/app.module.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/api/dist/app.module.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/app.module.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/dist/app.service.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/app.service.d.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/dist/app.service.js" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/app.service.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/dist/app.service.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/app.service.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/dist/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/dist/main.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/dist/main.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/node_modules/vite" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/api/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/api/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/prisma/schema.prisma" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/api/prisma7.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/prisma7.config.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/api/src/app.controller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/src/app.controller.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/api/src/app.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/src/app.module.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/src/app.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/src/app.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/api/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/src/main.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/api/tsconfig.build.tsbuildinfo" beforeDir="false" afterPath="$PROJECT_DIR$/apps/api/tsconfig.build.tsbuildinfo" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/web/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/apps/web/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/web/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/apps/web/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/web/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/apps/web/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/web/src/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/apps/web/src/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/web/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/apps/web/vite.config.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/node_modules/.modules.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.modules.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/node_modules/.package-map.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.package-map.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/node_modules/.pnpm-workspace-state-v1.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm-workspace-state-v1.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@0.4.17_srvx@1.0.8__devframe@1.4.0/node_modules/@devframes/hub/node_modules/.bin/devframe" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@0.4.17_srvx@1.0.8__devframe@1.4.0/node_modules/@devframes/hub/node_modules/.bin/devframe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@0.4.17_srvx@1.0.8__devframe@1.4.0/node_modules/@devframes/hub/node_modules/.bin/h3" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@0.4.17_srvx@1.0.8__devframe@1.4.0/node_modules/@devframes/hub/node_modules/.bin/h3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+json-render@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@0.4._46a57b7ecaba459d24af2012c820a04a/node_modules/@devframes/json-render/node_modules/.bin/devframe" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+json-render@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@0.4._46a57b7ecaba459d24af2012c820a04a/node_modules/@devframes/json-render/node_modules/.bin/devframe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-inspect@1.4.0_devframe@1.4.0_vite@8.4.0/node_modules/@devframes/plugin-inspect/node_modules/.bin/devframe" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-inspect@1.4.0_devframe@1.4.0_vite@8.4.0/node_modules/@devframes/plugin-inspect/node_modules/.bin/devframe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-inspect@1.4.0_devframe@1.4.0_vite@8.4.0/node_modules/@devframes/plugin-inspect/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-inspect@1.4.0_devframe@1.4.0_vite@8.4.0/node_modules/@devframes/plugin-inspect/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-inspect@1.4.0_devframe@1.4.0_vite@8.4.0/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-inspect@1.4.0_devframe@1.4.0_vite@8.4.0/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-messages@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@_a237f93cc628b11212d6320b56858438/node_modules/@devframes/plugin-messages/node_modules/.bin/devframe" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-messages@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@_a237f93cc628b11212d6320b56858438/node_modules/@devframes/plugin-messages/node_modules/.bin/devframe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-messages@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@_a237f93cc628b11212d6320b56858438/node_modules/@devframes/plugin-messages/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-messages@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@_a237f93cc628b11212d6320b56858438/node_modules/@devframes/plugin-messages/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-messages@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@_a237f93cc628b11212d6320b56858438/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-messages@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1.4.0_crossws@_a237f93cc628b11212d6320b56858438/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-terminals@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devfram_d63f6e0ac072807c26555170a0f8c70d/node_modules/@devframes/plugin-terminals/node_modules/.bin/devframe" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-terminals@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devfram_d63f6e0ac072807c26555170a0f8c70d/node_modules/@devframes/plugin-terminals/node_modules/.bin/devframe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-terminals@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devfram_d63f6e0ac072807c26555170a0f8c70d/node_modules/@devframes/plugin-terminals/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-terminals@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devfram_d63f6e0ac072807c26555170a0f8c70d/node_modules/@devframes/plugin-terminals/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-terminals@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devfram_d63f6e0ac072807c26555170a0f8c70d/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+plugin-terminals@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devfram_d63f6e0ac072807c26555170a0f8c70d/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+vite@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1_9d9a5535a795a58109729503423ee4a8/node_modules/@devframes/vite/node_modules/.bin/devframe" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+vite@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1_9d9a5535a795a58109729503423ee4a8/node_modules/@devframes/vite/node_modules/.bin/devframe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+vite@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1_9d9a5535a795a58109729503423ee4a8/node_modules/@devframes/vite/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+vite@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1_9d9a5535a795a58109729503423ee4a8/node_modules/@devframes/vite/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+vite@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1_9d9a5535a795a58109729503423ee4a8/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@devframes+vite@1.4.0_@devframes+hub-ui@1.4.0_@devframes+hub@1.4.0_@devframes+agentic@1_9d9a5535a795a58109729503423ee4a8/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@nestjs+schematics@12.0.17_chokidar@5.0.0_prettier@3.10.1_typescript@6.0.3/node_modules/@nestjs/schematics/node_modules/.bin/prettier" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@nestjs+schematics@12.0.17_chokidar@5.0.0_prettier@3.10.1_typescript@6.0.3/node_modules/@nestjs/schematics/node_modules/.bin/prettier" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@nestjs+schematics@12.0.17_chokidar@5.0.0_prettier@3.10.1_typescript@6.0.3/node_modules/@nestjs/schematics/node_modules/.bin/tsc" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@nestjs+schematics@12.0.17_chokidar@5.0.0_prettier@3.10.1_typescript@6.0.3/node_modules/@nestjs/schematics/node_modules/.bin/tsc" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@nestjs+schematics@12.0.17_chokidar@5.0.0_prettier@3.10.1_typescript@6.0.3/node_modules/@nestjs/schematics/node_modules/.bin/tsserver" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@nestjs+schematics@12.0.17_chokidar@5.0.0_prettier@3.10.1_typescript@6.0.3/node_modules/@nestjs/schematics/node_modules/.bin/tsserver" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@types+connect@3.4.38/node_modules/@types/node" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@types+connect@3.4.38/node_modules/@types/node" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@types+send@1.2.1/node_modules/@types/node" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@types+send@1.2.1/node_modules/@types/node" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-kit@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/@vitejs/devtools-kit/node_modules/.bin/devframe" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-kit@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/@vitejs/devtools-kit/node_modules/.bin/devframe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-kit@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/@vitejs/devtools-kit/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-kit@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/@vitejs/devtools-kit/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-kit@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-kit@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-vite@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/@vitejs/devtools-vite/node_modules/.bin/envinfo" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-vite@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/@vitejs/devtools-vite/node_modules/.bin/envinfo" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-vite@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/@vitejs/devtools-vite/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-vite@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/@vitejs/devtools-vite/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-vite@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools-vite@0.8.3_@devframes+agentic@1.4.0_cac@7.1.1_crossws@0.4.17_srvx@1.0.8__srvx@1.0.8_vite@8.4.0/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/devframe" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/devframe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/devframe-inspect" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/devframe-inspect" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/devframe-messages" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/devframe-messages" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/devframe-terminals" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/devframe-terminals" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/h3" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/h3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/@vitejs/devtools/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+devtools@0.8.3_@vitejs+devtools-rolldown@0.8.3_@vitejs+devtools-vite@0.8.3_cros_d7c683a26686853675d407ad4636f0c7/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+plugin-react@6.3.0_vite@8.4.0/node_modules/@vitejs/plugin-react/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+plugin-react@6.3.0_vite@8.4.0/node_modules/@vitejs/plugin-react/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+plugin-react@6.3.0_vite@8.4.0/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitejs+plugin-react@6.3.0_vite@8.4.0/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitest+mocker@4.1.12_vite@8.4.0/node_modules/@vitest/mocker/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitest+mocker@4.1.12_vite@8.4.0/node_modules/@vitest/mocker/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/@vitest+mocker@4.1.12_vite@8.4.0/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/@vitest+mocker@4.1.12_vite@8.4.0/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/crossws@0.4.17_srvx@1.0.8/node_modules/crossws/node_modules/.bin/srvx" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/crossws@0.4.17_srvx@1.0.8/node_modules/crossws/node_modules/.bin/srvx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/devframe@1.4.0_@devframes+agentic@1.4.0_cac@7.1.1_srvx@1.0.8/node_modules/devframe/node_modules/.bin/h3" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/devframe@1.4.0_@devframes+agentic@1.4.0_cac@7.1.1_srvx@1.0.8/node_modules/devframe/node_modules/.bin/h3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/h3@2.0.8_crossws@0.4.17_srvx@1.0.8_/node_modules/h3/node_modules/.bin/srvx" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/h3@2.0.8_crossws@0.4.17_srvx@1.0.8_/node_modules/h3/node_modules/.bin/srvx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/lock.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/lock.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/confbox" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/confbox" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/std-env" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/std-env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/typescript" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/typescript" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/oxlint@1.96.0_oxlint-tsgolint@7.0.2009/node_modules/oxlint/node_modules/.bin/tsgolint" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/oxlint@1.96.0_oxlint-tsgolint@7.0.2009/node_modules/oxlint/node_modules/.bin/tsgolint" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/vitest@4.1.12_@types+node@24.19.4_@vitest+coverage-v8@4.1.12_vite@8.4.0/node_modules/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/vitest@4.1.12_@types+node@24.19.4_@vitest+coverage-v8@4.1.12_vite@8.4.0/node_modules/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/vitest@4.1.12_@types+node@24.19.4_@vitest+coverage-v8@4.1.12_vite@8.4.0/node_modules/vitest/node_modules/.bin/vite" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/vitest@4.1.12_@types+node@24.19.4_@vitest+coverage-v8@4.1.12_vite@8.4.0/node_modules/vitest/node_modules/.bin/vite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.pnpm/vitest@4.1.12_@types+node@24.19.4_@vitest+coverage-v8@4.1.12_vite@8.4.0/node_modules/vitest/node_modules/.bin/why-is-node-running" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.pnpm/vitest@4.1.12_@types+node@24.19.4_@vitest+coverage-v8@4.1.12_vite@8.4.0/node_modules/vitest/node_modules/.bin/why-is-node-running" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pnpm-lock.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pnpm-lock.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pnpm-workspace.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pnpm-workspace.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -278,9 +123,27 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.api &gt; start:dev.executor&quot;: &quot;Run&quot;,
     &quot;ts.external.directory.path&quot;: &quot;/Users/sserj/Library/Caches/JetBrains/WebStorm2026.3/ts-go-native-preview/v7.1.0-dev.jetbrains.20261006.2/node_modules/@typescript/typescript-darwin-arm64/lib&quot;
   }
 }</component>
+  <component name="RunManager">
+    <configuration name="api &gt; start:dev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/apps/api/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start:dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="npm.api &gt; start:dev" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -297,7 +160,8 @@
       <updated>1796158223924</updated>
       <workItem from="1796158224953" duration="943000" />
       <workItem from="1796159194868" duration="2852000" />
-      <workItem from="1796162084196" duration="167000" />
+      <workItem from="1796162084196" duration="1440000" />
+      <workItem from="1796248033598" duration="2735000" />
     </task>
     <task id="LOCAL-00001" summary="chore: git ignore">
       <option name="closed" value="true" />
@@ -307,7 +171,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796159255902</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="chore: config db &amp; prisma">
+      <option name="closed" value="true" />
+      <created>1796162410931</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796162410931</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

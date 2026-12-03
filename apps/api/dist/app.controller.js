@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { Controller, Get } from '@nestjs/common';
+import { Public } from '@nestjs/authentication';
 import { AppService } from './app.service.js';
 let AppController = class AppController {
     appService;
@@ -34,6 +35,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], AppController.prototype, "getDatabaseHealth", null);
 AppController = __decorate([
+    Public(),
     Controller(),
     __metadata("design:paramtypes", [AppService])
 ], AppController);
