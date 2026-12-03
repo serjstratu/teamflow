@@ -10,6 +10,7 @@ const demoPassword = '123456';
 
 const demoUsers = [
   { username: 'serj', email: 'serj@teamflow.local', firstName: 'Serj', lastName: 'Admin', role: 'ADMIN' },
+  {username: 'test-user', email: 'test@teamflow.local', firstName: 'Test', lastName: 'User', role: 'USER',},
   { username: 'alex', email: 'alex@teamflow.local', firstName: 'Alex', lastName: 'Morgan' },
   { username: 'maria', email: 'maria@teamflow.local', firstName: 'Maria', lastName: 'Popescu' },
   { username: 'daniel', email: 'daniel@teamflow.local', firstName: 'Daniel', lastName: 'Rusu' },
