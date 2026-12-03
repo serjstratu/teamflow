@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "pnpm --parallel --filter api --filter web run dev",
     "build": "pnpm -r build",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:report": "playwright show-report"
   },
   "devEngines": {
     "packageManager": {
@@ -14,5 +17,8 @@
       "version": "^11.17.0",
       "onFail": "download"
     }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
   }
 }
