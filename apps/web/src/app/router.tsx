@@ -2,12 +2,12 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { ProtectedRoute } from '../features/auth/components/ProtectedRoute'
 import { PublicRoute } from '../features/auth/components/PublicRoute'
 import { DashboardLayout } from '../layouts/DashboardLayout'
-import { DashboardPage } from '../pages/DashboardPage'
+import { DashboardPage } from '../pages/Dashboard/DashboardPage.tsx'
 import { LoginPage } from '../pages/Login/LoginPage.tsx'
 import { ProjectsPage } from '../pages/ProjectsPage'
 import { SettingsPage } from '../pages/SettingsPage'
 import { TasksPage } from '../pages/TasksPage'
-import { TeamPage } from '../pages/TeamPage'
+import { TeamPage } from '../pages/Team/TeamPage.tsx'
 
 export const router = createBrowserRouter([
     {

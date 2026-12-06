@@ -1,52 +1,22 @@
+.dashboard-layout {
+    min-height: 100vh;
+    display: flex;
+    background: #f8f8fc;
+}
+
 .sidebar {
+    width: 240px;
+    flex: 0 0 240px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    padding: 28px 20px 20px;
+    border-right: 1px solid #e9e8f0;
+    background: #fff;
 }
 
-.sidebar-footer {
-    margin-top: auto;
-    padding-top: 20px;
-    border-top: 1px solid #e9e8f0;
-}
-
-.user-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 14px;
-}
-
-.user-info strong {
-    color: #29283e;
-    font-size: 13px;
-}
-
-.user-info span {
-    color: #88879a;
-    font-size: 12px;
-}
-
-.sidebar-footer button {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #e3e1ec;
-    border-radius: 8px;
-    background: white;
-    color: #4b4960;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.sidebar-footer button:hover {
-    background: #faf9ff;
-}
-
-.sidebar-footer button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-}
-
-.sidebar-footer p {
-    color: #c04444;
-    font-size: 12px;
+.dashboard-content {
+    min-width: 0;
+    flex: 1;
+    padding: 32px;
 }
