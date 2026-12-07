@@ -1,3 +1,4 @@
+
 .dashboard-header {
     display: flex;
     flex-direction: column;
@@ -7,7 +8,7 @@
 .dashboard-header h2 {
     margin: 0;
     padding: 8px 4px;
-    color: #25243b;
+    color: var(--color-text);
     font-size: 23px;
     font-weight: 750;
     letter-spacing: -0.9px;
@@ -22,9 +23,10 @@
 .nav-link {
     display: flex;
     align-items: center;
+    gap: 12px;
     padding: 11px 13px;
     border-radius: 9px;
-    color: #77758b;
+    color: var(--color-text-secondary);
     font-size: 13px;
     font-weight: 550;
     text-decoration: none;
@@ -33,13 +35,17 @@
             background 150ms ease;
 }
 
+.nav-link svg {
+    flex-shrink: 0;
+}
+
 .nav-link:hover {
-    color: #5d4fd2;
-    background: #f5f3ff;
+    color: var(--color-primary);
+    background: var(--color-primary-subtle);
 }
 
 .nav-link.active {
-    color: #5d4fd2;
-    background: #efedff;
+    color: var(--color-primary);
+    background: var(--color-primary-light);
     font-weight: 650;
 }

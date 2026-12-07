@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import {useAuth} from "../../features/auth/hooks/useAuth.ts";
+import { useAuth } from "../../features/auth/hooks/useAuth.ts";
+import { LogOut } from 'lucide-react'
 import './Footer.css'
 
 
@@ -43,6 +44,7 @@ export function Footer() {
                 onClick={handleLogout}
                 disabled={isLoggingOut}
             >
+                <LogOut size={16} />
                 {isLoggingOut ? 'Signing out...' : 'Sign out'}
             </button>
         </footer>

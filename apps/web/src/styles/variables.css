@@ -1,0 +1,46 @@
+
+:root {
+    /* Brand */
+    --color-primary: #168F78;
+    --color-primary-hover: #117762;
+    --color-primary-active: #0D6654;
+    --color-primary-light: #E8F5F1;
+    --color-primary-subtle: #F2F9F6;
+
+    /* Backgrounds */
+    --color-background: #F6F8F7;
+    --color-surface: #FFFFFF;
+    --color-surface-muted: #F1F4F2;
+
+    /* Text */
+    --color-text: #25332F;
+    --color-text-secondary: #718079;
+    --color-text-muted: #9AA69F;
+
+    /* Borders */
+    --color-border: #E3EAE6;
+    --color-border-strong: #D3DED8;
+
+    /* Status */
+    --color-success: #27865B;
+    --color-success-light: #EAF6EF;
+
+    --color-warning: #D69A32;
+    --color-warning-light: #FFF6E5;
+
+    --color-danger: #D34F4F;
+    --color-danger-light: #FCEEEE;
+
+    --color-info: #4289A8;
+    --color-info-light: #EAF4F8;
+
+    /* Effects */
+    --shadow-card: 0 4px 18px rgba(35, 65, 52, 0.05);
+    --shadow-card-hover: 0 8px 24px rgba(35, 65, 52, 0.09);
+
+    /* Layout */
+    --sidebar-width: 250px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+}
