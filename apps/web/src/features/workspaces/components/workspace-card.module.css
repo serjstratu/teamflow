@@ -1,0 +1,88 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 180px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e7ece9;
+    border-radius: 12px;
+    text-decoration: none;
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            transform 0.2s ease;
+}
+
+.card:hover {
+    border-color: #176b45;
+    box-shadow: 0 8px 24px rgb(23 107 69 / 8%);
+    transform: translateY(-2px);
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #eaf4ee;
+    color: #176b45;
+}
+
+.arrow {
+    color: #a0aaa4;
+    transition: transform 0.2s ease;
+}
+
+.card:hover .arrow {
+    color: #176b45;
+    transform: translate(2px, -2px);
+}
+
+.content h3 {
+    margin: 0 0 7px;
+    color: #172b24;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.date {
+    color: #89948e;
+    font-size: 12px;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+}
+
+.role {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.owner {
+    background: #eaf4ee;
+    color: #176b45;
+}
+
+.admin {
+    background: #edf2fa;
+    color: #365d91;
+}
+
+.member {
+    background: #f0f1f2;
+    color: #606a65;
+}

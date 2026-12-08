@@ -1,0 +1,67 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 32px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header h1 {
+    margin: 0;
+    color: #172b24;
+    font-size: 28px;
+    font-weight: 650;
+}
+
+.header p {
+    margin: 8px 0 0;
+    color: #77847e;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.state,
+.empty,
+.error {
+    padding: 48px 24px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e7ece9;
+    border-radius: 12px;
+    color: #77847e;
+}
+
+.empty h2 {
+    margin: 0 0 8px;
+    color: #172b24;
+    font-size: 20px;
+}
+
+.empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.error {
+    color: #b42318;
+}
+
+.error button {
+    margin-top: 12px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 7px;
+    background: #176b45;
+    color: white;
+    cursor: pointer;
+}

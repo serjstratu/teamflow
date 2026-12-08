@@ -1,9 +1,9 @@
-
 import { NavLink } from 'react-router-dom'
 import {
     LayoutDashboard,
     CheckSquare,
     FolderKanban,
+    Layers,
     Users,
     Settings,
 } from 'lucide-react'
@@ -29,6 +29,11 @@ const navigation = [
         label: 'Team',
         path: '/team',
         icon: Users,
+    },
+    {
+        label: 'Workspaces',
+        path: '/workspaces',
+        icon: Layers,
     },
     {
         label: 'Settings',
