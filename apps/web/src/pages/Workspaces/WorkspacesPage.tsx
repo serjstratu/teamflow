@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
-import { getWorkspaces } from '../../features/workspaces/services/workspaces.service'
-import type { WorkspaceListItem } from '../../features/workspaces/types/workspace.types'
+import { useCallback, useEffect, useState } from 'react'
+import { Building2, FolderKanban } from 'lucide-react'
 
 import { WorkspaceCard } from '../../features/workspaces/components/WorkspaceCard'
+import { getWorkspaces } from '../../features/workspaces/services/workspaces.service'
+import type { WorkspaceListItem } from '../../features/workspaces/types/workspace.types'
 
 import styles from './workspaces-page.module.css'
 
@@ -10,81 +11,70 @@ export function WorkspacesPage() {
     const [workspaces, setWorkspaces] = useState<WorkspaceListItem[]>([])
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
+    const [reloadKey, setReloadKey] = useState(0)
 
-    useEffect(() => {
-        let active = true
-
-        getWorkspaces()
-            .then(({ workspaces }) => {
-                if (active) {
-                    setWorkspaces(workspaces)
-                }
-            })
-            .catch((error: unknown) => {
-                if (active) {
-                    setError(
-                        error instanceof Error
-                            ? error.message
-                            : 'Something went wrong.',
-                    )
-                }
-            })
-            .finally(() => {
-                if (active) {
-                    setIsLoading(false)
-                }
-            })
-
-        return () => {
-            active = false
+    const loadWorkspaces = useCallback(async () => {
+        try {
+            setIsLoading(true)
+            setError(null)
+            const response = await getWorkspaces()
+            setWorkspaces(response.workspaces)
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : 'Unable to load workspaces. Please try again.',
+            )
+        } finally {
+            setIsLoading(false)
         }
     }, [])
 
+    useEffect(() => {
+        void loadWorkspaces()
+    }, [loadWorkspaces, reloadKey])
+
     return (
         <main className={styles.page}>
-            <div className={styles.header}>
+            <header className={styles.header}>
                 <div>
+                    <span className={styles.eyebrow}>YOUR TEAM SPACES</span>
                     <h1>Workspaces</h1>
-                    <p>Manage your workspaces and teams.</p>
+                    <p>All the workspaces you can access in one place.</p>
                 </div>
-            </div>
+            </header>
 
-            {isLoading && (
-                <div className={styles.state}>
-                    Loading workspaces...
+            {isLoading ? (
+                <div className={styles.state} role="status">
+                    Loading your workspaces...
                 </div>
-            )}
-
-            {!isLoading && error && (
-                <div className={styles.error}>
+            ) : error ? (
+                <div className={styles.error} role="alert">
                     <p>{error}</p>
-                    <button
-                        type="button"
-                        onClick={() => window.location.reload()}
-                    >
+                    <button type="button" onClick={() => setReloadKey((key) => key + 1)}>
                         Try again
                     </button>
                 </div>
-            )}
-
-            {!isLoading && !error && workspaces.length === 0 && (
-                <div className={styles.empty}>
+            ) : workspaces.length === 0 ? (
+                <section className={styles.empty}>
+                    <div className={styles.emptyIcon}>
+                        <Building2 size={23} />
+                    </div>
                     <h2>No workspaces yet</h2>
-                    <p>
-                        You don't belong to any workspaces yet.
-                        Create one to get started.
-                    </p>
-                </div>
+                    <p>Workspaces you create or join will appear here.</p>
+                </section>
+            ) : (
+                <section className={styles.grid} aria-label="Your workspaces">
+                    {workspaces.map((workspace) => (
+                        <WorkspaceCard key={workspace.id} workspace={workspace} />
+                    ))}
+                </section>
             )}
 
             {!isLoading && !error && workspaces.length > 0 && (
-                <div className={styles.grid}>
-                    {workspaces.map((workspace) => (
-                        <WorkspaceCard
-                            key={workspace.id}
-                            workspace={workspace}
-                        />
-                    ))}
+                <div className={styles.listNote}>
+                    <FolderKanban size={16} />
+                    <span>{workspaces.length} {workspaces.length === 1 ? 'workspace' : 'workspaces'}</span>
                 </div>
             )}
         </main>

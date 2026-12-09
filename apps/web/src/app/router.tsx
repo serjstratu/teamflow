@@ -9,6 +9,7 @@ import { SettingsPage } from '../pages/SettingsPage'
 import { TasksPage } from '../pages/TasksPage'
 import { TeamPage } from '../pages/Team/TeamPage.tsx'
 import { WorkspacesPage } from "../pages/Workspaces/WorkspacesPage.tsx";
+import { WorkspacePage } from '../pages/Workspaces/WorkspacePage'
 
 export const router = createBrowserRouter([
     {
@@ -50,6 +51,10 @@ export const router = createBrowserRouter([
                     {
                         path: 'workspaces',
                         element: <WorkspacesPage />,
+                    },
+                    {
+                        path: 'workspaces/:id',
+                        element: <WorkspacePage />,
                     },
                     {
                         path: 'settings',
