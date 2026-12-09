@@ -17,13 +17,14 @@ export class SessionAuthProvider extends SessionCookieProvider<AuthUser> {
     registry.registerProvider(this)
   }
 
-  validate(session: SessionRecord) {
+  async validate(session: SessionRecord): Promise<AuthUser | null> {
     return this.prisma.user.findUnique({
       where: { id: session.userId },
       select: {
         id: true,
         username: true,
         email: true,
+        emailVerifiedAt: true,
         firstName: true,
         lastName: true,
         role: true,

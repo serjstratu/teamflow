@@ -17,6 +17,7 @@ export class AuthService {
         id: true,
         username: true,
         email: true,
+        emailVerifiedAt: true,
         firstName: true,
         lastName: true,
         role: true,
@@ -33,7 +34,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid username or password')
     }
 
-    if (this.passwordHasher.needsRehash(account.passwordHash)) {
+    if (account.passwordHash && this.passwordHasher.needsRehash(account.passwordHash)) {
       await this.prisma.user.update({
         where: { id: account.id },
         data: { passwordHash: await this.passwordHasher.hash(password) },
@@ -44,6 +45,7 @@ export class AuthService {
       id: account.id,
       username: account.username,
       email: account.email,
+      emailVerifiedAt: account.emailVerifiedAt,
       firstName: account.firstName,
       lastName: account.lastName,
       role: account.role,

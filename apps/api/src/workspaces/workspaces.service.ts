@@ -1,4 +1,4 @@
-import {Injectable, NotFoundException} from '@nestjs/common'
+import { Injectable, NotFoundException } from '@nestjs/common'
 import { PrismaService } from '../prisma/prisma.service.js'
 
 @Injectable()
@@ -19,6 +19,7 @@ export class WorkspacesService {
                     workspaceId: workspace.id,
                     userId,
                     role: 'OWNER',
+                    status: 'ACTIVE',
                 },
             })
 
@@ -32,6 +33,7 @@ export class WorkspacesService {
                 members: {
                     some: {
                         userId,
+                        status: 'ACTIVE',
                     },
                 },
             },
@@ -44,6 +46,7 @@ export class WorkspacesService {
                 members: {
                     where: {
                         userId,
+                        status: 'ACTIVE',
                     },
                     select: {
                         role: true,
@@ -63,6 +66,7 @@ export class WorkspacesService {
                 members: {
                     some: {
                         userId,
+                        status: 'ACTIVE',
                     },
                 },
             },
@@ -81,6 +85,9 @@ export class WorkspacesService {
                     },
                 },
                 members: {
+                    where: {
+                        status: 'ACTIVE',
+                    },
                     select: {
                         id: true,
                         role: true,

@@ -5,6 +5,8 @@ import { AppService } from './app.service.js';
 import { AuthenticationModule } from '@nestjs/authentication';
 import { AuthModule } from './auth/auth.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { UsersModule } from './users/users.module.js'
+import { EmailModule } from './email/email.module.js'
 import { WorkspacesModule } from './workspaces/workspaces.module.js'
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -18,6 +20,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     AuthModule,
     PrismaModule,
+    UsersModule,
+    EmailModule,
     WorkspacesModule,
     ObserveModule.forRoot({
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
