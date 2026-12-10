@@ -1,0 +1,2 @@
+pnpm --filter api test
+pnpm --filter web test

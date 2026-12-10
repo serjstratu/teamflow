@@ -11,10 +11,13 @@
     "format:check": "oxfmt --check .",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "type-check": "pnpm -r type-check",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "husky": "^9.1.7",
     "oxfmt": "^0.82.0"
   },
   "devEngines": {
