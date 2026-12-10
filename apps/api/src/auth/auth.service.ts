@@ -1,7 +1,8 @@
 import type { AuthUser } from './auth.types.js'
 
 import { PasswordHasher } from '@nestjs/authentication'
-import { Injectable, UnauthorizedException } from '@nestjs/common'
+import { createHash } from 'node:crypto'
+import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service.js'
 
@@ -11,6 +12,55 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly passwordHasher: PasswordHasher,
   ) {}
+
+  async verifyEmail(token: string) {
+    const tokenHash = createHash('sha256').update(token).digest('hex')
+    const now = new Date()
+
+    return this.prisma.$transaction(async (tx) => {
+      const verification = await tx.emailVerificationToken.findUnique({
+        where: { tokenHash },
+        select: {
+          id: true,
+          userId: true,
+          expiresAt: true,
+          user: {
+            select: { emailVerifiedAt: true },
+          },
+        },
+      })
+
+      if (!verification || verification.expiresAt <= now) {
+        throw new BadRequestException('Invalid or expired verification token')
+      }
+
+      const consumed = await tx.emailVerificationToken.deleteMany({
+        where: {
+          id: verification.id,
+          expiresAt: { gt: now },
+        },
+      })
+
+      if (consumed.count !== 1) {
+        throw new BadRequestException('Invalid or expired verification token')
+      }
+
+      const emailVerifiedAt = verification.user.emailVerifiedAt ?? now
+
+      if (!verification.user.emailVerifiedAt) {
+        await tx.user.update({
+          where: { id: verification.userId },
+          data: { emailVerifiedAt },
+        })
+      }
+
+      await tx.emailVerificationToken.deleteMany({
+        where: { userId: verification.userId },
+      })
+
+      return { verified: true, emailVerifiedAt }
+    })
+  }
 
   async verifyCredentials(username: string, password: string): Promise<AuthUser> {
     const account = await this.prisma.user.findUnique({

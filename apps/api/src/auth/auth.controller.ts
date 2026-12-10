@@ -19,6 +19,10 @@ interface LoginBody {
   password: string
 }
 
+interface VerifyEmailBody {
+  token: string
+}
+
 function isLoginBody(body: unknown): body is LoginBody {
   if (typeof body !== 'object' || body === null) return false
   const candidate = body as Record<string, unknown>
@@ -32,12 +36,32 @@ function isLoginBody(body: unknown): body is LoginBody {
   )
 }
 
+function isVerifyEmailBody(body: unknown): body is VerifyEmailBody {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) return false
+  const candidate = body as Record<string, unknown>
+  return (
+    typeof candidate.token === 'string' &&
+    /^[A-Za-z0-9_-]{43}$/.test(candidate.token)
+  )
+}
+
 @Controller('api/auth')
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
     private readonly signInService: SignInService,
   ) {}
+
+  @Public()
+  @Post('verify-email')
+  @HttpCode(HttpStatus.OK)
+  verifyEmail(@Body() body: unknown) {
+    if (!isVerifyEmailBody(body)) {
+      throw new BadRequestException('A valid verification token is required')
+    }
+
+    return this.authService.verifyEmail(body.token)
+  }
 
   @Public()
   @Post('login')
