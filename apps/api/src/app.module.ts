@@ -16,7 +16,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule()
   imports: [
     AuthenticationModule.forRoot({
       session: {
-        trustedOrigins: ['http://localhost:5173'],
+        trustedOrigins: ['http://localhost:5173', 'http://localhost:5187'],
       },
     }),
     AuthModule,

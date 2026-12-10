@@ -7,7 +7,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:5173',
+  baseURL: 'http://localhost:5187',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -19,10 +19,20 @@ export default defineConfig({
     },
   ],
 
-  webServer: {
-    command: 'pnpm --filter web dev',
-    url: 'http://localhost:5173',
-    reuseExistingServer: !process.env.CI,
-    timeout: 30_000,
-  },
+  webServer: [
+    {
+      command: 'pnpm --filter api run dev',
+      url: 'http://localhost:3100/',
+      env: { PORT: '3100' },
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    {
+      command: 'pnpm --filter web exec vite --port 5187',
+      url: 'http://localhost:5187',
+      env: { VITE_API_PROXY_TARGET: 'http://localhost:3100' },
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+  ],
 })
