@@ -12,6 +12,8 @@ jobs:
   api-unit:
     name: API unit tests and build
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://teamflow:teamflow_local@127.0.0.1:5434/teamflow?schema=public
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -23,6 +25,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Generate Prisma Client
+        run: pnpm --filter api exec prisma generate
       - run: pnpm --filter api test
       - run: pnpm --filter api build
 
