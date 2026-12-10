@@ -70,7 +70,7 @@ jobs:
       SMTP_PORT: 1025
       SMTP_USER: ci-user
       SMTP_PASSWORD: ci-password
-      SMTP_FROM: "TeamFlow CI <ci@example.test>"
+      SMTP_FROM: 'TeamFlow CI <ci@example.test>'
       APP_URL: http://localhost:5173
     steps:
       - uses: actions/checkout@v4

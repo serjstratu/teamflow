@@ -1,16 +1,17 @@
 import { Navigate, Outlet } from 'react-router-dom'
+
 import { useAuth } from '../hooks/useAuth'
 
 export function ProtectedRoute() {
-    const { isAuthenticated, isLoading } = useAuth()
+  const { isAuthenticated, isLoading } = useAuth()
 
-    if (isLoading) {
-        return <div>Checking session...</div>
-    }
+  if (isLoading) {
+    return <div>Checking session...</div>
+  }
 
-    if (!isAuthenticated) {
-        return <Navigate to="/login" replace />
-    }
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />
+  }
 
-    return <Outlet />
+  return <Outlet />
 }

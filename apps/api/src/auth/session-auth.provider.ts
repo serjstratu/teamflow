@@ -1,11 +1,13 @@
-import { Injectable } from '@nestjs/common'
+import type { AuthUser } from './auth.types.js'
+
 import {
   AuthenticationRegistry,
   SessionCookieProvider,
   type SessionRecord,
 } from '@nestjs/authentication'
+import { Injectable } from '@nestjs/common'
+
 import { PrismaService } from '../prisma/prisma.service.js'
-import type { AuthUser } from './auth.types.js'
 
 @Injectable()
 export class SessionAuthProvider extends SessionCookieProvider<AuthUser> {

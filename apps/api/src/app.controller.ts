@@ -1,6 +1,7 @@
-import { Controller, Get } from '@nestjs/common';
-import { Public } from '@nestjs/authentication';
-import { AppService } from './app.service.js';
+import { Public } from '@nestjs/authentication'
+import { Controller, Get } from '@nestjs/common'
+
+import { AppService } from './app.service.js'
 
 @Public()
 @Controller()
@@ -9,11 +10,11 @@ export class AppController {
 
   @Get()
   getHello(): string {
-    return this.appService.getHello();
+    return this.appService.getHello()
   }
 
   @Get('health/db')
   getDatabaseHealth() {
-    return this.appService.getDatabaseHealth();
+    return this.appService.getDatabaseHealth()
   }
 }

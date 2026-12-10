@@ -1,441 +1,443 @@
 .page-shell {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background:
-            radial-gradient(
-                    ellipse at 50% 44%,
-                    rgba(22, 143, 120, 0.09),
-                    transparent 38rem
-            ),
-            var(--color-background);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(22, 143, 120, 0.09), transparent 38rem),
+    var(--color-background);
 }
-
 
 .site-header,
 .site-footer {
-    width: min(1120px, calc(100% - 64px));
-    margin-inline: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  width: min(1120px, calc(100% - 64px));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .site-header {
-    min-height: 86px;
-    border-bottom: 1px solid var(--color-border);
+  min-height: 86px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 11px;
-    color: var(--color-text);
-    font-size: 21px;
-    font-weight: 750;
-    letter-spacing: -0.8px;
-    text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--color-text);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  text-decoration: none;
 }
 
 .brand-mark span {
-    border-radius: 4px;
-    background: var(--color-primary);
+  border-radius: 4px;
+  background: var(--color-primary);
 }
 
 .brand-mark span:nth-child(2),
 .brand-mark span:nth-child(3) {
-    background: #8BCDB9;
+  background: #8bcdb9;
 }
 
 .eyebrow {
-    color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .login-form input:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(22, 143, 120, 0.12);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(22, 143, 120, 0.12);
 }
 
 .login-form button {
-    color: #fff;
-    background: var(--color-primary);
-    box-shadow: 0 5px 12px rgba(22, 143, 120, 0.2);
+  color: #fff;
+  background: var(--color-primary);
+  box-shadow: 0 5px 12px rgba(22, 143, 120, 0.2);
 }
 
 .login-form button:hover {
-    background: var(--color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
 .login-form button:focus-visible {
-    outline: 3px solid rgba(22, 143, 120, 0.25);
-    outline-offset: 3px;
+  outline: 3px solid rgba(22, 143, 120, 0.25);
+  outline-offset: 3px;
 }
 
 .header-note {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #78778d;
-    font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #78778d;
+  font-size: 13px;
 }
 
 .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #78bf9b;
-    box-shadow: 0 0 0 4px rgba(120, 191, 155, 0.12);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #78bf9b;
+  box-shadow: 0 0 0 4px rgba(120, 191, 155, 0.12);
 }
 
 .main-content {
-    width: min(1120px, calc(100% - 64px));
-    flex: 1;
-    margin-inline: auto;
-    padding: 58px 0 74px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 420px;
-    align-items: center;
-    gap: clamp(48px, 9vw, 130px);
+  width: min(1120px, calc(100% - 64px));
+  flex: 1;
+  margin-inline: auto;
+  padding: 58px 0 74px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  align-items: center;
+  gap: clamp(48px, 9vw, 130px);
 }
 
 .welcome-copy {
-    max-width: 470px;
-    padding-bottom: 18px;
+  max-width: 470px;
+  padding-bottom: 18px;
 }
 
 .welcome-copy h1 {
-    margin: 0;
-    color: #25243b;
-    font-size: clamp(43px, 5.4vw, 68px);
-    font-weight: 680;
-    letter-spacing: -3.8px;
-    line-height: 1.04;
+  margin: 0;
+  color: #25243b;
+  font-size: clamp(43px, 5.4vw, 68px);
+  font-weight: 680;
+  letter-spacing: -3.8px;
+  line-height: 1.04;
 }
 
 .welcome-copy p {
-    margin: 22px 0 0;
-    color: #74738a;
-    font-size: 16px;
-    line-height: 1.7;
+  margin: 22px 0 0;
+  color: #74738a;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .login-card {
-    padding: 34px 34px 24px;
-    border: 1px solid rgba(224, 222, 237, 0.9);
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 18px 55px rgba(48, 40, 100, 0.09), 0 2px 8px rgba(48, 40, 100, 0.03);
+  padding: 34px 34px 24px;
+  border: 1px solid rgba(224, 222, 237, 0.9);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 18px 55px rgba(48, 40, 100, 0.09),
+    0 2px 8px rgba(48, 40, 100, 0.03);
 }
 
 .card-heading {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
 }
 
 .card-icon {
-    width: 44px;
-    height: 44px;
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    border-radius: 13px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
 }
 
 .card-icon svg {
-    width: 23px;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
+  width: 23px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }
 
 .card-heading h2 {
-    margin: 0 0 3px;
-    color: #29283e;
-    font-size: 22px;
-    font-weight: 680;
-    letter-spacing: -0.7px;
+  margin: 0 0 3px;
+  color: #29283e;
+  font-size: 22px;
+  font-weight: 680;
+  letter-spacing: -0.7px;
 }
 
 .card-heading p {
-    margin: 0;
-    color: #88879a;
-    font-size: 13px;
+  margin: 0;
+  color: #88879a;
+  font-size: 13px;
 }
 
 .login-form {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .login-form label {
-    margin-bottom: 8px;
-    color: #414057;
-    font-size: 12px;
-    font-weight: 650;
+  margin-bottom: 8px;
+  color: #414057;
+  font-size: 12px;
+  font-weight: 650;
 }
 
 .password-label-row {
-    margin-top: 19px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  margin-top: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .password-label-row label {
-    margin-bottom: 8px;
+  margin-bottom: 8px;
 }
 
 .password-label-row span {
-    margin-bottom: 8px;
-    color: #aaa9b8;
-    font-size: 11px;
+  margin-bottom: 8px;
+  color: #aaa9b8;
+  font-size: 11px;
 }
 
 .login-form input {
-    width: 100%;
-    height: 48px;
-    box-sizing: border-box;
-    padding: 0 14px;
-    border: 1px solid #e6e5ed;
-    border-radius: 9px;
-    outline: none;
-    color: #333249;
-    background: #fff;
-    font: inherit;
-    font-size: 13px;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid #e6e5ed;
+  border-radius: 9px;
+  outline: none;
+  color: #333249;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .login-form input::placeholder {
-    color: #aaa9b8;
+  color: #aaa9b8;
 }
 
 .login-form button {
-    height: 49px;
-    margin-top: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: 0;
-    border-radius: 9px;
-    color: #fff;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 650;
-    cursor: pointer;
-    transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  height: 49px;
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .login-form button svg {
-    width: 17px;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
+  width: 17px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }
 
 .form-message {
-    min-height: 17px;
-    margin: 10px 0 0;
-    color: #77758b;
-    font-size: 11px;
-    line-height: 1.5;
+  min-height: 17px;
+  margin: 10px 0 0;
+  color: #77758b;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .admin-note {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding-top: 18px;
-    border-top: 1px solid #efedf4;
-    color: #89889a;
-    font-size: 11px;
-    line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 18px;
+  border-top: 1px solid #efedf4;
+  color: #89889a;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .signed-in-card {
-    align-self: center;
+  align-self: center;
 }
 
 .success-icon {
-    color: #31855c;
-    background: #eaf7ef;
+  color: #31855c;
+  background: #eaf7ef;
 }
 
 .success-icon svg {
-    width: 23px;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.8;
+  width: 23px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 .account-summary {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px;
-    border: 1px solid #efedf4;
-    border-radius: 11px;
-    background: #fbfaff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #efedf4;
+  border-radius: 11px;
+  background: #fbfaff;
 }
 
 .account-avatar {
-    width: 39px;
-    height: 39px;
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    color: var(--color-primary);
-    background: var(--color-primary-light);
-    font-size: 15px;
-    font-weight: 700;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .account-details {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .account-details strong {
-    overflow: hidden;
-    color: #3a394e;
-    font-size: 13px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  overflow: hidden;
+  color: #3a394e;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .account-details > span {
-    color: #8b899d;
-    font-size: 11px;
+  color: #8b899d;
+  font-size: 11px;
 }
 
 .role-badge {
-    margin-left: auto;
-    padding: 5px 8px;
-    border-radius: 20px;
-    color: var(--color-primary);
-    background: var(--color-primary-light);
-    font-size: 10px;
-    font-weight: 650;
-    white-space: nowrap;
+  margin-left: auto;
+  padding: 5px 8px;
+  border-radius: 20px;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
 }
 
 .signed-in-message {
-    margin: 18px 0;
-    color: #7e7c91;
-    font-size: 12px;
-    line-height: 1.6;
+  margin: 18px 0;
+  color: #7e7c91;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .logout-button {
-    width: 100%;
-    height: 44px;
-    border: 1px solid #e3e1ec;
-    border-radius: 9px;
-    color: #4b4960;
-    background: #fff;
-    font-size: 13px;
-    font-weight: 650;
-    cursor: pointer;
+  width: 100%;
+  height: 44px;
+  border: 1px solid #e3e1ec;
+  border-radius: 9px;
+  color: #4b4960;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
 }
 
 .logout-button:hover {
-    border-color: var(--color-primary);
-    background: var(--color-primary-subtle);
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
 }
 
 .lock-icon {
-    width: 17px;
-    height: 17px;
-    flex: 0 0 auto;
-    color: #9a98ac;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: #9a98ac;
 }
 
 .lock-icon svg {
-    width: 17px;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.5;
+  width: 17px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
 }
 
 .site-footer {
-    min-height: 68px;
-    border-top: 1px solid #e9e8f0;
-    color: #9998a8;
-    font-size: 11px;
+  min-height: 68px;
+  border-top: 1px solid #e9e8f0;
+  color: #9998a8;
+  font-size: 11px;
 }
 
 .footer-tagline {
-    color: #aaa9b7;
+  color: #aaa9b7;
 }
 
 @media (max-width: 760px) {
-    .site-header,
-    .site-footer,
-    .main-content {
-        width: min(100% - 40px, 480px);
-    }
+  .site-header,
+  .site-footer,
+  .main-content {
+    width: min(100% - 40px, 480px);
+  }
 
-    .site-header {
-        min-height: 72px;
-    }
+  .site-header {
+    min-height: 72px;
+  }
 
-    .header-note {
-        font-size: 0;
-    }
+  .header-note {
+    font-size: 0;
+  }
 
-    .main-content {
-        grid-template-columns: 1fr;
-        gap: 34px;
-        padding: 48px 0 56px;
-    }
+  .main-content {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 48px 0 56px;
+  }
 
-    .welcome-copy {
-        padding: 0;
-    }
+  .welcome-copy {
+    padding: 0;
+  }
 
-    .eyebrow {
-        margin-bottom: 15px;
-    }
+  .eyebrow {
+    margin-bottom: 15px;
+  }
 
-    .welcome-copy h1 {
-        font-size: clamp(42px, 12vw, 56px);
-        letter-spacing: -2.8px;
-    }
+  .welcome-copy h1 {
+    font-size: clamp(42px, 12vw, 56px);
+    letter-spacing: -2.8px;
+  }
 
-    .welcome-copy p {
-        margin-top: 13px;
-        font-size: 14px;
-    }
+  .welcome-copy p {
+    margin-top: 13px;
+    font-size: 14px;
+  }
 
-    .login-card {
-        padding: 27px 23px 20px;
-    }
+  .login-card {
+    padding: 27px 23px 20px;
+  }
 
-    .site-footer {
-        min-height: 60px;
-    }
+  .site-footer {
+    min-height: 60px;
+  }
 }
 
 @media (max-width: 380px) {
-    .site-header,
-    .site-footer,
-    .main-content {
-        width: calc(100% - 32px);
-    }
+  .site-header,
+  .site-footer,
+  .main-content {
+    width: calc(100% - 32px);
+  }
 
-    .footer-tagline {
-        max-width: 110px;
-        text-align: right;
-    }
+  .footer-tagline {
+    max-width: 110px;
+    text-align: right;
+  }
 }

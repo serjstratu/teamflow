@@ -1,157 +1,157 @@
 .page {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
 }
 
 .eyebrow {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--color-primary);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
 }
 
 .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .header h1 {
-    margin: 0;
-    color: var(--color-text);
-    font-size: 28px;
-    font-weight: 650;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 28px;
+  font-weight: 650;
 }
 
 .header p {
-    margin: 8px 0 0;
-    color: var(--color-text-secondary);
-    font-size: 14px;
+  margin: 8px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
 }
 
 .backLink {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    width: fit-content;
-    color: var(--color-text-secondary);
-    font-size: 13px;
-    text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  text-decoration: none;
 }
 
 .backLink:hover {
-    color: var(--color-primary-hover);
+  color: var(--color-primary-hover);
 }
 
 .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
 }
 
 .statCard {
-    min-height: 100px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 18px;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    background: var(--color-surface);
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
 }
 
 .statCard > div:last-child {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .statCard span {
-    color: var(--color-text-muted);
-    font-size: 12px;
+  color: var(--color-text-muted);
+  font-size: 12px;
 }
 
 .statCard strong {
-    overflow: hidden;
-    color: var(--color-text);
-    font-size: 15px;
-    text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 15px;
+  text-overflow: ellipsis;
 }
 
 .statIcon,
 .emptyIcon {
-    width: 42px;
-    height: 42px;
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    color: var(--color-primary);
-    background: var(--color-primary-light);
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 
 .emptyIcon {
-    margin: 0 auto 16px;
+  margin: 0 auto 16px;
 }
 
 .listNote {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--color-text-muted);
-    font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
 }
 
 .state,
 .empty,
 .error {
-    padding: 48px 24px;
-    text-align: center;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    color: var(--color-text-secondary);
+  padding: 48px 24px;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-secondary);
 }
 
 .empty h2 {
-    margin: 0 0 8px;
-    color: var(--color-text);
-    font-size: 20px;
+  margin: 0 0 8px;
+  color: var(--color-text);
+  font-size: 20px;
 }
 
 .empty p {
-    margin: 0;
-    font-size: 14px;
+  margin: 0;
+  font-size: 14px;
 }
 
 .error {
-    color: var(--color-danger);
+  color: var(--color-danger);
 }
 
 .error button {
-    margin-top: 12px;
-    padding: 9px 16px;
-    border: 0;
-    border-radius: 7px;
-    background: var(--color-primary);
-    color: var(--color-surface);
-    cursor: pointer;
+  margin-top: 12px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  cursor: pointer;
 }
 
 @media (max-width: 640px) {
-    .page {
-        gap: 24px;
-        padding: 24px 18px;
-    }
+  .page {
+    gap: 24px;
+    padding: 24px 18px;
+  }
 }

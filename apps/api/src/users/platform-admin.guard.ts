@@ -1,10 +1,6 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  ForbiddenException,
-  Injectable,
-} from '@nestjs/common'
 import type { AuthUser } from '../auth/auth.types.js'
+
+import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from '@nestjs/common'
 
 interface AuthenticatedRequest {
   user?: AuthUser

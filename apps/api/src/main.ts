@@ -1,14 +1,8 @@
-import dotenv from 'dotenv'
 import { NestFactory } from '@nestjs/core'
-import {
-  SwaggerModule,
-  DocumentBuilder,
-} from '@nestjs/swagger'
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger'
+import dotenv from 'dotenv'
 
-import {
-  AppModule,
-  ObserveInstrument,
-} from './app.module.js'
+import { AppModule, ObserveInstrument } from './app.module.js'
 
 dotenv.config({ path: '.env' })
 
@@ -18,11 +12,11 @@ async function bootstrap() {
   })
 
   const config = new DocumentBuilder()
-      .setTitle('TeamFlow API')
-      .setDescription('TeamFlow backend API documentation')
-      .setVersion('1.0')
-      .addBearerAuth()
-      .build()
+    .setTitle('TeamFlow API')
+    .setDescription('TeamFlow backend API documentation')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build()
 
   const document = SwaggerModule.createDocument(app, config)
 

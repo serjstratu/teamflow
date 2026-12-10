@@ -1,7 +1,9 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common'
-import { PasswordHasher } from '@nestjs/authentication'
-import { PrismaService } from '../prisma/prisma.service.js'
 import type { AuthUser } from './auth.types.js'
+
+import { PasswordHasher } from '@nestjs/authentication'
+import { Injectable, UnauthorizedException } from '@nestjs/common'
+
+import { PrismaService } from '../prisma/prisma.service.js'
 
 @Injectable()
 export class AuthService {
@@ -25,10 +27,7 @@ export class AuthService {
       },
     })
 
-    const passwordMatches = await this.passwordHasher.verify(
-      password,
-      account?.passwordHash,
-    )
+    const passwordMatches = await this.passwordHasher.verify(password, account?.passwordHash)
 
     if (!account || !passwordMatches) {
       throw new UnauthorizedException('Invalid username or password')

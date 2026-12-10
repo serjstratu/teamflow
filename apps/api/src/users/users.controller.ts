@@ -7,8 +7,9 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common'
-import { UsersService, type CreateUserInput } from './users.service.js'
+
 import { PlatformAdminGuard } from './platform-admin.guard.js'
+import { UsersService, type CreateUserInput } from './users.service.js'
 
 const allowedFields = new Set(['username', 'email', 'firstName', 'lastName'])
 const usernamePattern = /^[a-z0-9._-]{3,32}$/
@@ -24,21 +25,16 @@ function parseCreateUserInput(body: unknown): CreateUserInput {
     throw new BadRequestException('Only username, email, firstName, and lastName are allowed')
   }
 
-  const username = typeof candidate.username === 'string'
-    ? candidate.username.trim().toLowerCase()
-    : ''
-  const email = typeof candidate.email === 'string'
-    ? candidate.email.trim().toLowerCase()
-    : ''
-  const firstName = typeof candidate.firstName === 'string'
-    ? candidate.firstName.trim()
-    : ''
-  const lastName = typeof candidate.lastName === 'string'
-    ? candidate.lastName.trim()
-    : ''
+  const username =
+    typeof candidate.username === 'string' ? candidate.username.trim().toLowerCase() : ''
+  const email = typeof candidate.email === 'string' ? candidate.email.trim().toLowerCase() : ''
+  const firstName = typeof candidate.firstName === 'string' ? candidate.firstName.trim() : ''
+  const lastName = typeof candidate.lastName === 'string' ? candidate.lastName.trim() : ''
 
   if (!usernamePattern.test(username)) {
-    throw new BadRequestException('Username must be 3–32 lowercase letters, numbers, dots, underscores, or hyphens')
+    throw new BadRequestException(
+      'Username must be 3–32 lowercase letters, numbers, dots, underscores, or hyphens',
+    )
   }
   if (email.length > 254 || !emailPattern.test(email)) {
     throw new BadRequestException('A valid email address is required')

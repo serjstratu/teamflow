@@ -1,22 +1,22 @@
 .dashboard-layout {
-    min-height: 100vh;
-    display: flex;
-    background: #f8f8fc;
+  min-height: 100vh;
+  display: flex;
+  background: #f8f8fc;
 }
 
 .sidebar {
-    width: 240px;
-    flex: 0 0 240px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    padding: 28px 20px 20px;
-    border-right: 1px solid var(--color-border);
-    background: #fff;
+  width: 240px;
+  flex: 0 0 240px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 20px 20px;
+  border-right: 1px solid var(--color-border);
+  background: #fff;
 }
 
 .dashboard-content {
-    min-width: 0;
-    flex: 1;
-    padding: 32px;
+  min-width: 0;
+  flex: 1;
+  padding: 32px;
 }

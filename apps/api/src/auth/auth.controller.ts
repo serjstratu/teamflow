@@ -1,3 +1,6 @@
+import type { AuthUser } from './auth.types.js'
+
+import { CurrentUser, Public, SignInService } from '@nestjs/authentication'
 import {
   BadRequestException,
   Body,
@@ -8,12 +11,7 @@ import {
   Post,
   UnauthorizedException,
 } from '@nestjs/common'
-import {
-  CurrentUser,
-  Public,
-  SignInService,
-} from '@nestjs/authentication'
-import type { AuthUser } from './auth.types.js'
+
 import { AuthService } from './auth.service.js'
 
 interface LoginBody {
@@ -49,10 +47,7 @@ export class AuthController {
       throw new BadRequestException('Enter a username and password')
     }
 
-    const user = await this.authService.verifyCredentials(
-      body.username.trim(),
-      body.password,
-    )
+    const user = await this.authService.verifyCredentials(body.username.trim(), body.password)
     await this.signInService.signIn(user.id, { method: 'password' })
 
     return { user }

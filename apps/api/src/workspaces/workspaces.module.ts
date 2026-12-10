@@ -5,8 +5,8 @@ import { WorkspacesController } from './workspaces.controller.js'
 import { WorkspacesService } from './workspaces.service.js'
 
 @Module({
-    imports: [PrismaModule],
-    controllers: [WorkspacesController],
-    providers: [WorkspacesService],
+  imports: [PrismaModule],
+  controllers: [WorkspacesController],
+  providers: [WorkspacesService],
 })
 export class WorkspacesModule {}

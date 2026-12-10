@@ -1,87 +1,80 @@
-import {
-    ConflictException,
-    Injectable,
-} from '@nestjs/common'
+import { ConflictException, Injectable } from '@nestjs/common'
 import { createHash, randomBytes } from 'node:crypto'
-import { PrismaService } from '../prisma/prisma.service.js'
+
 import { EmailService } from '../email/email.service.js'
+import { PrismaService } from '../prisma/prisma.service.js'
 
 export interface CreateUserInput {
-    username: string
-    email: string
-    firstName: string
-    lastName: string
+  username: string
+  email: string
+  firstName: string
+  lastName: string
 }
 
 @Injectable()
 export class UsersService {
-    constructor(private readonly prisma: PrismaService, private readonly emailService: EmailService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly emailService: EmailService,
+  ) {}
 
-    async create(input: CreateUserInput) {
-        const token = randomBytes(32).toString('base64url')
+  async create(input: CreateUserInput) {
+    const token = randomBytes(32).toString('base64url')
 
-        const tokenHash = createHash('sha256')
-            .update(token)
-            .digest('hex')
+    const tokenHash = createHash('sha256').update(token).digest('hex')
 
-        const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000)
+    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000)
 
-        try {
-            const user = await this.prisma.$transaction(async (tx) => {
-                const createdUser = await tx.user.create({
-                    data: {
-                        username: input.username,
-                        email: input.email,
-                        firstName: input.firstName,
-                        lastName: input.lastName,
-                        passwordHash: null,
-                    },
-                    select: {
-                        id: true,
-                        username: true,
-                        email: true,
-                        firstName: true,
-                        lastName: true,
-                        role: true,
-                        emailVerifiedAt: true,
-                        createdAt: true,
-                    },
-                })
+    try {
+      const user = await this.prisma.$transaction(async (tx) => {
+        const createdUser = await tx.user.create({
+          data: {
+            username: input.username,
+            email: input.email,
+            firstName: input.firstName,
+            lastName: input.lastName,
+            passwordHash: null,
+          },
+          select: {
+            id: true,
+            username: true,
+            email: true,
+            firstName: true,
+            lastName: true,
+            role: true,
+            emailVerifiedAt: true,
+            createdAt: true,
+          },
+        })
 
-                await tx.emailVerificationToken.create({
-                    data: {
-                        tokenHash,
-                        userId: createdUser.id,
-                        expiresAt,
-                    },
-                })
+        await tx.emailVerificationToken.create({
+          data: {
+            tokenHash,
+            userId: createdUser.id,
+            expiresAt,
+          },
+        })
 
-                return createdUser
-            })
+        return createdUser
+      })
 
-            await this.emailService.sendVerificationEmail(
-                user.email,
-                user.firstName,
-                token,
-            )
+      await this.emailService.sendVerificationEmail(user.email, user.firstName, token)
 
-            return {
-                user,
-                verificationToken: token,
-            }
-        } catch (error) {
-            if (
-                typeof error === 'object' &&
-                error !== null &&
-                'code' in error &&
-                error.code === 'P2002'
-            ) {
-                throw new ConflictException(
-                    'Username or email already exists',
-                )
-            }
+      return {
+        user,
+        verificationToken: token,
+      }
+    } catch (error) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Username or email already exists')
+      }
 
-            throw error
-        }
+      throw error
     }
+  }
 }
