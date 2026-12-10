@@ -1,7 +1,7 @@
 import type { WorkspaceListItem } from '../../features/workspaces/types/workspace.types'
 
 import { Building2, FolderKanban } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { WorkspaceCard } from '../../features/workspaces/components/WorkspaceCard'
 import { getWorkspaces } from '../../features/workspaces/services/workspaces.service'
@@ -13,22 +13,26 @@ export function WorkspacesPage() {
   const [error, setError] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
 
-  const loadWorkspaces = useCallback(async () => {
-    try {
-      setIsLoading(true)
-      setError(null)
-      const response = await getWorkspaces()
-      setWorkspaces(response.workspaces)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load workspaces. Please try again.')
-    } finally {
-      setIsLoading(false)
-    }
-  }, [])
-
   useEffect(() => {
-    void loadWorkspaces()
-  }, [loadWorkspaces, reloadKey])
+    let active = true
+
+    getWorkspaces()
+      .then((response) => {
+        if (active) setWorkspaces(response.workspaces)
+      })
+      .catch((err: unknown) => {
+        if (active) {
+          setError(err instanceof Error ? err.message : 'Unable to load workspaces. Please try again.')
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [reloadKey])
 
   return (
     <main className={styles.page}>
@@ -47,7 +51,14 @@ export function WorkspacesPage() {
       ) : error ? (
         <div className={styles.error} role="alert">
           <p>{error}</p>
-          <button type="button" onClick={() => setReloadKey((key) => key + 1)}>
+          <button
+            type="button"
+            onClick={() => {
+              setIsLoading(true)
+              setError(null)
+              setReloadKey((key) => key + 1)
+            }}
+          >
             Try again
           </button>
         </div>
@@ -61,7 +72,7 @@ export function WorkspacesPage() {
         </section>
       ) : (
         <section className={styles.grid} aria-label="Your workspaces">
-          {workspaces.map((workspace) => (
+          {workspaces.map((workspace: WorkspaceListItem) => (
             <WorkspaceCard key={workspace.id} workspace={workspace} />
           ))}
         </section>
