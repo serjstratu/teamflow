@@ -6,7 +6,7 @@ import './activate-page.css'
 
 type ActivationState = 'checking' | 'ready' | 'invalid' | 'complete'
 
-export function ActivatePage() {
+function ActivatePage() {
   const [searchParams] = useSearchParams()
   const token = searchParams.get('token') ?? ''
   const [state, setState] = useState<ActivationState>(() => (token ? 'checking' : 'invalid'))
@@ -59,7 +59,7 @@ export function ActivatePage() {
   }
 
   return (
-    <div className="activation-shell">
+    <div className="activation-shell" data-testid="activation-page">
       <header className="activation-header">
         <Link to="/login" className="activation-brand" aria-label="TeamFlow sign in">
           <span className="activation-brand-mark" aria-hidden="true"><i /><i /><i /><i /></span>
@@ -75,9 +75,9 @@ export function ActivatePage() {
           <p>Confirm your email and choose a password to join your team workspace.</p>
         </section>
 
-        <section className="activation-card" aria-live="polite">
+        <section className="activation-card" data-testid='activation-card' aria-live="polite">
           {state === 'checking' && (
-            <div className="activation-state" role="status">
+            <div className="activation-state" data-testid='activation-checking' role="status">
               <span className="activation-spinner" />
               <h2>Checking your invitation</h2>
               <p>Please wait while we verify your activation link.</p>
@@ -93,7 +93,7 @@ export function ActivatePage() {
                   <p>Your email is confirmed. Create a password to activate your account.</p>
                 </div>
               </div>
-              <form className="activation-form" onSubmit={handleSubmit}>
+              <form className="activation-form" onSubmit={handleSubmit} data-testid="activation-form">
                 <label htmlFor="activation-password">Password</label>
                 <input
                   id="activation-password"
@@ -118,7 +118,7 @@ export function ActivatePage() {
                   onChange={(event) => setConfirmPassword(event.target.value)}
                   disabled={isSubmitting}
                 />
-                <p className="activation-error" role="alert">{error}</p>
+                <p className="activation-error" role="alert" data-testid="activation-error">{error}</p>
                 <button type="submit" disabled={isSubmitting}>
                   {isSubmitting ? 'Activating account…' : 'Activate account'}
                   <span aria-hidden="true">→</span>
@@ -128,7 +128,7 @@ export function ActivatePage() {
           )}
 
           {state === 'invalid' && (
-            <div className="activation-state">
+            <div className="activation-state" data-testid="activation-invalid">
               <div className="activation-icon activation-icon-error" aria-hidden="true">!</div>
               <h2>Activation link unavailable</h2>
               <p>{error || 'This link is missing, invalid, or has expired.'}</p>
@@ -137,7 +137,7 @@ export function ActivatePage() {
           )}
 
           {state === 'complete' && (
-            <div className="activation-state">
+            <div className="activation-state" data-testid="activation-complete">
               <div className="activation-icon" aria-hidden="true">✓</div>
               <h2>Your account is ready</h2>
               <p>Your password has been set. You can now sign in to TeamFlow.</p>
@@ -154,3 +154,5 @@ export function ActivatePage() {
     </div>
   )
 }
+
+export default ActivatePage

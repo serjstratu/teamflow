@@ -3,8 +3,6 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { ProtectedRoute } from '../features/auth/components/ProtectedRoute'
 import { PublicRoute } from '../features/auth/components/PublicRoute'
 import { DashboardLayout } from '../layouts/DashboardLayout'
-import { ActivatePage } from '../pages/Activate/ActivatePage'
-import { Dashboard } from '../pages/Dashboard/Dashboard.tsx'
 import { LoginPage } from '../pages/Login/LoginPage.tsx'
 import { ProjectsPage } from '../pages/ProjectsPage'
 import { SettingsPage } from '../pages/SettingsPage'
@@ -12,11 +10,12 @@ import { TasksPage } from '../pages/TasksPage'
 import { TeamPage } from '../pages/Team/TeamPage.tsx'
 import { WorkspacePage } from '../pages/Workspaces/WorkspacePage'
 import { WorkspacesPage } from '../pages/Workspaces/WorkspacesPage.tsx'
+import { Activate, Dashboard } from '../pages'
 
 export const router = createBrowserRouter([
   {
     path: '/activate',
-    element: <ActivatePage />,
+    element: <Activate />,
   },
   {
     element: <PublicRoute />,
