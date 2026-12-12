@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common'
+import { ForbiddenException, NotFoundException } from '@nestjs/common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { PrismaService } from '../prisma/prisma.service.js'
@@ -19,10 +19,17 @@ describe('WorkspacesService', () => {
     },
   }
 
+  const emailServiceMock = {
+    sendWorkspaceInvitationEmail: vi.fn(),
+  }
+
   beforeEach(() => {
     vi.clearAllMocks()
 
-    service = new WorkspacesService(prismaMock as unknown as PrismaService)
+    service = new WorkspacesService(
+      prismaMock as unknown as PrismaService,
+      emailServiceMock as never,
+    )
   })
 
   describe('create', () => {
@@ -45,7 +52,9 @@ describe('WorkspacesService', () => {
         },
       }
 
-      prismaMock.$transaction.mockImplementation(async (callback) => callback(txMock))
+      prismaMock.$transaction.mockImplementation(async (callback) =>
+        callback(txMock),
+      )
 
       const result = await service.create(name, userId)
 
@@ -160,7 +169,9 @@ describe('WorkspacesService', () => {
     it('should throw NotFoundException when the user has no active membership', async () => {
       prismaMock.workspace.findFirst.mockResolvedValue(null)
 
-      await expect(service.findOne('workspace-1', 'user-1')).rejects.toThrow(NotFoundException)
+      await expect(service.findOne('workspace-1', 'user-1')).rejects.toThrow(
+        NotFoundException,
+      )
     })
 
     it('should return only active workspace members', async () => {
@@ -183,6 +194,80 @@ describe('WorkspacesService', () => {
           }),
         }),
       )
+    })
+  })
+
+  describe('inviteMember', () => {
+    const input = {
+      username: 'alex.user',
+      email: 'alex@example.com',
+      firstName: 'Alex',
+      lastName: 'User',
+    }
+
+    it('creates an account, workspace membership, and activation email for a new user', async () => {
+      prismaMock.workspace.findFirst.mockResolvedValue({
+        id: 'workspace-1',
+        name: 'Development Team',
+      })
+
+      const invitee = {
+        id: 'user-2',
+        email: input.email,
+        firstName: input.firstName,
+        passwordHash: null,
+      }
+      const txMock = {
+        user: {
+          findUnique: vi.fn().mockResolvedValue(null),
+          create: vi.fn().mockResolvedValue(invitee),
+        },
+        workspaceMember: {
+          findUnique: vi.fn().mockResolvedValue(null),
+          create: vi.fn().mockResolvedValue({}),
+        },
+        emailVerificationToken: {
+          deleteMany: vi.fn().mockResolvedValue({ count: 0 }),
+          create: vi.fn().mockResolvedValue({}),
+        },
+      }
+      prismaMock.$transaction.mockImplementation(async (callback) =>
+        callback(txMock),
+      )
+      emailServiceMock.sendWorkspaceInvitationEmail.mockResolvedValue(undefined)
+
+      await expect(
+        service.inviteMember('workspace-1', 'owner-1', input),
+      ).resolves.toEqual({
+        invited: true,
+        workspaceId: 'workspace-1',
+      })
+
+      expect(txMock.workspaceMember.create).toHaveBeenCalledWith({
+        data: {
+          workspaceId: 'workspace-1',
+          userId: invitee.id,
+          role: 'MEMBER',
+          status: 'ACTIVE',
+        },
+      })
+      expect(
+        emailServiceMock.sendWorkspaceInvitationEmail,
+      ).toHaveBeenCalledWith(
+        input.email,
+        input.firstName,
+        'Development Team',
+        expect.any(String),
+      )
+    })
+
+    it('rejects invitations from users without an active workspace admin role', async () => {
+      prismaMock.workspace.findFirst.mockResolvedValue(null)
+
+      await expect(
+        service.inviteMember('workspace-1', 'member-1', input),
+      ).rejects.toThrow(ForbiddenException)
+      expect(prismaMock.$transaction).not.toHaveBeenCalled()
     })
   })
 })

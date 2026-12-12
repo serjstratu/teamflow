@@ -1,10 +1,27 @@
-import { Injectable, NotFoundException } from '@nestjs/common'
+import {
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common'
+import { createHash, randomBytes } from 'node:crypto'
 
+import { EmailService } from '../email/email.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+
+interface InviteWorkspaceMemberInput {
+  username: string
+  email: string
+  firstName: string
+  lastName: string
+}
 
 @Injectable()
 export class WorkspacesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly emailService: EmailService,
+  ) {}
 
   async create(name: string, userId: string) {
     return this.prisma.$transaction(async (tx) => {
@@ -114,5 +131,106 @@ export class WorkspacesService {
     }
 
     return workspace
+  }
+
+  async inviteMember(
+    workspaceId: string,
+    inviterId: string,
+    input: InviteWorkspaceMemberInput,
+  ) {
+    const workspace = await this.prisma.workspace.findFirst({
+      where: {
+        id: workspaceId,
+        members: {
+          some: {
+            userId: inviterId,
+            status: 'ACTIVE',
+            role: { in: ['OWNER', 'ADMIN'] },
+          },
+        },
+      },
+      select: { id: true, name: true },
+    })
+
+    if (!workspace) {
+      throw new ForbiddenException(
+        'You cannot invite members to this workspace',
+      )
+    }
+
+    const token = randomBytes(32).toString('base64url')
+    const tokenHash = createHash('sha256').update(token).digest('hex')
+    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000)
+
+    const invitee = await this.prisma.$transaction(async (tx) => {
+      const [emailUser, usernameUser] = await Promise.all([
+        tx.user.findUnique({ where: { email: input.email } }),
+        tx.user.findUnique({ where: { username: input.username } }),
+      ])
+
+      if (usernameUser && usernameUser.id !== emailUser?.id) {
+        throw new ConflictException('Username already exists')
+      }
+
+      const user =
+        emailUser ??
+        (await tx.user.create({
+          data: {
+            username: input.username,
+            email: input.email,
+            firstName: input.firstName,
+            lastName: input.lastName,
+            passwordHash: null,
+          },
+          select: {
+            id: true,
+            email: true,
+            firstName: true,
+            passwordHash: true,
+          },
+        }))
+
+      const existingMembership = await tx.workspaceMember.findUnique({
+        where: { workspaceId_userId: { workspaceId, userId: user.id } },
+      })
+
+      if (existingMembership && user.passwordHash) {
+        throw new ConflictException(
+          'This user already belongs to the workspace',
+        )
+      }
+
+      if (!existingMembership) {
+        await tx.workspaceMember.create({
+          data: {
+            workspaceId,
+            userId: user.id,
+            role: 'MEMBER',
+            status: 'ACTIVE',
+          },
+        })
+      }
+
+      const needsActivation = !user.passwordHash
+      if (needsActivation) {
+        await tx.emailVerificationToken.deleteMany({
+          where: { userId: user.id },
+        })
+        await tx.emailVerificationToken.create({
+          data: { tokenHash, userId: user.id, expiresAt },
+        })
+      }
+
+      return { user, needsActivation }
+    })
+
+    await this.emailService.sendWorkspaceInvitationEmail(
+      invitee.user.email,
+      invitee.user.firstName,
+      workspace.name,
+      invitee.needsActivation ? token : undefined,
+    )
+
+    return { invited: true, workspaceId: workspace.id }
   }
 }

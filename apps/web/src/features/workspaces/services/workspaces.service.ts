@@ -2,6 +2,38 @@ import type { WorkspaceResponse, WorkspacesResponse } from '../types/workspace.t
 
 const API_URL = '/api/workspaces'
 
+export interface WorkspaceInviteInput {
+  username: string
+  email: string
+  firstName: string
+  lastName: string
+}
+
+export async function inviteWorkspaceMember(
+  workspaceId: string,
+  input: WorkspaceInviteInput,
+): Promise<void> {
+  const response = await fetch(`${API_URL}/${encodeURIComponent(workspaceId)}/invitations`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  })
+
+  if (response.ok) return
+
+  if (response.status === 401) {
+    throw new Error('Your session has expired. Sign in again, then retry the invitation.')
+  }
+  if (response.status === 403) {
+    throw new Error('Only workspace owners and admins can invite members.')
+  }
+
+  const body = (await response.json().catch(() => null)) as { message?: string | string[] } | null
+  const message = Array.isArray(body?.message) ? body.message.join(' ') : body?.message
+  throw new Error(message || 'Unable to invite this user. Please try again.')
+}
+
 export async function getWorkspaces(): Promise<WorkspacesResponse> {
   const response = await fetch(API_URL, {
     credentials: 'include',

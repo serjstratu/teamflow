@@ -32,7 +32,11 @@ export class EmailService {
     })
   }
 
-  async sendVerificationEmail(to: string, firstName: string, token: string): Promise<void> {
+  async sendVerificationEmail(
+    to: string,
+    firstName: string,
+    token: string,
+  ): Promise<void> {
     const verificationUrl = new URL('/activate', this.appUrl)
     verificationUrl.searchParams.set('token', token)
 
@@ -62,7 +66,51 @@ export class EmailService {
         `,
       })
     } catch {
-      throw new InternalServerErrorException('Failed to send verification email')
+      throw new InternalServerErrorException(
+        'Failed to send verification email',
+      )
+    }
+  }
+
+  async sendWorkspaceInvitationEmail(
+    to: string,
+    firstName: string,
+    workspaceName: string,
+    token?: string,
+  ): Promise<void> {
+    const invitationUrl = token
+      ? new URL(
+          `/activate?token=${encodeURIComponent(token)}`,
+          this.appUrl,
+        ).toString()
+      : new URL('/login', this.appUrl).toString()
+
+    try {
+      await this.transporter.sendMail({
+        from: this.from,
+        to,
+        subject: `You're invited to ${workspaceName} on TeamFlow`,
+        text: [
+          `Hello ${firstName},`,
+          '',
+          `You've been added to ${workspaceName} on TeamFlow.`,
+          token
+            ? 'Use the link below to activate your account and set your password:'
+            : 'Sign in to TeamFlow to open your workspace:',
+          '',
+          invitationUrl,
+        ].join('\n'),
+        html: `
+          <h2>Hello ${this.escapeHtml(firstName)}!</h2>
+          <p>You've been added to <strong>${this.escapeHtml(workspaceName)}</strong> on TeamFlow.</p>
+          <p>${token ? 'Activate your account and set your password:' : 'Sign in to open your workspace:'}</p>
+          <p><a href="${this.escapeHtml(invitationUrl)}">${token ? 'Activate account' : 'Sign in to TeamFlow'}</a></p>
+        `,
+      })
+    } catch {
+      throw new InternalServerErrorException(
+        'Failed to send workspace invitation email',
+      )
     }
   }
 

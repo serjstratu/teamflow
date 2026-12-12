@@ -20,6 +20,107 @@
   justify-content: space-between;
 }
 
+.inviteButton {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-surface);
+  background: var(--color-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.inviteButton:hover,
+.inviteSubmit:hover {
+  background: var(--color-primary-hover);
+}
+
+.invitePanel {
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.invitePanelHeading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 18px;
+}
+
+.invitePanelHeading p {
+  margin: 7px 0 20px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.inviteForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inviteForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.inviteForm input {
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  outline: none;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-size: 13px;
+}
+
+.inviteForm input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 13%, transparent);
+}
+
+.inviteError,
+.inviteSuccess {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+}
+
+.inviteError { color: var(--color-danger); }
+.inviteSuccess { color: var(--color-success); }
+
+.inviteSubmit {
+  min-height: 42px;
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-surface);
+  background: var(--color-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.inviteSubmit:disabled,
+.inviteButton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 .header h1 {
   margin: 0;
   color: var(--color-text);
@@ -154,4 +255,7 @@
     gap: 24px;
     padding: 24px 18px;
   }
+
+  .inviteForm { grid-template-columns: 1fr; }
+  .inviteButton { flex: 0 0 auto; }
 }
