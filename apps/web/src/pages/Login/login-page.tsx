@@ -2,9 +2,9 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../features/auth/hooks/useAuth.ts'
-import './LoginPage.css'
+import './login-page.css'
 
-export function LoginPage() {
+function LoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
 
@@ -69,12 +69,13 @@ export function LoginPage() {
             </div>
           </div>
 
-          <form className="login-form" onSubmit={handleSubmit}>
+          <form className="login-form" data-testid="login-form" onSubmit={handleSubmit}>
             <label htmlFor="username">Username</label>
             <input
               id="username"
               name="username"
               type="text"
+              data-testid="username-input"
               placeholder="Enter your username"
               autoComplete="username"
               value={username}
@@ -91,6 +92,7 @@ export function LoginPage() {
               id="password"
               name="password"
               type="password"
+              data-testid='password-input'
               placeholder="Enter your password"
               autoComplete="current-password"
               value={password}
@@ -103,7 +105,7 @@ export function LoginPage() {
               {error}
             </p>
 
-            <button type="submit" disabled={isSubmitting}>
+            <button type="submit" data-testid="login-submit" disabled={isSubmitting}>
               {isSubmitting ? 'Signing in...' : 'Sign in'}
               <span aria-hidden="true">→</span>
             </button>
@@ -128,3 +130,5 @@ export function LoginPage() {
     </div>
   )
 }
+
+export default LoginPage
