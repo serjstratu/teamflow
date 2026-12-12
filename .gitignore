@@ -36,6 +36,17 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 
+# TypeScript build cache
+*.tsbuildinfo
+
+# Debug
+*.stackdump
+
+# Cache
+.cache/
+.eslintcache
+.oxlint-cache/
+
 # Temporary files
 *.tmp
 *.swp
