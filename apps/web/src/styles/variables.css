@@ -10,9 +10,11 @@
   --color-background: #f6f8f7;
   --color-surface: #ffffff;
   --color-surface-muted: #f1f4f2;
+  --color-surface-hover: var(--color-surface-muted);
 
   /* Text */
   --color-text: #25332f;
+  --color-text-primary: var(--color-text);
   --color-text-secondary: #718079;
   --color-text-muted: #9aa69f;
 

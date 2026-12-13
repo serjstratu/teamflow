@@ -1,11 +1,12 @@
 import type { Workspace } from '../../features/workspaces/types/workspace.types'
 
-import { ArrowLeft, CalendarDays, UserPlus, UserRound, Users, X } from 'lucide-react'
+import { ArrowLeft, CalendarDays, UserPlus, UserRound, Users } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { useAuth } from '../../features/auth/hooks/useAuth'
 import { getWorkspace, inviteWorkspaceMember } from '../../features/workspaces/services/workspaces.service'
+import { Dialog } from '../../shared/components/Dialog/Dialog'
 import styles from './workspaces-page.module.css'
 
 export function WorkspacePage() {
@@ -123,25 +124,21 @@ export function WorkspacePage() {
           <button
             type="button"
             className={styles.inviteButton}
-            onClick={() => {
-              setInviteOpen((open) => !open)
-              setInviteError('')
-            }}
+            onClick={() => setInviteOpen(true)}
           >
-            {inviteOpen ? <X size={17} /> : <UserPlus size={17} />}
-            {inviteOpen ? 'Close' : 'Invite user'}
+            <UserPlus size={17} />
+            Invite user
           </button>
         )}
       </header>
 
-      {inviteOpen && (
-        <section className={styles.invitePanel} aria-labelledby="invite-heading">
-          <div className={styles.invitePanelHeading}>
-            <div>
-              <h2 id="invite-heading">Invite a teammate</h2>
-              <p>They’ll receive an email with activation or sign-in instructions.</p>
-            </div>
-          </div>
+      <Dialog
+        open={inviteOpen}
+        onOpenChange={setInviteOpen}
+        title="Invite a teammate"
+        description="They’ll receive an email with activation or sign-in instructions."
+        size="medium"
+      >
           <form className={styles.inviteForm} onSubmit={handleInvite}>
             <label>
               First name
@@ -165,8 +162,7 @@ export function WorkspacePage() {
               {inviteBusy ? 'Sending invitation…' : 'Send invitation'}
             </button>
           </form>
-        </section>
-      )}
+      </Dialog>
 
       <section className={styles.stats} aria-label="Workspace details">
         <article className={styles.statCard}>
