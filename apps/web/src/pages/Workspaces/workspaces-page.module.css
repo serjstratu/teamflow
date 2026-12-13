@@ -72,15 +72,13 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 13%, transparent);
 }
 
-.inviteError,
-.inviteSuccess {
+.inviteError {
   grid-column: 1 / -1;
   margin: 0;
   font-size: 13px;
 }
 
 .inviteError { color: var(--color-danger); }
-.inviteSuccess { color: var(--color-success); }
 
 .inviteSubmit {
   min-height: 42px;

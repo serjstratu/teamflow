@@ -1,6 +1,7 @@
 import type { Workspace } from '../../features/workspaces/types/workspace.types'
 
 import { ArrowLeft, CalendarDays, UserPlus, UserRound, Users } from 'lucide-react'
+import { toast } from 'sonner'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
@@ -18,7 +19,6 @@ export function WorkspacePage() {
   const [inviteOpen, setInviteOpen] = useState(false)
   const [inviteBusy, setInviteBusy] = useState(false)
   const [inviteError, setInviteError] = useState('')
-  const [inviteSuccess, setInviteSuccess] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
@@ -59,19 +59,22 @@ export function WorkspacePage() {
 
     setInviteBusy(true)
     setInviteError('')
-    setInviteSuccess('')
     const form = event.currentTarget
     const formData = new FormData(form)
+    const invitee = {
+      username: String(formData.get('username')).trim().toLowerCase(),
+      email: String(formData.get('email')).trim().toLowerCase(),
+      firstName: String(formData.get('firstName')).trim(),
+      lastName: String(formData.get('lastName')).trim(),
+    }
 
     try {
-      await inviteWorkspaceMember(id, {
-        username: String(formData.get('username')).trim().toLowerCase(),
-        email: String(formData.get('email')).trim().toLowerCase(),
-        firstName: String(formData.get('firstName')).trim(),
-        lastName: String(formData.get('lastName')).trim(),
-      })
-      setInviteSuccess('Invitation sent. The user has been added to this workspace.')
+      await inviteWorkspaceMember(id, invitee)
       form.reset()
+      setInviteOpen(false)
+      toast.success(`${invitee.firstName} ${invitee.lastName} was invited`, {
+        description: `${invitee.email} was added to ${workspace?.name ?? 'the workspace'}.`,
+      })
       setReloadKey((key) => key + 1)
     } catch (cause) {
       setInviteError(cause instanceof Error ? cause.message : 'Unable to invite this user.')
@@ -157,7 +160,6 @@ export function WorkspacePage() {
               <input name="username" autoComplete="username" minLength={3} maxLength={32} pattern="[a-zA-Z0-9._-]+" required disabled={inviteBusy} />
             </label>
             {inviteError && <p className={styles.inviteError} role="alert">{inviteError}</p>}
-            {inviteSuccess && <p className={styles.inviteSuccess} role="status">{inviteSuccess}</p>}
             <button type="submit" className={styles.inviteSubmit} disabled={inviteBusy}>
               {inviteBusy ? 'Sending invitation…' : 'Send invitation'}
             </button>
