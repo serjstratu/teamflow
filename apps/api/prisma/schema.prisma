@@ -28,6 +28,18 @@ enum MembershipStatus {
   SUSPENDED
 }
 
+enum ProjectVisibility {
+  WORKSPACE
+  RESTRICTED
+}
+
+enum ProjectStatus {
+  ACTIVE
+  ON_HOLD
+  COMPLETED
+  ARCHIVED
+}
+
 model User {
   id           String   @id @default(uuid())
   username     String   @unique
@@ -44,6 +56,9 @@ model User {
 
   workspaceMemberships WorkspaceMember[]
   ownedWorkspaces      Workspace[]       @relation("WorkspaceOwner")
+
+  createdProjects    Project[]       @relation("ProjectCreator")
+  projectMemberships ProjectMember[]
 }
 
 model Workspace {
@@ -55,9 +70,47 @@ model Workspace {
   ownerId String
   owner   User   @relation("WorkspaceOwner", fields: [ownerId], references: [id], onDelete: Restrict)
 
-  members WorkspaceMember[]
+  members  WorkspaceMember[]
+  projects Project[]
 
   @@index([ownerId])
+}
+
+model Project {
+  id          String  @id @default(uuid())
+  workspaceId String
+  name        String
+  description String?
+
+  visibility ProjectVisibility @default(WORKSPACE)
+  status     ProjectStatus     @default(ACTIVE)
+
+  createdById String
+  createdBy   User   @relation("ProjectCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  members ProjectMember[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([workspaceId])
+  @@index([workspaceId, status])
+  @@index([createdById])
+}
+
+model ProjectMember {
+  id        String   @id @default(uuid())
+  projectId String
+  userId    String
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+  @@index([userId])
 }
 
 model WorkspaceMember {
