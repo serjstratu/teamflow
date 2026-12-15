@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   NotFoundException,
 } from '@nestjs/common'
@@ -22,8 +23,10 @@ describe('ProjectsService', () => {
       update: vi.fn(),
     },
     projectMember: {
+      findFirst: vi.fn(),
       findMany: vi.fn(),
       create: vi.fn(),
+      delete: vi.fn(),
     },
   }
 
@@ -661,6 +664,119 @@ describe('ProjectsService', () => {
 
       expect(prismaMock.workspaceMember.findFirst).toHaveBeenCalledTimes(2)
       expect(prismaMock.projectMember.create).not.toHaveBeenCalled()
+    })
+
+    it('should throw ConflictException when user is already a project member', async () => {
+      prismaMock.workspaceMember.findFirst
+          .mockResolvedValueOnce({ id: 'admin-membership-1' })
+          .mockResolvedValueOnce({ id: 'target-membership-1' })
+
+      prismaMock.project.findFirst.mockResolvedValue({
+        id: projectId,
+        visibility: 'RESTRICTED',
+      })
+
+      prismaMock.projectMember.findFirst.mockResolvedValue({
+        id: 'existing-project-member-1',
+      })
+
+      await expect(
+          service.addMember(workspaceId, projectId, userId, targetUserId),
+      ).rejects.toThrow(ConflictException)
+
+      expect(prismaMock.projectMember.create).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('removeMember', () => {
+    const workspaceId = 'workspace-1'
+    const projectId = 'project-1'
+    const userId = 'admin-1'
+    const targetUserId = 'user-2'
+
+    it('should remove a project member', async () => {
+      const deletedMember = {
+        id: 'project-member-1',
+        projectId,
+        userId: targetUserId,
+      }
+
+      prismaMock.workspaceMember.findFirst.mockResolvedValue({
+        id: 'admin-membership-1',
+      })
+
+      prismaMock.project.findFirst.mockResolvedValue({
+        id: projectId,
+        visibility: 'RESTRICTED',
+      })
+
+      prismaMock.projectMember.findFirst.mockResolvedValue({
+        id: 'project-member-1',
+      })
+
+      prismaMock.projectMember.delete.mockResolvedValue(deletedMember)
+
+      const result = await service.removeMember(
+          workspaceId,
+          projectId,
+          userId,
+          targetUserId,
+      )
+
+      expect(result).toEqual(deletedMember)
+
+      expect(prismaMock.projectMember.delete).toHaveBeenCalledWith({
+        where: {
+          projectId_userId: {
+            projectId,
+            userId: targetUserId,
+          },
+        },
+      })
+    })
+
+    it('should throw ForbiddenException when caller is not OWNER or ADMIN', async () => {
+      prismaMock.workspaceMember.findFirst.mockResolvedValue(null)
+
+      await expect(
+          service.removeMember(workspaceId, projectId, userId, targetUserId),
+      ).rejects.toThrow(ForbiddenException)
+
+      expect(prismaMock.project.findFirst).not.toHaveBeenCalled()
+      expect(prismaMock.projectMember.delete).not.toHaveBeenCalled()
+    })
+
+    it('should throw NotFoundException when project does not exist', async () => {
+      prismaMock.workspaceMember.findFirst.mockResolvedValue({
+        id: 'admin-membership-1',
+      })
+
+      prismaMock.project.findFirst.mockResolvedValue(null)
+
+      await expect(
+          service.removeMember(workspaceId, projectId, userId, targetUserId),
+      ).rejects.toThrow(NotFoundException)
+
+      expect(prismaMock.projectMember.delete).not.toHaveBeenCalled()
+    })
+
+    it('should throw NotFoundException when target user is not a project member', async () => {
+      prismaMock.workspaceMember.findFirst.mockResolvedValue({
+        id: 'admin-membership-1',
+      })
+
+      prismaMock.project.findFirst.mockResolvedValue({
+        id: projectId,
+        visibility: 'RESTRICTED',
+      })
+
+      prismaMock.projectMember.findFirst.mockResolvedValue(null)
+
+      await expect(
+          service.removeMember(workspaceId, projectId, userId, targetUserId),
+      ).rejects.toThrow(NotFoundException)
+
+      expect(prismaMock.projectMember.delete).not.toHaveBeenCalled()
     })
   })
 })

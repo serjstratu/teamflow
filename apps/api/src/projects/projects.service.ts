@@ -1,5 +1,5 @@
 import {
-    BadRequestException,
+    BadRequestException, ConflictException,
     ForbiddenException,
     Injectable,
     NotFoundException,
@@ -291,6 +291,22 @@ export class ProjectsService {
             )
         }
 
+        const existingMember = await this.prisma.projectMember.findFirst({
+            where: {
+                projectId,
+                userId: targetUserId,
+            },
+            select: {
+                id: true,
+            },
+        })
+
+        if (existingMember) {
+            throw new ConflictException(
+                'User is already a member of this project',
+            )
+        }
+
         return this.prisma.projectMember.create({
             data: {
                 projectId,
@@ -304,6 +320,75 @@ export class ProjectsService {
                         firstName: true,
                         lastName: true,
                     },
+                },
+            },
+        })
+    }
+
+    async removeMember(
+        workspaceId: string,
+        projectId: string,
+        userId: string,
+        targetUserId: string,
+    ) {
+        const membership = await this.prisma.workspaceMember.findFirst({
+            where: {
+                workspaceId,
+                userId,
+                status: 'ACTIVE',
+                role: {
+                    in: ['OWNER', 'ADMIN'],
+                },
+            },
+            select: { id: true },
+        })
+
+        if (!membership) {
+            throw new ForbiddenException(
+                'You do not have permission to manage project members',
+            )
+        }
+
+        const project = await this.prisma.project.findFirst({
+            where: {
+                id: projectId,
+                workspaceId,
+            },
+            select: {
+                id: true,
+                visibility: true,
+            },
+        })
+
+        if (!project) {
+            throw new NotFoundException('Project not found')
+        }
+
+        if (project.visibility !== 'RESTRICTED') {
+            throw new BadRequestException(
+                'Members can only be removed from RESTRICTED projects',
+            )
+        }
+
+        const existingMember = await this.prisma.projectMember.findFirst({
+            where: {
+                projectId,
+                userId: targetUserId,
+            },
+            select: { id: true },
+        })
+
+        if (!existingMember) {
+            throw new NotFoundException(
+                'User is not a member of this project',
+            )
+        }
+
+        return this.prisma.projectMember.delete({
+            where: {
+                projectId_userId: {
+                    projectId,
+                    userId: targetUserId,
                 },
             },
         })

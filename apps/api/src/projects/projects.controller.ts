@@ -1,7 +1,7 @@
 import type { AuthUser } from '../auth/auth.types.js'
 
 import { CurrentUser } from '@nestjs/authentication'
-import { Body, Controller, Get, Param, Post, Patch } from '@nestjs/common'
+import { Body, Controller, Get, Delete, Param, Post, Patch } from '@nestjs/common'
 import { parseCreateProjectDto } from './dto/create-project.dto.js'
 
 import {
@@ -108,6 +108,23 @@ export class ProjectsController {
             projectId,
             user.id,
             dto.userId,
+        )
+
+        return { member }
+    }
+
+    @Delete(':projectId/members/:userId')
+    async removeMember(
+        @Param('id') workspaceId: string,
+        @Param('projectId') projectId: string,
+        @Param('userId') targetUserId: string,
+        @CurrentUser() user: AuthUser,
+    ) {
+        const member = await this.projectsService.removeMember(
+            workspaceId,
+            projectId,
+            user.id,
+            targetUserId,
         )
 
         return { member }
