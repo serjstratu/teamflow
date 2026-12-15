@@ -1,0 +1,374 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 32px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 30px;
+  font-weight: 680;
+  letter-spacing: -0.8px;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workspacePicker {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+}
+
+.workspacePicker select,
+.statusControl select {
+  max-width: 190px;
+  border: 0;
+  outline: none;
+  color: var(--color-text);
+  background: transparent;
+  font-size: 13px;
+}
+
+.createButton,
+.emptyCreateButton,
+.createSubmit {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-surface);
+  background: var(--color-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.createButton:hover,
+.emptyCreateButton:hover,
+.createSubmit:hover {
+  background: var(--color-primary-hover);
+}
+
+.createButton:disabled,
+.createSubmit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.createForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.createForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.createForm label span {
+  display: inline;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.createForm input,
+.createForm textarea,
+.createForm select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  outline: none;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.createForm textarea {
+  resize: vertical;
+}
+
+.createForm input:focus,
+.createForm textarea:focus,
+.createForm select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 13%, transparent);
+}
+
+.createSubmit {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.projectCard {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.projectCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.cardTopline,
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.visibilityBadge,
+.statusBadge {
+  min-height: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--color-info);
+  background: var(--color-info-light);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.visibilityBadge.restricted {
+  color: var(--color-warning);
+  background: var(--color-warning-light);
+}
+
+.statusBadge {
+  color: var(--color-text-secondary);
+  background: var(--color-surface-muted);
+}
+
+.statusBadge > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.statusActive {
+  color: var(--color-success);
+  background: var(--color-success-light);
+}
+
+.statusOnHold {
+  color: var(--color-warning);
+  background: var(--color-warning-light);
+}
+
+.statusCompleted {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.statusArchived {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+}
+
+.projectCard h2 {
+  overflow: hidden;
+  margin: 2px 0 -8px;
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectDescription {
+  min-height: 38px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cardFooter {
+  min-height: 32px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.statusControl select {
+  max-width: 118px;
+  padding: 5px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.stateCard {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.stateCard h2 {
+  margin: 12px 0 6px;
+  color: var(--color-text);
+  font-size: 18px;
+}
+
+.stateCard p {
+  max-width: 480px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.stateCard > button,
+.emptyCreateButton {
+  margin-top: 18px;
+}
+
+.stateCard > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-size: 12px;
+}
+
+.stateIcon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.listSummary {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .page {
+    gap: 22px;
+    padding: 24px 18px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+
+  .workspacePicker {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .workspacePicker select {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .headerActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .createButton {
+    width: 100%;
+  }
+}

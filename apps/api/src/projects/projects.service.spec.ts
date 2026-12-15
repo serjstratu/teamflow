@@ -1,4 +1,8 @@
-import {BadRequestException, ForbiddenException, NotFoundException} from '@nestjs/common'
+import {
+  BadRequestException,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { PrismaService } from '../prisma/prisma.service.js'
@@ -309,6 +313,21 @@ describe('ProjectsService', () => {
       await expect(
         service.findOne(workspaceId, projectId, userId),
       ).resolves.toEqual(project)
+
+      expect(prismaMock.project.findFirst).toHaveBeenCalledWith({
+        where: {
+          id: projectId,
+          workspaceId,
+          OR: [
+            { visibility: 'WORKSPACE' },
+            {
+              visibility: 'RESTRICTED',
+              members: { some: { userId } },
+            },
+          ],
+        },
+        select: { id: true },
+      })
     })
 
     it('should throw ForbiddenException when the user is not an active workspace member', async () => {
@@ -509,6 +528,17 @@ describe('ProjectsService', () => {
 
       expect(prismaMock.projectMember.findMany).not.toHaveBeenCalled()
     })
+
+    it('should reject users without active workspace membership', async () => {
+      prismaMock.workspaceMember.findFirst.mockResolvedValue(null)
+
+      await expect(
+        service.findMembers(workspaceId, projectId, userId),
+      ).rejects.toThrow(ForbiddenException)
+
+      expect(prismaMock.project.findFirst).not.toHaveBeenCalled()
+      expect(prismaMock.projectMember.findMany).not.toHaveBeenCalled()
+    })
   })
 
   describe('addMember', () => {
@@ -531,8 +561,8 @@ describe('ProjectsService', () => {
       }
 
       prismaMock.workspaceMember.findFirst
-          .mockResolvedValueOnce({ id: 'admin-membership-1' })
-          .mockResolvedValueOnce({ id: 'target-membership-1' })
+        .mockResolvedValueOnce({ id: 'admin-membership-1' })
+        .mockResolvedValueOnce({ id: 'target-membership-1' })
 
       prismaMock.project.findFirst.mockResolvedValue({
         id: projectId,
@@ -542,12 +572,7 @@ describe('ProjectsService', () => {
       prismaMock.projectMember.create.mockResolvedValue(projectMember)
 
       await expect(
-          service.addMember(
-              workspaceId,
-              projectId,
-              userId,
-              targetUserId,
-          ),
+        service.addMember(workspaceId, projectId, userId, targetUserId),
       ).resolves.toEqual(projectMember)
 
       expect(prismaMock.projectMember.create).toHaveBeenCalledWith({
@@ -566,13 +591,21 @@ describe('ProjectsService', () => {
           },
         },
       })
+      expect(prismaMock.workspaceMember.findFirst).toHaveBeenNthCalledWith(2, {
+        where: {
+          workspaceId,
+          userId: targetUserId,
+          status: 'ACTIVE',
+        },
+        select: { id: true },
+      })
     })
 
     it('should throw ForbiddenException when caller is not an active OWNER or ADMIN', async () => {
       prismaMock.workspaceMember.findFirst.mockResolvedValue(null)
 
       await expect(
-          service.addMember(workspaceId, projectId, userId, targetUserId),
+        service.addMember(workspaceId, projectId, userId, targetUserId),
       ).rejects.toThrow(ForbiddenException)
 
       expect(prismaMock.project.findFirst).not.toHaveBeenCalled()
@@ -587,7 +620,7 @@ describe('ProjectsService', () => {
       prismaMock.project.findFirst.mockResolvedValue(null)
 
       await expect(
-          service.addMember(workspaceId, projectId, userId, targetUserId),
+        service.addMember(workspaceId, projectId, userId, targetUserId),
       ).rejects.toThrow(NotFoundException)
 
       expect(prismaMock.workspaceMember.findFirst).toHaveBeenCalledTimes(1)
@@ -605,7 +638,7 @@ describe('ProjectsService', () => {
       })
 
       await expect(
-          service.addMember(workspaceId, projectId, userId, targetUserId),
+        service.addMember(workspaceId, projectId, userId, targetUserId),
       ).rejects.toThrow(BadRequestException)
 
       expect(prismaMock.workspaceMember.findFirst).toHaveBeenCalledTimes(1)
@@ -614,8 +647,8 @@ describe('ProjectsService', () => {
 
     it('should throw BadRequestException when target user is not an active workspace member', async () => {
       prismaMock.workspaceMember.findFirst
-          .mockResolvedValueOnce({ id: 'admin-membership-1' })
-          .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({ id: 'admin-membership-1' })
+        .mockResolvedValueOnce(null)
 
       prismaMock.project.findFirst.mockResolvedValue({
         id: projectId,
@@ -623,7 +656,7 @@ describe('ProjectsService', () => {
       })
 
       await expect(
-          service.addMember(workspaceId, projectId, userId, targetUserId),
+        service.addMember(workspaceId, projectId, userId, targetUserId),
       ).rejects.toThrow(BadRequestException)
 
       expect(prismaMock.workspaceMember.findFirst).toHaveBeenCalledTimes(2)
