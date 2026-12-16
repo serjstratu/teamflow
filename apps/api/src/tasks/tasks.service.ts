@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common'
 
 import type { CreateTaskDto } from './dto/create-task.dto.js'
+import {UpdateTaskDto} from "./dto/update-task.dto.js";
 import { PrismaService } from '../prisma/prisma.service.js'
 
 @Injectable()
@@ -88,6 +89,91 @@ export class TasksService {
             },
             orderBy: {
                 createdAt: 'desc',
+            },
+        })
+    }
+
+    async findOne(
+        workspaceId: string,
+        projectId: string,
+        taskId: string,
+        userId: string,
+    ) {
+        await this.checkProjectAccess(workspaceId, projectId, userId)
+
+        const task = await this.prisma.task.findFirst({
+            where: {
+                id: taskId,
+                projectId,
+                deletedAt: null,
+            },
+        })
+
+        if (!task) {
+            throw new NotFoundException('Task not found')
+        }
+
+        return task
+    }
+
+    async update(
+        workspaceId: string,
+        projectId: string,
+        taskId: string,
+        userId: string,
+        input: UpdateTaskDto,
+    ) {
+        await this.checkProjectAccess(workspaceId, projectId, userId)
+
+        const task = await this.prisma.task.findFirst({
+            where: {
+                id: taskId,
+                projectId,
+                deletedAt: null,
+            },
+            select: { id: true },
+        })
+
+        if (!task) {
+            throw new NotFoundException('Task not found')
+        }
+
+        return this.prisma.task.update({
+            where: { id: task.id },
+            data: {
+                title: input.title,
+                description: input.description,
+                status: input.status,
+                priority: input.priority,
+            },
+        })
+    }
+
+    async remove(
+        workspaceId: string,
+        projectId: string,
+        taskId: string,
+        userId: string,
+    ) {
+        await this.checkProjectAccess(workspaceId, projectId, userId)
+
+        const task = await this.prisma.task.findFirst({
+            where: {
+                id: taskId,
+                projectId,
+                deletedAt: null,
+            },
+            select: { id: true },
+        })
+
+        if (!task) {
+            throw new NotFoundException('Task not found')
+        }
+
+        return this.prisma.task.update({
+            where: { id: task.id },
+            data: {
+                deletedAt: new Date(),
             },
         })
     }

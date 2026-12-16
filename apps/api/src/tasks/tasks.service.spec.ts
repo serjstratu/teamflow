@@ -17,6 +17,8 @@ describe('TasksService', () => {
         task: {
             create: vi.fn(),
             findMany: vi.fn(),
+            findFirst: vi.fn(),
+            update: vi.fn(),
         },
     }
 
@@ -224,6 +226,135 @@ describe('TasksService', () => {
             ).rejects.toThrow(NotFoundException)
 
             expect(prismaMock.task.findMany).not.toHaveBeenCalled()
+        })
+    })
+
+    describe('findOne', () => {
+        const workspaceId = 'workspace-1'
+        const projectId = 'project-1'
+        const taskId = 'task-1'
+        const userId = 'user-1'
+        const task = { id: taskId, projectId, title: 'Task', deletedAt: null }
+
+        beforeEach(() => {
+            prismaMock.workspaceMember.findFirst.mockResolvedValue({ id: 'membership-1' })
+            prismaMock.project.findFirst.mockResolvedValue({ id: projectId })
+            prismaMock.task.findFirst.mockResolvedValue(task)
+        })
+
+        it('should return an active task from an accessible project', async () => {
+            await expect(
+                service.findOne(workspaceId, projectId, taskId, userId),
+            ).resolves.toEqual(task)
+
+            expect(prismaMock.task.findFirst).toHaveBeenCalledWith({
+                where: { id: taskId, projectId, deletedAt: null },
+            })
+        })
+
+        it('should reject when the task does not exist or is deleted', async () => {
+            prismaMock.task.findFirst.mockResolvedValue(null)
+
+            await expect(
+                service.findOne(workspaceId, projectId, taskId, userId),
+            ).rejects.toThrow(NotFoundException)
+        })
+
+        it('should reject users without project access before looking up the task', async () => {
+            prismaMock.project.findFirst.mockResolvedValue(null)
+
+            await expect(
+                service.findOne(workspaceId, projectId, taskId, userId),
+            ).rejects.toThrow(NotFoundException)
+
+            expect(prismaMock.task.findFirst).not.toHaveBeenCalled()
+        })
+    })
+
+    describe('update', () => {
+        const workspaceId = 'workspace-1'
+        const projectId = 'project-1'
+        const taskId = 'task-1'
+        const userId = 'user-1'
+        const input = {
+            title: 'Updated task',
+            description: 'Updated description',
+            status: 'IN_PROGRESS' as const,
+            priority: 'URGENT' as const,
+        }
+        const updatedTask = { id: taskId, projectId, ...input }
+
+        beforeEach(() => {
+            prismaMock.workspaceMember.findFirst.mockResolvedValue({ id: 'membership-1' })
+            prismaMock.project.findFirst.mockResolvedValue({ id: projectId })
+            prismaMock.task.findFirst.mockResolvedValue({ id: taskId })
+            prismaMock.task.update.mockResolvedValue(updatedTask)
+        })
+
+        it('should update an active task in an accessible project', async () => {
+            await expect(
+                service.update(workspaceId, projectId, taskId, userId, input),
+            ).resolves.toEqual(updatedTask)
+
+            expect(prismaMock.task.findFirst).toHaveBeenCalledWith({
+                where: { id: taskId, projectId, deletedAt: null },
+                select: { id: true },
+            })
+            expect(prismaMock.task.update).toHaveBeenCalledWith({
+                where: { id: taskId },
+                data: input,
+            })
+        })
+
+        it('should reject when the task does not exist or is deleted', async () => {
+            prismaMock.task.findFirst.mockResolvedValue(null)
+
+            await expect(
+                service.update(workspaceId, projectId, taskId, userId, input),
+            ).rejects.toThrow(NotFoundException)
+
+            expect(prismaMock.task.update).not.toHaveBeenCalled()
+        })
+    })
+
+    describe('remove', () => {
+        const workspaceId = 'workspace-1'
+        const projectId = 'project-1'
+        const taskId = 'task-1'
+        const userId = 'user-1'
+
+        beforeEach(() => {
+            prismaMock.workspaceMember.findFirst.mockResolvedValue({ id: 'membership-1' })
+            prismaMock.project.findFirst.mockResolvedValue({ id: projectId })
+            prismaMock.task.findFirst.mockResolvedValue({ id: taskId })
+            prismaMock.task.update.mockResolvedValue({
+                id: taskId,
+                deletedAt: new Date('2026-01-01T00:00:00.000Z'),
+            })
+        })
+
+        it('should soft delete an active task', async () => {
+            const result = await service.remove(workspaceId, projectId, taskId, userId)
+
+            expect(result).toMatchObject({ id: taskId, deletedAt: expect.any(Date) })
+            expect(prismaMock.task.findFirst).toHaveBeenCalledWith({
+                where: { id: taskId, projectId, deletedAt: null },
+                select: { id: true },
+            })
+            expect(prismaMock.task.update).toHaveBeenCalledWith({
+                where: { id: taskId },
+                data: { deletedAt: expect.any(Date) },
+            })
+        })
+
+        it('should reject when the task does not exist or is already deleted', async () => {
+            prismaMock.task.findFirst.mockResolvedValue(null)
+
+            await expect(
+                service.remove(workspaceId, projectId, taskId, userId),
+            ).rejects.toThrow(NotFoundException)
+
+            expect(prismaMock.task.update).not.toHaveBeenCalled()
         })
     })
 })

@@ -1,15 +1,17 @@
 import {
     Body,
-    Controller,
+    Controller, Delete,
     Get,
     Param,
     ParseUUIDPipe,
+    Patch,
     Post,
     Req,
 } from '@nestjs/common'
 import type { Request } from 'express'
 
 import { parseCreateTaskDto } from './dto/create-task.dto.js'
+import { parseUpdateTaskDto } from './dto/update-task.dto.js';
 import { TasksService } from './tasks.service.js'
 import type { AuthUser } from '../auth/auth.types.js'
 
@@ -41,6 +43,53 @@ export class TasksController {
         return this.tasksService.findAll(
             workspaceId,
             projectId,
+            request.user.id,
+        )
+    }
+
+    @Get(':taskId')
+    async findOne(
+        @Param('id', ParseUUIDPipe) workspaceId: string,
+        @Param('projectId', ParseUUIDPipe) projectId: string,
+        @Param('taskId', ParseUUIDPipe) taskId: string,
+        @Req() request: Request & { user: AuthUser },
+    ) {
+        return this.tasksService.findOne(
+            workspaceId,
+            projectId,
+            taskId,
+            request.user.id,
+        )
+    }
+
+    @Patch(':taskId')
+    async update(
+        @Param('id', ParseUUIDPipe) workspaceId: string,
+        @Param('projectId', ParseUUIDPipe) projectId: string,
+        @Param('taskId', ParseUUIDPipe) taskId: string,
+        @Req() request: Request & { user: AuthUser },
+        @Body() body: unknown,
+    ) {
+        return this.tasksService.update(
+            workspaceId,
+            projectId,
+            taskId,
+            request.user.id,
+            parseUpdateTaskDto(body),
+        )
+    }
+
+    @Delete(':taskId')
+    async remove(
+        @Param('id', ParseUUIDPipe) workspaceId: string,
+        @Param('projectId', ParseUUIDPipe) projectId: string,
+        @Param('taskId', ParseUUIDPipe) taskId: string,
+        @Req() request: Request & { user: AuthUser },
+    ) {
+        return this.tasksService.remove(
+            workspaceId,
+            projectId,
+            taskId,
             request.user.id,
         )
     }
