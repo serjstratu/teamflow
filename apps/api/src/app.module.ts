@@ -8,8 +8,9 @@ import { AuthModule } from './auth/auth.module.js'
 import { EmailModule } from './email/email.module.js'
 import { PrismaModule } from './prisma/prisma.module.js'
 import { UsersModule } from './users/users.module.js'
-import { ProjectsModule } from './projects/projects.module.js'
 import { WorkspacesModule } from './workspaces/workspaces.module.js'
+import { ProjectsModule } from './projects/projects.module.js'
+import { TasksModule } from './tasks/tasks.module.js'
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule()
 
@@ -24,8 +25,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule()
     PrismaModule,
     UsersModule,
     EmailModule,
-    ProjectsModule,
     WorkspacesModule,
+    ProjectsModule,
+    TasksModule,
     ObserveModule.forRoot({
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
