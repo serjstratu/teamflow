@@ -7,7 +7,7 @@ import { Link, useParams } from 'react-router-dom'
 
 import { useAuth } from '../../features/auth/hooks/useAuth'
 import { getWorkspace, inviteWorkspaceMember } from '../../features/workspaces/services/workspaces.service'
-import { Dialog } from '../../shared/components/Dialog/Dialog'
+import { Dialog } from '../../shared/components'
 import styles from './workspaces-page.module.css'
 
 export function WorkspacePage() {
@@ -85,7 +85,7 @@ export function WorkspacePage() {
 
   if (isLoading) {
     return (
-      <div className={styles.state} role="status">
+      <div className={styles.state} role="status" data-testid="workspace-loading">
         Loading workspace...
       </div>
     )
@@ -93,7 +93,7 @@ export function WorkspacePage() {
 
   if (error || !workspace) {
     return (
-      <div className={styles.state}>
+      <div className={styles.state} data-testid="workspace-error">
         <p>{error ?? 'Workspace not found.'}</p>
         <Link to="/workspaces" className={styles.backLink}>
           <ArrowLeft size={16} />
@@ -111,7 +111,7 @@ export function WorkspacePage() {
   }).format(new Date(workspace.createdAt))
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-testid="workspace-page">
       <Link to="/workspaces" className={styles.backLink}>
         <ArrowLeft size={16} />
         Back to workspaces
@@ -120,13 +120,14 @@ export function WorkspacePage() {
       <header className={styles.header}>
         <div>
           <span className={styles.eyebrow}>WORKSPACE</span>
-          <h1>{workspace.name}</h1>
+          <h1 data-testid="workspace-title">{workspace.name}</h1>
           <p>Manage your workspace and team.</p>
         </div>
         {(currentMembership?.role === 'OWNER' || currentMembership?.role === 'ADMIN') && (
           <button
             type="button"
             className={styles.inviteButton}
+            data-testid="workspace-invite-button"
             onClick={() => setInviteOpen(true)}
           >
             <UserPlus size={17} />
@@ -142,7 +143,7 @@ export function WorkspacePage() {
         description="They’ll receive an email with activation or sign-in instructions."
         size="medium"
       >
-          <form className={styles.inviteForm} onSubmit={handleInvite}>
+          <form className={styles.inviteForm} data-testid="workspace-invite-form" onSubmit={handleInvite}>
             <label>
               First name
               <input name="firstName" autoComplete="given-name" maxLength={80} required disabled={inviteBusy} />
@@ -166,7 +167,7 @@ export function WorkspacePage() {
           </form>
       </Dialog>
 
-      <section className={styles.stats} aria-label="Workspace details">
+      <section className={styles.stats} aria-label="Workspace details" data-testid="workspace-stats">
         <article className={styles.statCard}>
           <div className={styles.statIcon}>
             <UserRound size={20} />
@@ -205,6 +206,35 @@ export function WorkspacePage() {
             <strong>{currentMembership?.role ?? 'Unknown'}</strong>
           </div>
         </article>
+      </section>
+
+      <section className={styles.membersSection} aria-labelledby="workspace-members-title" data-testid="workspace-members">
+        <div className={styles.membersHeading}>
+          <div>
+            <h2 id="workspace-members-title">Workspace members</h2>
+            <p>People who currently have access to this workspace.</p>
+          </div>
+          <span className={styles.memberCount}>{workspace.members.length}</span>
+        </div>
+
+        {workspace.members.length > 0 ? (
+          <ul className={styles.memberList}>
+            {workspace.members.map((member) => (
+              <li className={styles.memberRow} key={member.id} data-testid="workspace-member-row">
+                <div className={styles.memberAvatar} aria-hidden="true">
+                  {member.user.firstName.charAt(0)}{member.user.lastName.charAt(0)}
+                </div>
+                <div className={styles.memberIdentity}>
+                  <strong>{member.user.firstName} {member.user.lastName}</strong>
+                  <span>@{member.user.username}</span>
+                </div>
+                <span className={styles.memberRole}>{member.role}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.noMembers}>No members to display.</p>
+        )}
       </section>
     </main>
   )

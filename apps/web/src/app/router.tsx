@@ -7,7 +7,7 @@ import { ProjectsPage } from '../pages/Project/ProjectsPage.tsx'
 import { SettingsPage } from '../pages/SettingsPage'
 import { TasksPage } from '../pages/TasksPage'
 import { TeamPage } from '../pages/Team/TeamPage.tsx'
-import { WorkspacePage } from '../pages/Workspaces/WorkspacePage'
+import { WorkspacePage } from '../pages/Workspaces/workspace-page.tsx'
 import { WorkspacesPage } from '../pages/Workspaces/WorkspacesPage.tsx'
 import { Activate, LoginPage, Dashboard } from '../pages'
 
