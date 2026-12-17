@@ -1,126 +1,128 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# TeamFlow API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+The API is a NestJS modular monolith using Prisma 7 and PostgreSQL. It serves
+session-authenticated endpoints for accounts, Workspaces, projects, and tasks.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Run locally
 
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
+Install dependencies from the repository root, then start PostgreSQL:
 
 ```bash
-$ pnpm install
+pnpm install
+docker compose up -d postgres
 ```
 
-## Compile and run the project
+Create `apps/api/.env` with the database and mail settings. The local database
+created by `compose.yaml` uses:
+
+```dotenv
+DATABASE_URL=postgresql://teamflow:teamflow_local@127.0.0.1:5434/teamflow?schema=public
+SMTP_HOST=sandbox.smtp.mailtrap.io
+SMTP_PORT=2525
+SMTP_USER=your_username
+SMTP_PASSWORD=your_password
+SMTP_FROM=TeamFlow <hello@example.com>
+APP_URL=http://localhost:5173
+```
+
+SMTP settings are required when the API starts because account activation and
+Workspace invitations send email. Use a mail sandbox for local development.
+Then apply migrations and start the API:
 
 ```bash
-# development
-$ pnpm run start
-
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
+pnpm --filter api db:migrate
+pnpm --filter api dev
 ```
 
-## Run tests
+The API listens on port `3000` by default. To run both API and web app, use
+`pnpm dev` from the repository root. Swagger UI is available at
+<http://localhost:3000/api/docs>, or through the Vite proxy at
+<http://localhost:5173/api/docs>.
+
+## Local demo users
+
+The seed script inserts demo accounts only when `DATABASE_URL` points to a
+loopback host. Run it from the API package:
 
 ```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+pnpm --filter api exec node prisma/seed.mjs
 ```
 
-## Deployment
+Development credentials for the seeded platform admin are username `serj` and
+password `123456`. These credentials are for a local database only; do not use
+them in a shared or production environment. The seed creates users, not demo
+Workspaces.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## API overview
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Authenticated endpoints use the session cookie established by login. Public
+activation endpoints do not require a session.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/auth/login` | Sign in with username and password |
+| `GET` | `/api/auth/me` | Get the current session user |
+| `POST` | `/api/auth/logout` | End the current session |
+| `POST` | `/api/auth/verify-email` | Verify an activation token |
+| `POST` | `/api/auth/set-password` | Set a password after verification |
+| `POST` | `/api/users` | Create a user; platform `ADMIN` only |
+| `GET` | `/api/workspaces` | List the current user's active Workspaces |
+| `POST` | `/api/workspaces` | Create a Workspace; creator becomes `OWNER` |
+| `GET` | `/api/workspaces/:id` | Get a Workspace and its active members |
+| `POST` | `/api/workspaces/:id/invitations` | Invite a member; Workspace `OWNER` or `ADMIN` |
+| `POST` | `/api/workspaces/:id/projects` | Create a project |
+| `GET` | `/api/workspaces/:id/projects` | List accessible projects |
+| `GET` | `/api/workspaces/:id/projects/:projectId` | Get an accessible project |
+| `PATCH` | `/api/workspaces/:id/projects/:projectId` | Update a project |
+| `GET` | `/workspaces/:id/projects/:projectId/tasks` | List project tasks |
+| `POST` | `/workspaces/:id/projects/:projectId/tasks` | Create a task |
+| `GET` | `/workspaces/:id/projects/:projectId/tasks/:taskId` | Get a task |
+| `PATCH` | `/workspaces/:id/projects/:projectId/tasks/:taskId` | Update a task |
+| `DELETE` | `/workspaces/:id/projects/:projectId/tasks/:taskId` | Soft-delete a task |
+
+`TasksController` currently declares routes without the `/api` prefix. The Vite
+development proxy forwards `/api`; when connecting a browser client to task
+routes, align the route prefix or proxy configuration first.
+
+Project visibility is `WORKSPACE` or `RESTRICTED`. Workspace access and project
+visibility are checked in the backend; restricted projects require explicit
+project membership. Task operations also verify active Workspace membership,
+project access, and that the task belongs to the requested project. Deletes set
+`deletedAt` rather than removing the record.
+
+## Database and generated client
+
+Prisma schema and migrations are under `prisma/`. The generated client is
+written to `src/generated/prisma` and is ignored by Git; run the generation
+command after dependency installation or schema changes if needed:
 
 ```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+pnpm --filter api exec prisma generate
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-This project is already instrumented. To connect it, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+Useful database commands:
 
 ```bash
-$ npx @nestjs/observe link
+pnpm --filter api db:migrate
+pnpm --filter api db:seed
 ```
 
-It writes the app key and secret into `.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+`db:seed` is configured by the Prisma seed settings; for the explicit local
+demo-user seed, use the command in the [Local demo users](#local-demo-users)
+section.
 
-Or do it by hand: create an application and an API key at [observe.nestjs.com](https://observe.nestjs.com), and set the pair as `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment the app runs in.
+## Development commands
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+```bash
+pnpm --filter api dev
+pnpm --filter api build
+pnpm --filter api lint
+pnpm --filter api type-check
+pnpm --filter api test
+pnpm --filter api test:e2e
+pnpm --filter api test:cov
+```
 
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+The API unit tests use Vitest. `test:e2e` runs the API's configured integration
+suite; the browser Playwright suite is run from the repository root with
+`pnpm test:e2e`.
