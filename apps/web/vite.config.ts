@@ -2,9 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  devtools: {
-    apply: 'serve',
-  },
+  devtools: process.env.VITEST ? false : { apply: 'serve' },
   plugins: [react()],
   server: {
     port: 5173,

@@ -25,7 +25,7 @@ const navigation = [
     icon: Users,
   },
   {
-    label: 'Workspaces',
+    label: 'workspaces',
     path: '/workspaces',
     icon: Layers,
   },
