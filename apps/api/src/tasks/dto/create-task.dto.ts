@@ -1,9 +1,13 @@
 import { BadRequestException } from '@nestjs/common'
+import { parseTaskDueDate } from './task-due-date.js'
 
 export interface CreateTaskDto {
     title: string
     description?: string
     priority: 'URGENT' | 'IMPORTANT' | 'NOT_URGENT'
+    assignees: string[]
+    mainAssigneeId: string | null
+    dueDate?: string | null
 }
 
 export function parseCreateTaskDto(body: unknown): CreateTaskDto {
@@ -15,12 +19,18 @@ export function parseCreateTaskDto(body: unknown): CreateTaskDto {
 
     if (
         Object.keys(candidate).some(
-            key => !['title', 'description', 'priority'].includes(key),
+            key =>
+                ![
+                    'title',
+                    'description',
+                    'priority',
+                    'assignees',
+                    'mainAssigneeId',
+                    'dueDate',
+                ].includes(key),
         )
     ) {
-        throw new BadRequestException(
-            'Only title, description, and priority are allowed',
-        )
+        throw new BadRequestException('Invalid task fields')
     }
 
     const title =
@@ -57,9 +67,57 @@ export function parseCreateTaskDto(body: unknown): CreateTaskDto {
         throw new BadRequestException('Invalid task priority')
     }
 
+    const assignees = parseAssignees(candidate.assignees)
+    const mainAssigneeId = parseMainAssigneeId(
+        candidate.mainAssigneeId,
+        assignees,
+    )
+
     return {
         title,
         description,
         priority,
+        assignees,
+        mainAssigneeId,
+        ...('dueDate' in candidate ? { dueDate: parseTaskDueDate(candidate.dueDate) } : {}),
     }
+}
+
+function parseAssignees(value: unknown): string[] {
+    if (value === undefined) return []
+
+    if (!Array.isArray(value)) {
+        throw new BadRequestException('Assignees must be an array')
+    }
+
+    if (
+        value.some(
+            id => typeof id !== 'string' || id.trim().length === 0,
+        )
+    ) {
+        throw new BadRequestException('Invalid assignee ID')
+    }
+
+    const assignees = value.map(id => (id as string).trim())
+
+    if (new Set(assignees).size !== assignees.length) {
+        throw new BadRequestException('Duplicate assignees are not allowed')
+    }
+
+    return assignees
+}
+
+function parseMainAssigneeId(
+    value: unknown,
+    assignees: string[],
+): string | null {
+    if (value === undefined || value === null) return null
+
+    if (typeof value !== 'string' || !assignees.includes(value.trim())) {
+        throw new BadRequestException(
+            'Main assignee must be included in assignees',
+        )
+    }
+
+    return value.trim()
 }

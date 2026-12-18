@@ -4,6 +4,17 @@ import { describe, expect, it } from 'vitest'
 import { parseCreateTaskDto } from './create-task.dto.js'
 
 describe('parseCreateTaskDto', () => {
+  it('accepts an optional calendar due date', () => {
+    expect(parseCreateTaskDto({ title: 'Prepare release', dueDate: '2028-02-29' }))
+      .toMatchObject({ dueDate: '2028-02-29' })
+  })
+
+  it.each(['2027-02-29', '2026-13-01', '2026-12-01T00:00:00Z', '', 123])(
+    'rejects an invalid due date: %s', (dueDate) => {
+      expect(() => parseCreateTaskDto({ title: 'Prepare release', dueDate })).toThrow(BadRequestException)
+    },
+  )
+
   it('trims valid fields and defaults priority to NOT_URGENT', () => {
     expect(
       parseCreateTaskDto({
@@ -14,6 +25,8 @@ describe('parseCreateTaskDto', () => {
       title: 'Prepare release',
       description: 'Check release notes',
       priority: 'NOT_URGENT',
+      assignees: [],
+      mainAssigneeId: null,
     })
   })
 
@@ -26,6 +39,8 @@ describe('parseCreateTaskDto', () => {
         title: 'Prepare release',
         description: undefined,
         priority,
+        assignees: [],
+        mainAssigneeId: null,
       })
     },
   )
@@ -40,7 +55,81 @@ describe('parseCreateTaskDto', () => {
       title: 'a'.repeat(200),
       description: 'a'.repeat(5000),
       priority: 'NOT_URGENT',
+      assignees: [],
+      mainAssigneeId: null,
     })
+  })
+
+
+  it('accepts multiple assignees and a main assignee', () => {
+    expect(
+        parseCreateTaskDto({
+          title: 'Prepare release',
+          assignees: ['user-1', 'user-2'],
+          mainAssigneeId: 'user-1',
+        }),
+    ).toMatchObject({
+      assignees: ['user-1', 'user-2'],
+      mainAssigneeId: 'user-1',
+    })
+  })
+
+  it('allows creating a task without assignees', () => {
+    expect(
+        parseCreateTaskDto({ title: 'Prepare release' }),
+    ).toMatchObject({
+      assignees: [],
+      mainAssigneeId: null,
+    })
+  })
+
+  it('allows creating a task without a main assignee', () => {
+    expect(
+        parseCreateTaskDto({
+          title: 'Prepare release',
+          assignees: ['user-1', 'user-2'],
+        }),
+    ).toMatchObject({
+      assignees: ['user-1', 'user-2'],
+      mainAssigneeId: null,
+    })
+  })
+
+  it('rejects duplicate assignees', () => {
+    expect(() =>
+        parseCreateTaskDto({
+          title: 'Prepare release',
+          assignees: ['user-1', 'user-1'],
+        }),
+    ).toThrow(BadRequestException)
+  })
+
+  it('rejects a main assignee not included in assignees', () => {
+    expect(() =>
+        parseCreateTaskDto({
+          title: 'Prepare release',
+          assignees: ['user-1'],
+          mainAssigneeId: 'user-2',
+        }),
+    ).toThrow(BadRequestException)
+  })
+
+  it('rejects invalid assignees', () => {
+    expect(() =>
+        parseCreateTaskDto({
+          title: 'Prepare release',
+          assignees: ['user-1', null],
+        }),
+    ).toThrow(BadRequestException)
+  })
+
+  it('rejects a non-array assignees value', () => {
+    expect(() =>
+        parseCreateTaskDto({
+          title: 'Prepare release',
+          assignees: 'user-1',
+        }),
+    ).toThrow(BadRequestException)
   })
 
   it.each([null, undefined, [], 'task', 42])(

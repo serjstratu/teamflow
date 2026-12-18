@@ -1,10 +1,14 @@
 import { BadRequestException } from '@nestjs/common'
+import { parseTaskDueDate } from './task-due-date.js'
 
 export interface UpdateTaskDto {
     title?: string
     description?: string | null
     status?: 'TODO' | 'IN_PROGRESS' | 'DONE'
     priority?: 'URGENT' | 'IMPORTANT' | 'NOT_URGENT'
+    assignees?: string[]
+    mainAssigneeId?: string | null
+    dueDate?: string | null
 }
 
 export function parseUpdateTaskDto(body: unknown): UpdateTaskDto {
@@ -17,15 +21,25 @@ export function parseUpdateTaskDto(body: unknown): UpdateTaskDto {
     if (
         Object.keys(candidate).some(
             key =>
-                !['title', 'description', 'status', 'priority'].includes(key),
+                ![
+                    'title',
+                    'description',
+                    'status',
+                    'priority',
+                    'assignees',
+                    'mainAssigneeId',
+                    'dueDate',
+                ].includes(key),
         )
     ) {
-        throw new BadRequestException(
-            'Only title, description, status, and priority are allowed',
-        )
+        throw new BadRequestException('Invalid task fields')
     }
 
     const result: UpdateTaskDto = {}
+
+    if ('dueDate' in candidate) {
+        result.dueDate = parseTaskDueDate(candidate.dueDate)
+    }
 
     if ('title' in candidate) {
         const title =
@@ -81,9 +95,67 @@ export function parseUpdateTaskDto(body: unknown): UpdateTaskDto {
         result.priority = candidate.priority as UpdateTaskDto['priority']
     }
 
+    if ('assignees' in candidate) {
+        result.assignees = parseAssignees(candidate.assignees)
+    }
+
+    if ('mainAssigneeId' in candidate) {
+        if (
+            candidate.mainAssigneeId !== null &&
+            typeof candidate.mainAssigneeId !== 'string'
+        ) {
+            throw new BadRequestException('Invalid main assignee ID')
+        }
+
+        result.mainAssigneeId =
+            typeof candidate.mainAssigneeId === 'string'
+                ? candidate.mainAssigneeId.trim()
+                : null
+    }
+
+    if (
+        result.mainAssigneeId &&
+        result.assignees &&
+        !result.assignees.includes(result.mainAssigneeId)
+    ) {
+        throw new BadRequestException(
+            'Main assignee must be included in assignees',
+        )
+    }
+
+    if (
+        result.mainAssigneeId &&
+        !result.assignees
+    ) {
+        // Main assignee changes without replacing the assignee list.
+        // Service will verify that the user is already assigned.
+    }
+
     if (Object.keys(result).length === 0) {
         throw new BadRequestException('At least one field must be provided')
     }
 
     return result
+}
+
+function parseAssignees(value: unknown): string[] {
+    if (!Array.isArray(value)) {
+        throw new BadRequestException('Assignees must be an array')
+    }
+
+    if (
+        value.some(
+            id => typeof id !== 'string' || id.trim().length === 0,
+        )
+    ) {
+        throw new BadRequestException('Invalid assignee ID')
+    }
+
+    const assignees = value.map(id => (id as string).trim())
+
+    if (new Set(assignees).size !== assignees.length) {
+        throw new BadRequestException('Duplicate assignees are not allowed')
+    }
+
+    return assignees
 }

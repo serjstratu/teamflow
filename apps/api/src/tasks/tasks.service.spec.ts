@@ -1,4 +1,4 @@
-import { ForbiddenException, NotFoundException } from '@nestjs/common'
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { PrismaService } from '../prisma/prisma.service.js'
@@ -6,10 +6,14 @@ import { TasksService } from './tasks.service.js'
 
 describe('TasksService', () => {
     let service: TasksService
+    const includeAssignees = {
+        assignees: { include: { user: { select: { id: true, username: true, firstName: true, lastName: true } } } },
+    }
 
     const prismaMock = {
         workspaceMember: {
             findFirst: vi.fn(),
+            findMany: vi.fn(),
         },
         project: {
             findFirst: vi.fn(),
@@ -20,6 +24,7 @@ describe('TasksService', () => {
             findFirst: vi.fn(),
             update: vi.fn(),
         },
+        taskAssignee: { findMany: vi.fn() },
     }
 
     beforeEach(() => {
@@ -89,7 +94,7 @@ describe('TasksService', () => {
                         },
                     ],
                 },
-                select: { id: true },
+                select: { id: true, visibility: true },
             })
 
             expect(prismaMock.task.create).toHaveBeenCalledWith({
@@ -100,6 +105,7 @@ describe('TasksService', () => {
                     priority: input.priority,
                     createdById: userId,
                 },
+                include: includeAssignees,
             })
 
             expect(task.status).toBe('TODO')
@@ -125,7 +131,44 @@ describe('TasksService', () => {
                     priority: undefined,
                     createdById: userId,
                 },
+                include: includeAssignees,
             })
+        })
+
+        it('creates assignments with one main assignee', async () => {
+            prismaMock.project.findFirst.mockResolvedValue({ id: projectId, visibility: 'WORKSPACE' })
+            prismaMock.workspaceMember.findMany.mockResolvedValue([
+                { user: { id: 'member-1' } }, { user: { id: 'member-2' } },
+            ])
+            await service.create(workspaceId, projectId, userId, {
+                ...input, assignees: ['member-1', 'member-2'], mainAssigneeId: 'member-2',
+            })
+            expect(prismaMock.task.create).toHaveBeenCalledWith(expect.objectContaining({
+                data: expect.objectContaining({
+                    assignees: { create: [
+                        { userId: 'member-1', isMain: false },
+                        { userId: 'member-2', isMain: true },
+                    ] },
+                }),
+            }))
+        })
+
+        it('stores a due date as a calendar date', async () => {
+            await service.create(workspaceId, projectId, userId, {
+                ...input, assignees: [], mainAssigneeId: null, dueDate: '2026-12-31',
+            })
+            expect(prismaMock.task.create).toHaveBeenCalledWith(expect.objectContaining({
+                data: expect.objectContaining({ dueDate: new Date('2026-12-31T00:00:00.000Z') }),
+            }))
+        })
+
+        it('rejects an assignee outside the project', async () => {
+            prismaMock.project.findFirst.mockResolvedValue({ id: projectId, visibility: 'RESTRICTED' })
+            prismaMock.workspaceMember.findMany.mockResolvedValue([])
+            await expect(service.create(workspaceId, projectId, userId, {
+                ...input, assignees: ['other'], mainAssigneeId: null,
+            })).rejects.toThrow(BadRequestException)
+            expect(prismaMock.task.create).not.toHaveBeenCalled()
         })
 
         it('should reject users without active workspace membership', async () => {
@@ -205,6 +248,7 @@ describe('TasksService', () => {
                 orderBy: {
                     createdAt: 'desc',
                 },
+                include: includeAssignees,
             })
         })
 
@@ -249,6 +293,7 @@ describe('TasksService', () => {
 
             expect(prismaMock.task.findFirst).toHaveBeenCalledWith({
                 where: { id: taskId, projectId, deletedAt: null },
+                include: includeAssignees,
             })
         })
 
@@ -303,7 +348,31 @@ describe('TasksService', () => {
             expect(prismaMock.task.update).toHaveBeenCalledWith({
                 where: { id: taskId },
                 data: input,
+                include: includeAssignees,
             })
+        })
+
+        it('changes the main assignee without replacing the requested member list', async () => {
+            prismaMock.project.findFirst.mockResolvedValue({ id: projectId, visibility: 'WORKSPACE' })
+            prismaMock.taskAssignee.findMany.mockResolvedValue([
+                { userId: 'member-1', isMain: true }, { userId: 'member-2', isMain: false },
+            ])
+            prismaMock.workspaceMember.findMany.mockResolvedValue([
+                { user: { id: 'member-1' } }, { user: { id: 'member-2' } },
+            ])
+            await service.update(workspaceId, projectId, taskId, userId, { mainAssigneeId: 'member-2' })
+            expect(prismaMock.task.update).toHaveBeenCalledWith(expect.objectContaining({
+                data: expect.objectContaining({ assignees: { deleteMany: {}, create: [
+                    { userId: 'member-1', isMain: false }, { userId: 'member-2', isMain: true },
+                ] } }),
+            }))
+        })
+
+        it('clears a due date', async () => {
+            await service.update(workspaceId, projectId, taskId, userId, { dueDate: null })
+            expect(prismaMock.task.update).toHaveBeenCalledWith(expect.objectContaining({
+                data: expect.objectContaining({ dueDate: null }),
+            }))
         })
 
         it('should reject when the task does not exist or is deleted', async () => {

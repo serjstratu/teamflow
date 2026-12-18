@@ -47,6 +47,18 @@ export class TasksController {
         )
     }
 
+    @Get('assignees')
+    async getAssignableMembers(
+        @Param('id', ParseUUIDPipe) workspaceId: string,
+        @Param('projectId', ParseUUIDPipe) projectId: string,
+        @Req() request: Request & { user: AuthUser },
+    ) {
+        const assignees = await this.tasksService.getAssignableMembers(
+            workspaceId, projectId, request.user.id,
+        )
+        return { assignees }
+    }
+
     @Get(':taskId')
     async findOne(
         @Param('id', ParseUUIDPipe) workspaceId: string,

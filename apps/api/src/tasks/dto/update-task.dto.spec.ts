@@ -4,6 +4,15 @@ import { describe, expect, it } from 'vitest'
 import { parseUpdateTaskDto } from './update-task.dto.js'
 
 describe('parseUpdateTaskDto', () => {
+  it('sets and clears the due date', () => {
+    expect(parseUpdateTaskDto({ dueDate: '2026-12-31' })).toEqual({ dueDate: '2026-12-31' })
+    expect(parseUpdateTaskDto({ dueDate: null })).toEqual({ dueDate: null })
+  })
+
+  it('rejects an invalid due date', () => {
+    expect(() => parseUpdateTaskDto({ dueDate: '2026-02-30' })).toThrow(BadRequestException)
+  })
+
   it('trims valid title and description fields', () => {
     expect(
       parseUpdateTaskDto({
@@ -46,6 +55,89 @@ describe('parseUpdateTaskDto', () => {
       title: 'a'.repeat(200),
       description: 'a'.repeat(5000),
     })
+  })
+
+  it('allows updating multiple assignees', () => {
+    expect(
+        parseUpdateTaskDto({
+          assignees: ['user-1', 'user-2'],
+        }),
+    ).toEqual({
+      assignees: ['user-1', 'user-2'],
+    })
+  })
+
+  it('allows removing all assignees', () => {
+    expect(
+        parseUpdateTaskDto({
+          assignees: [],
+        }),
+    ).toEqual({
+      assignees: [],
+    })
+  })
+
+  it('allows changing only the main assignee', () => {
+    expect(
+        parseUpdateTaskDto({
+          mainAssigneeId: 'user-2',
+        }),
+    ).toEqual({
+      mainAssigneeId: 'user-2',
+    })
+  })
+
+  it('allows removing the main assignee', () => {
+    expect(
+        parseUpdateTaskDto({
+          mainAssigneeId: null,
+        }),
+    ).toEqual({
+      mainAssigneeId: null,
+    })
+  })
+
+  it('allows updating assignees without specifying a main assignee', () => {
+    expect(
+        parseUpdateTaskDto({
+          assignees: ['user-1', 'user-2'],
+        }),
+    ).toEqual({
+      assignees: ['user-1', 'user-2'],
+    })
+  })
+
+  it('rejects duplicate assignees', () => {
+    expect(() =>
+        parseUpdateTaskDto({
+          assignees: ['user-1', 'user-1'],
+        }),
+    ).toThrow(BadRequestException)
+  })
+
+  it('rejects a main assignee not included in the provided assignees', () => {
+    expect(() =>
+        parseUpdateTaskDto({
+          assignees: ['user-1'],
+          mainAssigneeId: 'user-2',
+        }),
+    ).toThrow(BadRequestException)
+  })
+
+  it('rejects invalid assignee IDs', () => {
+    expect(() =>
+        parseUpdateTaskDto({
+          assignees: ['user-1', null],
+        }),
+    ).toThrow(BadRequestException)
+  })
+
+  it('rejects a non-array assignees value', () => {
+    expect(() =>
+        parseUpdateTaskDto({
+          assignees: 'user-1',
+        }),
+    ).toThrow(BadRequestException)
   })
 
   it('rejects an empty update', () => {
