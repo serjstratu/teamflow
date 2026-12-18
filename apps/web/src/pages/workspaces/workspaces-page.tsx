@@ -1,17 +1,40 @@
 import type { WorkspaceListItem } from '../../features/workspaces/types/workspace.types'
 
-import { Building2, FolderKanban } from 'lucide-react'
+import type { FormEvent } from 'react'
+
+import { Building2, Plus, UsersRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import { WorkspaceCard } from '../../features/workspaces/components/WorkspaceCard'
-import { getWorkspaces } from '../../features/workspaces/services/workspaces.service'
+import { createWorkspace, getWorkspaces } from '../../features/workspaces/services/workspaces.service'
+import { Dialog } from '../../shared/components'
 import styles from './workspaces-page.module.css'
 
 export function WorkspacesPage() {
+  const navigate = useNavigate()
   const [workspaces, setWorkspaces] = useState<WorkspaceListItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
+  const [createOpen, setCreateOpen] = useState(false)
+  const [isCreating, setIsCreating] = useState(false)
+  const [createError, setCreateError] = useState<string | null>(null)
+
+  async function handleCreate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const name = String(new FormData(event.currentTarget).get('name') ?? '').trim()
+    setIsCreating(true)
+    setCreateError(null)
+    try {
+      const { workspace } = await createWorkspace(name)
+      navigate(`/workspaces/${workspace.id}`)
+    } catch (err) {
+      setCreateError(err instanceof Error ? err.message : 'Unable to create workspace. Please try again.')
+    } finally {
+      setIsCreating(false)
+    }
+  }
 
   useEffect(() => {
     let active = true
@@ -38,11 +61,45 @@ export function WorkspacesPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <div>
-          <span className={styles.eyebrow}>YOUR TEAM SPACES</span>
+          <span className={styles.eyebrow}>TEAMFLOW / ORGANIZATION</span>
           <h1>Workspaces</h1>
-          <p>All the workspaces you can access in one place.</p>
+          <p>One place for every team you work with.</p>
         </div>
+        <button type="button" className={styles.createButton} onClick={() => setCreateOpen(true)}>
+          <Plus size={17} /> Create workspace
+        </button>
       </header>
+
+      {!isLoading && !error && workspaces.length > 0 && (
+        <section className={styles.overview} aria-label="Workspace overview">
+          <article className={styles.overviewCard}>
+            <span>Available to you</span>
+            <strong>{workspaces.length}</strong>
+            <small>{workspaces.length === 1 ? 'workspace' : 'workspaces'}</small>
+          </article>
+          <article className={styles.overviewCard}>
+            <span>Owned by you</span>
+            <strong>{workspaces.filter((workspace) => workspace.members[0]?.role === 'OWNER').length}</strong>
+            <small>your teams</small>
+          </article>
+          <article className={styles.overviewCard}>
+            <span>Across your teams</span>
+            <strong>{workspaces.reduce((sum, workspace) => sum + workspace._count.members, 0)}</strong>
+            <small>active memberships</small>
+          </article>
+        </section>
+      )}
+
+      <Dialog open={createOpen} onOpenChange={setCreateOpen} title="Create a workspace" description="Set up a space for your company and team." size="small">
+        <form className={styles.createForm} onSubmit={handleCreate}>
+          <label htmlFor="workspace-name">Workspace name</label>
+          <input id="workspace-name" name="name" maxLength={100} placeholder="e.g. Acme Studio" required autoFocus disabled={isCreating} />
+          {createError && <p className={styles.createError} role="alert">{createError}</p>}
+          <button type="submit" className={styles.createButton} disabled={isCreating}>
+            {isCreating ? 'Creating…' : 'Create workspace'}
+          </button>
+        </form>
+      </Dialog>
 
       {isLoading ? (
         <div className={styles.state} role="status">
@@ -80,10 +137,8 @@ export function WorkspacesPage() {
 
       {!isLoading && !error && workspaces.length > 0 && (
         <div className={styles.listNote}>
-          <FolderKanban size={16} />
-          <span>
-            {workspaces.length} {workspaces.length === 1 ? 'workspace' : 'workspaces'}
-          </span>
+          <UsersRound size={16} />
+          <span>Membership and project totals include active workspace records.</span>
         </div>
       )}
     </main>

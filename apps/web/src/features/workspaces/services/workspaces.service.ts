@@ -9,6 +9,26 @@ export interface WorkspaceInviteInput {
   lastName: string
 }
 
+export async function createWorkspace(name: string): Promise<WorkspaceResponse> {
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name }),
+  })
+
+  if (!response.ok) {
+    if (response.status === 401) {
+      throw new Error('Your session has expired. Please sign in again.')
+    }
+    const body = (await response.json().catch(() => null)) as { message?: string | string[] } | null
+    const message = Array.isArray(body?.message) ? body.message.join(' ') : body?.message
+    throw new Error(message || 'Unable to create workspace. Please try again.')
+  }
+
+  return response.json()
+}
+
 export async function inviteWorkspaceMember(
   workspaceId: string,
   input: WorkspaceInviteInput,

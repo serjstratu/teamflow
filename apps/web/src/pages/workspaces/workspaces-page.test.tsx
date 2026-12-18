@@ -17,6 +17,7 @@ const workspace = {
   updatedAt: '2026-12-01T10:00:00.000Z',
   ownerId: 'owner-1',
   members: [{ role: 'OWNER' as const }],
+  _count: { members: 1, projects: 0 },
 }
 
 function renderWorkspacesPage() {

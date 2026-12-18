@@ -70,6 +70,12 @@ export class WorkspacesService {
             role: true,
           },
         },
+        _count: {
+          select: {
+            members: { where: { status: 'ACTIVE' } },
+            projects: true,
+          },
+        },
       },
       orderBy: {
         createdAt: 'desc',

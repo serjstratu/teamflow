@@ -9,6 +9,10 @@ export interface WorkspaceListItem {
   members: {
     role: WorkspaceRole
   }[]
+  _count: {
+    members: number
+    projects: number
+  }
 }
 
 export interface WorkspaceMember {

@@ -1,8 +1,10 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding: 32px;
+  gap: 26px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 4vw, 56px);
 }
 
 .eyebrow {
@@ -23,8 +25,9 @@
 .header h1 {
   margin: 0;
   color: var(--color-text);
-  font-size: 28px;
-  font-weight: 650;
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
 .header p {
@@ -33,10 +36,53 @@
   font-size: 14px;
 }
 
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.overviewCard {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 18px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.overviewCard span { color: var(--color-text-secondary); font-size: 13px; }
+.overviewCard strong { grid-row: span 2; color: var(--color-text); font-size: 28px; line-height: 1; }
+.overviewCard small { margin-top: 4px; color: var(--color-text-muted); font-size: 11px; }
+
+.createButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.createButton:disabled { opacity: .65; cursor: wait; }
+.createForm { display: flex; flex-direction: column; gap: 12px; }
+.createForm label { color: var(--color-text); font-size: 13px; font-weight: 600; }
+.createForm input { padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 7px; font: inherit; }
+.createError { margin: 0; color: var(--color-danger); font-size: 13px; }
+.createForm .createButton { margin-top: 4px; }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
+  gap: 16px;
 }
 
 .emptyIcon {
@@ -99,4 +145,6 @@
     gap: 24px;
     padding: 24px 18px;
   }
+  .header { align-items: flex-start; gap: 16px; flex-direction: column; }
+  .overview { grid-template-columns: 1fr; }
 }
