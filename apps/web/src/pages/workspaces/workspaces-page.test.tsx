@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -52,7 +52,11 @@ describe('WorkspacesPage', () => {
       'href',
       `/workspaces/${workspace.id}`,
     )
-    expect(screen.getByText('1 workspace')).toBeInTheDocument()
+    const overview = within(screen.getByRole('region', { name: 'Workspace overview' }))
+    const availableCard = within(overview.getAllByRole('article')[0])
+    expect(availableCard.getByText('Available to you')).toBeInTheDocument()
+    expect(availableCard.getByText('1')).toBeInTheDocument()
+    expect(availableCard.getByText('workspace')).toBeInTheDocument()
     expect(screen.getByText('Owner')).toBeInTheDocument()
     expect(getWorkspaces).toHaveBeenCalledOnce()
   })
@@ -65,7 +69,10 @@ describe('WorkspacesPage', () => {
     renderWorkspacesPage()
 
     expect(await screen.findByRole('heading', { name: 'Product team' })).toBeInTheDocument()
-    expect(screen.getByText('2 workspaces')).toBeInTheDocument()
+    const overview = within(screen.getByRole('region', { name: 'Workspace overview' }))
+    const availableCard = within(overview.getAllByRole('article')[0])
+    expect(availableCard.getByText('2')).toBeInTheDocument()
+    expect(availableCard.getByText('workspaces')).toBeInTheDocument()
   })
 
   it('shows the empty state when the user has no workspaces', async () => {
