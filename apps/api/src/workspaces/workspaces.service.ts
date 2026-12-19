@@ -16,6 +16,8 @@ interface InviteWorkspaceMemberInput {
   lastName: string
 }
 
+type WorkspaceInviteInput = InviteWorkspaceMemberInput | { email: string }
+
 @Injectable()
 export class WorkspacesService {
   constructor(
@@ -142,7 +144,7 @@ export class WorkspacesService {
   async inviteMember(
     workspaceId: string,
     inviterId: string,
-    input: InviteWorkspaceMemberInput,
+    input: WorkspaceInviteInput,
   ) {
     const workspace = await this.prisma.workspace.findFirst({
       where: {
@@ -169,18 +171,20 @@ export class WorkspacesService {
     const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000)
 
     const invitee = await this.prisma.$transaction(async (tx) => {
-      const [emailUser, usernameUser] = await Promise.all([
-        tx.user.findUnique({ where: { email: input.email } }),
-        tx.user.findUnique({ where: { username: input.username } }),
-      ])
+      const emailUser = await tx.user.findUnique({ where: { email: input.email } })
+      if (!('username' in input) && !emailUser) {
+        throw new NotFoundException('No account found for this email')
+      }
+      const usernameUser = 'username' in input
+        ? await tx.user.findUnique({ where: { username: input.username } })
+        : null
 
       if (usernameUser && usernameUser.id !== emailUser?.id) {
         throw new ConflictException('Username already exists')
       }
 
-      const user =
-        emailUser ??
-        (await tx.user.create({
+      const user = emailUser ?? ('username' in input
+        ? await tx.user.create({
           data: {
             username: input.username,
             email: input.email,
@@ -194,7 +198,10 @@ export class WorkspacesService {
             firstName: true,
             passwordHash: true,
           },
-        }))
+        })
+        : null)
+
+      if (!user) throw new NotFoundException('No account found for this email')
 
       const existingMembership = await tx.workspaceMember.findUnique({
         where: { workspaceId_userId: { workspaceId, userId: user.id } },

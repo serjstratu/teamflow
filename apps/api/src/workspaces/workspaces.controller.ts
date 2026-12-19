@@ -23,6 +23,10 @@ interface InviteWorkspaceMemberBody {
   lastName: string
 }
 
+interface InviteExistingWorkspaceMemberBody {
+  email: string
+}
+
 const usernamePattern = /^[a-z0-9._-]{3,32}$/
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -42,12 +46,19 @@ function isCreateWorkspaceBody(body: unknown): body is CreateWorkspaceBody {
 
 function parseInviteWorkspaceMemberBody(
   body: unknown,
-): InviteWorkspaceMemberBody {
+): InviteWorkspaceMemberBody | InviteExistingWorkspaceMemberBody {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
     throw new BadRequestException('An invitee object is required')
   }
 
   const candidate = body as Record<string, unknown>
+  if (Object.keys(candidate).length === 1 && 'email' in candidate) {
+    const email = typeof candidate.email === 'string' ? candidate.email.trim().toLowerCase() : ''
+    if (email.length > 254 || !emailPattern.test(email)) {
+      throw new BadRequestException('A valid email address is required')
+    }
+    return { email }
+  }
   if (
     Object.keys(candidate).some(
       (key) => !['username', 'email', 'firstName', 'lastName'].includes(key),

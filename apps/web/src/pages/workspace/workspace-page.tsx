@@ -19,6 +19,7 @@ export function WorkspacePage() {
   const [inviteOpen, setInviteOpen] = useState(false)
   const [inviteBusy, setInviteBusy] = useState(false)
   const [inviteError, setInviteError] = useState('')
+  const [inviteMode, setInviteMode] = useState<'existing' | 'new'>('existing')
   const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
@@ -61,19 +62,21 @@ export function WorkspacePage() {
     setInviteError('')
     const form = event.currentTarget
     const formData = new FormData(form)
-    const invitee = {
-      username: String(formData.get('username')).trim().toLowerCase(),
-      email: String(formData.get('email')).trim().toLowerCase(),
-      firstName: String(formData.get('firstName')).trim(),
-      lastName: String(formData.get('lastName')).trim(),
+    const email = String(formData.get('email') ?? '').trim().toLowerCase()
+    const invitee = inviteMode === 'existing' ? { email } : {
+      username: String(formData.get('username') ?? '').trim().toLowerCase(),
+      email,
+      firstName: String(formData.get('firstName') ?? '').trim(),
+      lastName: String(formData.get('lastName') ?? '').trim(),
     }
 
     try {
       await inviteWorkspaceMember(id, invitee)
       form.reset()
       setInviteOpen(false)
-      toast.success(`${invitee.firstName} ${invitee.lastName} was invited`, {
-        description: `${invitee.email} was added to ${workspace?.name ?? 'the workspace'}.`,
+      setInviteMode('existing')
+      toast.success('Invitation sent', {
+        description: `${email} was added to ${workspace?.name ?? 'the workspace'}.`,
       })
       setReloadKey((key) => key + 1)
     } catch (cause) {
@@ -138,28 +141,39 @@ export function WorkspacePage() {
 
       <Dialog
         open={inviteOpen}
-        onOpenChange={setInviteOpen}
+        onOpenChange={(open) => {
+          setInviteOpen(open)
+          if (!open) { setInviteMode('existing'); setInviteError('') }
+        }}
         title="Invite a teammate"
         description="They’ll receive an email with activation or sign-in instructions."
         size="medium"
       >
           <form className={styles.inviteForm} data-testid="workspace-invite-form" onSubmit={handleInvite}>
-            <label>
-              First name
-              <input name="firstName" autoComplete="given-name" maxLength={80} required disabled={inviteBusy} />
-            </label>
-            <label>
-              Last name
-              <input name="lastName" autoComplete="family-name" maxLength={80} required disabled={inviteBusy} />
-            </label>
+            <div className={styles.inviteModes} aria-label="Account type">
+              <button type="button" aria-pressed={inviteMode === 'existing'} disabled={inviteBusy}
+                onClick={() => { setInviteMode('existing'); setInviteError('') }}>Existing account</button>
+              <button type="button" aria-pressed={inviteMode === 'new'} disabled={inviteBusy}
+                onClick={() => { setInviteMode('new'); setInviteError('') }}>New account</button>
+            </div>
+            {inviteMode === 'new' && <>
+              <label>
+                First name
+                <input name="firstName" autoComplete="given-name" maxLength={80} required disabled={inviteBusy} />
+              </label>
+              <label>
+                Last name
+                <input name="lastName" autoComplete="family-name" maxLength={80} required disabled={inviteBusy} />
+              </label>
+            </>}
             <label>
               Email
               <input name="email" type="email" autoComplete="email" maxLength={254} required disabled={inviteBusy} />
             </label>
-            <label>
+            {inviteMode === 'new' && <label>
               Username
               <input name="username" autoComplete="username" minLength={3} maxLength={32} pattern="[a-zA-Z0-9._-]+" required disabled={inviteBusy} />
-            </label>
+            </label>}
             {inviteError && <p className={styles.inviteError} role="alert">{inviteError}</p>}
             <button type="submit" className={styles.inviteSubmit} disabled={inviteBusy}>
               {inviteBusy ? 'Sending invitation…' : 'Send invitation'}

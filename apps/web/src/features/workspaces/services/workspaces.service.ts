@@ -2,7 +2,7 @@ import type { WorkspaceResponse, WorkspacesResponse } from '../types/workspace.t
 
 const API_URL = '/api/workspaces'
 
-export interface WorkspaceInviteInput {
+export type WorkspaceInviteInput = { email: string } | {
   username: string
   email: string
   firstName: string

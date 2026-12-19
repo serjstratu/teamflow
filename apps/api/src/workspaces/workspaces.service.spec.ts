@@ -211,6 +211,42 @@ describe('WorkspacesService', () => {
       lastName: 'User',
     }
 
+    it('adds an existing account by email without creating another user', async () => {
+      prismaMock.workspace.findFirst.mockResolvedValue({ id: 'workspace-1', name: 'Development Team' })
+      const txMock = {
+        user: {
+          findUnique: vi.fn().mockResolvedValue({
+            id: 'user-2', email: input.email, firstName: input.firstName, passwordHash: 'present',
+          }),
+          create: vi.fn(),
+        },
+        workspaceMember: {
+          findUnique: vi.fn().mockResolvedValue(null),
+          create: vi.fn().mockResolvedValue({}),
+        },
+      }
+      prismaMock.$transaction.mockImplementation(async (callback) => callback(txMock))
+      emailServiceMock.sendWorkspaceInvitationEmail.mockResolvedValue(undefined)
+      await expect(service.inviteMember('workspace-1', 'owner-1', { email: input.email }))
+        .resolves.toEqual({ invited: true, workspaceId: 'workspace-1' })
+      expect(txMock.user.findUnique).toHaveBeenCalledWith({ where: { email: input.email } })
+      expect(txMock.user.create).not.toHaveBeenCalled()
+      expect(txMock.workspaceMember.create).toHaveBeenCalledWith({
+        data: { workspaceId: 'workspace-1', userId: 'user-2', role: 'MEMBER', status: 'ACTIVE' },
+      })
+      expect(emailServiceMock.sendWorkspaceInvitationEmail)
+        .toHaveBeenCalledWith(input.email, input.firstName, 'Development Team', undefined)
+    })
+
+    it('does not create a user when the existing email is unknown', async () => {
+      prismaMock.workspace.findFirst.mockResolvedValue({ id: 'workspace-1', name: 'Development Team' })
+      const txMock = { user: { findUnique: vi.fn().mockResolvedValue(null), create: vi.fn() } }
+      prismaMock.$transaction.mockImplementation(async (callback) => callback(txMock))
+      await expect(service.inviteMember('workspace-1', 'owner-1', { email: input.email }))
+        .rejects.toThrow(NotFoundException)
+      expect(txMock.user.create).not.toHaveBeenCalled()
+    })
+
     it('creates an account, workspace membership, and activation email for a new user', async () => {
       prismaMock.workspace.findFirst.mockResolvedValue({
         id: 'workspace-1',

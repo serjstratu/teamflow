@@ -103,6 +103,7 @@ describe('WorkspacePage', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Invite a teammate' })
     const form = within(dialog).getByTestId('workspace-invite-form')
 
+    await user.click(within(form).getByRole('button', { name: 'New account' }))
     await user.type(within(form).getByLabelText('First name'), ' New ')
     await user.type(within(form).getByLabelText('Last name'), ' Teammate ')
     await user.type(within(form).getByLabelText('Email'), 'NEW@EXAMPLE.COM')
@@ -119,6 +120,18 @@ describe('WorkspacePage', () => {
     })
     await waitFor(() => expect(getWorkspace).toHaveBeenCalledTimes(2))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('invites an existing account using its email', async () => {
+    const user = userEvent.setup()
+    renderWorkspacePage()
+    await user.click(await screen.findByTestId('workspace-invite-button'))
+    const dialog = within(await screen.findByRole('dialog', { name: 'Invite a teammate' }))
+    expect(dialog.getByRole('button', { name: 'Existing account' })).toHaveAttribute('aria-pressed', 'true')
+    await user.type(dialog.getByLabelText('Email'), 'ALEX@EXAMPLE.COM')
+    await user.click(dialog.getByRole('button', { name: 'Send invitation' }))
+    await waitFor(() => expect(inviteWorkspaceMember).toHaveBeenCalledWith(workspace.id, { email: 'alex@example.com' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
   it('shows an error when the workspace cannot be loaded', async () => {
