@@ -1,0 +1,112 @@
+.trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 140px;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.trigger:hover {
+    background: var(--color-surface-hover);
+}
+
+.trigger:focus-visible {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.trigger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.value {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.triggerIcon {
+    display: flex;
+    align-items: center;
+    color: #9ca3af;
+}
+
+.content {
+    z-index: 1100;
+    min-width: 140px;
+    max-height: min(320px, 70vh);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+    animation: contentShow 120ms ease-out;
+}
+
+.viewport {
+    padding: 4px;
+}
+
+.item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 36px;
+    padding: 7px 30px 7px 9px;
+    border-radius: 6px;
+    color: var(--color-text);
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.item[data-highlighted] {
+    background: var(--color-surface-hover);
+}
+
+.item[data-disabled] {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.itemIndicator {
+    position: absolute;
+    right: 9px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-primary);
+}
+
+.scrollButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    color: var(--color-text-secondary);
+}
+
+@keyframes contentShow {
+    from {
+        opacity: 0;
+        transform: translateY(-3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

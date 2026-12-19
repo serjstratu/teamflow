@@ -1,7 +1,8 @@
 import type { Project, ProjectStatus } from '../../../types'
 
-import { Building2, LockKeyhole } from 'lucide-react'
+import { Archive, Building2, CheckCircle2, LockKeyhole, PauseCircle, PlayCircle } from 'lucide-react'
 
+import { Select } from '../../../shared/components'
 import styles from '../projects-page.module.css'
 
 const statuses: ProjectStatus[] = ['ACTIVE', 'ON_HOLD', 'COMPLETED', 'ARCHIVED']
@@ -12,6 +13,8 @@ const statusLabels: Record<ProjectStatus, string> = {
   COMPLETED: 'Completed',
   ARCHIVED: 'Archived',
 }
+
+const statusIcons = { ACTIVE: PlayCircle, ON_HOLD: PauseCircle, COMPLETED: CheckCircle2, ARCHIVED: Archive }
 
 const statusClasses: Record<ProjectStatus, string> = {
   ACTIVE: styles.statusActive,
@@ -53,19 +56,9 @@ export function ProjectCard({ project, canManage, isUpdating, onStatusChange }: 
           )}
         </span>
         {canManage && (
-          <label className={styles.statusControl}>
-            <span className={styles.visuallyHidden}>Change status for {project.name}</span>
-            <select
-              aria-label={`Change status for ${project.name}`}
-              value={project.status}
-              onChange={(event) => onStatusChange(project, event.target.value as ProjectStatus)}
-              disabled={isUpdating}
-            >
-              {statuses.map((status) => (
-                <option key={status} value={status}>{statusLabels[status]}</option>
-              ))}
-            </select>
-          </label>
+          <Select<ProjectStatus> ariaLabel={`Change status for ${project.name}`} value={project.status}
+            onChange={(status) => onStatusChange(project, status)} disabled={isUpdating}
+            options={statuses.map((status) => ({ value: status, label: statusLabels[status], icon: statusIcons[status], color: `var(--color-${status === 'ACTIVE' ? 'success' : status === 'ON_HOLD' ? 'warning' : status === 'COMPLETED' ? 'primary' : 'text-muted'})` }))} />
         )}
       </footer>
     </article>

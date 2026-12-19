@@ -55,7 +55,8 @@ describe('TasksPage assignments', () => {
     await user.type(dialog.getByLabelText('Title'), 'Write notes')
     await user.click(await dialog.findByRole('checkbox', { name: 'Anna Lee' }))
     await user.click(dialog.getByRole('checkbox', { name: 'Sam Fox' }))
-    await user.selectOptions(dialog.getByLabelText('Main assignee'), 'user-2')
+    await user.click(dialog.getByRole('combobox', { name: 'Main assignee' }))
+    await user.click(screen.getByRole('option', { name: 'Sam Fox' }))
     await user.click(dialog.getByRole('button', { name: 'Create task' }))
     await waitFor(() => expect(createTask).toHaveBeenCalledWith('workspace-1', 'project-1', {
       title: 'Write notes', priority: 'NOT_URGENT', assignees: ['user-1', 'user-2'], mainAssigneeId: 'user-2',
@@ -74,8 +75,10 @@ describe('TasksPage assignments', () => {
     await user.type(edit.getByLabelText('Title'), 'Updated release')
     await user.clear(edit.getByLabelText('Due date'))
     await user.type(edit.getByLabelText('Due date'), '2027-01-15')
-    await user.selectOptions(edit.getByLabelText('Status'), 'IN_PROGRESS')
-    await user.selectOptions(edit.getByLabelText('Priority'), 'URGENT')
+    await user.click(edit.getByRole('combobox', { name: 'Status' }))
+    await user.click(screen.getByRole('option', { name: 'In progress' }))
+    await user.click(edit.getByRole('combobox', { name: 'Priority' }))
+    await user.click(screen.getByRole('option', { name: 'Urgent' }))
     await user.click(edit.getByRole('button', { name: 'Save changes' }))
     await waitFor(() => expect(updateTask).toHaveBeenCalledWith('workspace-1', 'project-1', 'task-1', {
       title: 'Updated release', description: null, priority: 'URGENT', status: 'IN_PROGRESS',

@@ -9,6 +9,7 @@ import { createProject, getProjects, updateProject } from '../../features/projec
 import { CreateProjectDialog } from './components/CreateProjectDialog.tsx'
 import { ProjectsList } from './components/ProjectsList.tsx'
 import { getWorkspaces } from '../../features/workspaces/services/workspaces.service.ts'
+import { Select } from '../../shared/components'
 import styles from './projects-page.module.css'
 
 export function ProjectsPage() {
@@ -122,21 +123,9 @@ export function ProjectsPage() {
           <p>Keep your workspace projects organized and moving forward.</p>
         </div>
         <div className={styles.headerActions}>
-          <label className={styles.workspacePicker}>
-            <Building2 size={17} aria-hidden="true" />
-            <span className={styles.visuallyHidden}>Workspace</span>
-            <select
-              aria-label="Select workspace"
-              value={selectedWorkspaceId}
-              onChange={(event) => setSelectedWorkspaceId(event.target.value)}
-              disabled={isLoadingWorkspaces || workspaces.length === 0}
-            >
-              {workspaces.length === 0 && <option value="">No workspaces</option>}
-              {workspaces.map((workspace) => (
-                <option key={workspace.id} value={workspace.id}>{workspace.name}</option>
-              ))}
-            </select>
-          </label>
+          <Select ariaLabel="Select workspace" value={selectedWorkspaceId} onChange={setSelectedWorkspaceId}
+            placeholder="No workspaces" disabled={isLoadingWorkspaces || workspaces.length === 0}
+            options={workspaces.map((workspace) => ({ value: workspace.id, label: workspace.name, icon: Building2 }))} />
           {canManageProjects && (
             <button className={styles.createButton} type="button" onClick={() => setIsCreateOpen(true)}>
               <Plus size={17} aria-hidden="true" /> New project

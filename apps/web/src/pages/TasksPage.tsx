@@ -3,7 +3,7 @@ import type { Project } from '../types'
 import type { Task, TaskPerson, TaskPriority, TaskStatus } from '../features/tasks/types/task.types'
 import type { WorkspaceListItem } from '../features/workspaces/types/workspace.types'
 
-import { Building2, CalendarDays, CheckCircle2, Circle, Clock3, FolderKanban, ListTodo, Pencil, Plus, Search, Trash2 } from 'lucide-react'
+import { AlertCircle, Building2, CalendarDays, CheckCircle2, Circle, Clock3, Flag, FolderKanban, ListTodo, Pencil, Plus, Search, Trash2, UserRound, UserRoundX } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -11,7 +11,7 @@ import { toast } from 'sonner'
 import { getProjects } from '../features/projects/services/projects.service'
 import { createTask, deleteTask, getAssignableMembers, getTasks, updateTask } from '../features/tasks/services/tasks.service'
 import { getWorkspaces } from '../features/workspaces/services/workspaces.service'
-import { Dialog } from '../shared/components'
+import { Dialog, Select } from '../shared/components'
 import styles from './tasks-page.module.css'
 
 const columns = [
@@ -25,6 +25,13 @@ const priorities: { value: TaskPriority; label: string }[] = [
   { value: 'IMPORTANT', label: 'Important' },
   { value: 'URGENT', label: 'Urgent' },
 ]
+const priorityOptions = priorities.map((item) => ({
+  ...item,
+  icon: item.value === 'URGENT' ? AlertCircle : item.value === 'IMPORTANT' ? Flag : Circle,
+  color: `var(--color-${item.value === 'URGENT' ? 'danger' : item.value === 'IMPORTANT' ? 'warning' : 'text-muted'})`,
+}))
+const statusOptions = columns.map((column) => ({ value: column.status, label: column.label, icon: column.icon }))
+const noMainAssignee = '__none__'
 
 function personName(person: TaskPerson) {
   return `${person.firstName} ${person.lastName}`.trim() || person.username
@@ -78,6 +85,8 @@ function TaskDialog({ task, workspaceId, projectId, open, onOpenChange, onSave, 
   const [members, setMembers] = useState<TaskPerson[]>([])
   const [selected, setSelected] = useState<string[]>(() => task?.assignees.map((item) => item.userId) ?? [])
   const [mainId, setMainId] = useState(() => task?.assignees.find((item) => item.isMain)?.userId ?? '')
+  const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? 'NOT_URGENT')
+  const [status, setStatus] = useState<TaskStatus>(task?.status ?? 'TODO')
   const [memberError, setMemberError] = useState('')
   const [membersLoading, setMembersLoading] = useState(true)
   const [memberRetry, setMemberRetry] = useState(0)
@@ -139,9 +148,9 @@ function TaskDialog({ task, workspaceId, projectId, open, onOpenChange, onSave, 
         <label>Title<input name="title" defaultValue={task?.title ?? ''} maxLength={200} required placeholder="What needs to be done?" disabled={busy} /></label>
         <label>Description <textarea name="description" defaultValue={task?.description ?? ''} maxLength={5000} rows={4} placeholder="Add details" disabled={busy} /></label>
         <label>Due date<input type="date" name="dueDate" defaultValue={task?.dueDate?.slice(0, 10) ?? ''} disabled={busy} /></label>
-        <label>Priority<select name="priority" defaultValue={task?.priority ?? 'NOT_URGENT'} disabled={busy}>
-          {priorities.map((priority) => <option key={priority.value} value={priority.value}>{priority.label}</option>)}
-        </select></label>
+        <div className={styles.selectField}><span>Priority</span>
+          <Select<TaskPriority> name="priority" ariaLabel="Priority" value={priority} onChange={setPriority} options={priorityOptions} disabled={busy} />
+        </div>
         <fieldset className={styles.memberField} disabled={busy || membersLoading}>
           <legend>Assignees</legend>
           {membersLoading ? <p role="status">Loading members…</p> : memberError ? <p role="alert">{memberError}
@@ -155,14 +164,18 @@ function TaskDialog({ task, workspaceId, projectId, open, onOpenChange, onSave, 
             </label>)}
           </div> : <p>No members available for this project.</p>}
         </fieldset>
-        <label>Main assignee<select name="mainAssigneeId" value={mainId} onChange={(event) => setMainId(event.target.value)} disabled={busy || membersLoading || !selected.length}>
-          <option value="">No main assignee</option>
-          {choices.filter((person) => selected.includes(person.id)).map((person) =>
-            <option key={person.id} value={person.id}>{personName(person)}</option>)}
-        </select></label>
-        {task && <label>Status<select name="status" defaultValue={task.status} disabled={busy}>
-          {columns.map((column) => <option key={column.status} value={column.status}>{column.label}</option>)}
-        </select></label>}
+        <div className={styles.selectField}><span>Main assignee</span>
+          <input type="hidden" name="mainAssigneeId" value={mainId} />
+          <Select ariaLabel="Main assignee" value={mainId || noMainAssignee}
+            onChange={(id) => setMainId(id === noMainAssignee ? '' : id)} disabled={busy || membersLoading || !selected.length}
+            options={[
+              { value: noMainAssignee, label: 'No main assignee', icon: UserRoundX },
+              ...choices.filter((person) => selected.includes(person.id)).map((person) => ({ value: person.id, label: personName(person), icon: UserRound })),
+            ]} />
+        </div>
+        {task && <div className={styles.selectField}><span>Status</span>
+          <Select<TaskStatus> name="status" ariaLabel="Status" value={status} onChange={setStatus} options={statusOptions} disabled={busy} />
+        </div>}
         {error && <p className={styles.errorText} role="alert">{error}</p>}
         {confirmDelete && <p className={styles.errorText}>Delete this task? This removes it from the board.</p>}
         <div className={styles.formActions}>
@@ -280,30 +293,18 @@ export function TasksPage() {
       </header>
 
       <section className={styles.toolbar} aria-label="Task controls">
-        <label className={styles.picker}><Building2 size={17} /><span className={styles.srOnly}>Workspace</span>
-          <select value={workspaceId} disabled={workspaceLoading || !workspaces.length}
-            onChange={(event) => { setWorkspaceId(event.target.value); setProjectWorkspaceId(''); setError('') }}>
-            {!workspaces.length && <option value="">No workspaces</option>}
-            {workspaces.map((workspace) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}
-          </select>
-        </label>
-        <label className={styles.picker}><FolderKanban size={17} /><span className={styles.srOnly}>Project</span>
-          <select value={activeProjectId} disabled={!activeProjectId}
-            onChange={(event) => { setProjectId(event.target.value); setError('') }}>
-            {!activeProjectId && <option value="">Select project</option>}
-            {projectWorkspaceId === workspaceId && projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
-          </select>
-        </label>
+        <Select ariaLabel="Workspace" value={workspaceId} disabled={workspaceLoading || !workspaces.length}
+          placeholder="No workspaces" onChange={(id) => { setWorkspaceId(id); setProjectWorkspaceId(''); setError('') }}
+          options={workspaces.map((workspace) => ({ value: workspace.id, label: workspace.name, icon: Building2 }))} />
+        <Select ariaLabel="Project" value={activeProjectId} disabled={!activeProjectId} placeholder="Select project"
+          onChange={(id) => { setProjectId(id); setError('') }}
+          options={projectWorkspaceId === workspaceId ? projects.map((project) => ({ value: project.id, label: project.name, icon: FolderKanban })) : []} />
         <div className={styles.filters}>
           <label className={styles.search}><Search size={16} /><span className={styles.srOnly}>Search tasks</span>
             <input placeholder="Search tasks" value={search} onChange={(event) => setSearch(event.target.value)} />
           </label>
-          <label className={styles.picker}><span className={styles.srOnly}>Filter by priority</span>
-            <select value={priorityFilter} onChange={(event) => setPriorityFilter(event.target.value)}>
-              <option value="ALL">All priorities</option>
-              {priorities.map((priority) => <option key={priority.value} value={priority.value}>{priority.label}</option>)}
-            </select>
-          </label>
+          <Select ariaLabel="Filter by priority" value={priorityFilter} onChange={setPriorityFilter}
+            options={[{ value: 'ALL', label: 'All priorities', icon: Flag }, ...priorityOptions]} />
         </div>
       </section>
 

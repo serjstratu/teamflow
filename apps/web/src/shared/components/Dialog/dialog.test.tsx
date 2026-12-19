@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-import { Dialog } from './Dialog'
+import { Dialog } from './dialog.tsx'
 
 describe('Dialog', () => {
     it('should render dialog with title and children', () => {

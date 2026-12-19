@@ -98,6 +98,17 @@
   gap: 16px;
 }
 
+.selectField {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.selectField > button { width: 100%; }
+
 .createForm label {
   display: flex;
   flex-direction: column;

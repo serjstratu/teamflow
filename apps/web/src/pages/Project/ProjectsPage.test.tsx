@@ -60,7 +60,7 @@ describe('ProjectsPage', () => {
 
     expect(await screen.findByRole('heading', { name: 'Website refresh' })).toBeInTheDocument()
     expect(screen.getByText('Restricted')).toBeInTheDocument()
-    expect(screen.getByText('Active', { selector: 'span' })).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Change status for Website refresh' })).toHaveTextContent('Active')
     expect(getProjects).toHaveBeenCalledWith(ownerWorkspace.id)
   })
 
@@ -72,7 +72,8 @@ describe('ProjectsPage', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Create a project' })
     await user.type(within(dialog).getByLabelText('Project name'), 'Planning')
     await user.type(within(dialog).getByLabelText(/Description/), 'Quarterly planning work')
-    await user.selectOptions(within(dialog).getByLabelText('Visibility'), 'RESTRICTED')
+    await user.click(within(dialog).getByRole('combobox', { name: 'Visibility' }))
+    await user.click(screen.getByRole('option', { name: /Restricted/ }))
     await user.click(within(dialog).getByRole('button', { name: 'Create project' }))
 
     await waitFor(() => {
@@ -89,10 +90,8 @@ describe('ProjectsPage', () => {
     vi.mocked(getProjects).mockResolvedValue({ projects: [project] })
     render(<ProjectsPage />)
 
-    await user.selectOptions(
-      await screen.findByRole('combobox', { name: 'Change status for Website refresh' }),
-      'COMPLETED',
-    )
+    await user.click(await screen.findByRole('combobox', { name: 'Change status for Website refresh' }))
+    await user.click(screen.getByRole('option', { name: 'Completed' }))
 
     await waitFor(() => {
       expect(updateProject).toHaveBeenCalledWith(ownerWorkspace.id, project.id, {
