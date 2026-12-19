@@ -15,7 +15,10 @@ import { parseUpdateTaskDto } from './dto/update-task.dto.js';
 import { TasksService } from './tasks.service.js'
 import type { AuthUser } from '../auth/auth.types.js'
 
-@Controller('workspaces/:id/projects/:projectId/tasks')
+@Controller([
+    'api/workspaces/:id/projects/:projectId/tasks',
+    'workspaces/:id/projects/:projectId/tasks',
+])
 export class TasksController {
     constructor(private readonly tasksService: TasksService) {}
 
