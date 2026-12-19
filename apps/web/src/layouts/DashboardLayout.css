@@ -15,6 +15,21 @@
   background: #fff;
 }
 
+.sidebar-collapsed {
+  width: 68px;
+  flex-basis: 68px;
+  padding-inline: 12px;
+}
+
+.sidebar-collapsed .nav-link {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.sidebar-collapsed .sidebar-footer button {
+  padding-inline: 0;
+}
+
 .dashboard-content {
   min-width: 0;
   flex: 1;

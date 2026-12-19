@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../features/auth/hooks/useAuth.ts'
 import './Footer.css'
 
-export function Footer() {
+export function Footer({ collapsed }: { collapsed: boolean }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
@@ -28,7 +28,7 @@ export function Footer() {
 
   return (
     <footer className="sidebar-footer">
-      {user && (
+      {user && !collapsed && (
         <div className="user-info">
           <strong>
             {user.firstName} {user.lastName}
@@ -39,9 +39,9 @@ export function Footer() {
 
       {error && <p role="alert">{error}</p>}
 
-      <button type="button" onClick={handleLogout} disabled={isLoggingOut}>
+      <button type="button" onClick={handleLogout} disabled={isLoggingOut} aria-label={isLoggingOut ? 'Signing out...' : 'Sign out'} title={collapsed ? 'Sign out' : undefined}>
         <LogOut size={16} />
-        {isLoggingOut ? 'Signing out...' : 'Sign out'}
+        {!collapsed && (isLoggingOut ? 'Signing out...' : 'Sign out')}
       </button>
     </footer>
   )

@@ -28,7 +28,7 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      command: 'pnpm --filter web exec vite --port 5187',
+      command: 'pnpm --filter web exec vite --port 5187 --bypass-lock',
       url: 'http://localhost:5187',
       env: { VITE_API_PROXY_TARGET: 'http://localhost:3100' },
       reuseExistingServer: false,
