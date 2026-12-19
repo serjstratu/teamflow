@@ -11,6 +11,7 @@ import { UsersModule } from './users/users.module.js'
 import { WorkspacesModule } from './workspaces/workspaces.module.js'
 import { ProjectsModule } from './projects/projects.module.js'
 import { TasksModule } from './tasks/tasks.module.js'
+import {TeamModule} from "./team/team.module.js";
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule()
 
@@ -28,6 +29,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule()
     WorkspacesModule,
     ProjectsModule,
     TasksModule,
+    TeamModule,
     ObserveModule.forRoot({
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',

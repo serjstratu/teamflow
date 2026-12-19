@@ -1,0 +1,125 @@
+import {
+    ForbiddenException,
+    Injectable
+} from '@nestjs/common'
+
+import { PrismaService } from '../prisma/prisma.service.js'
+
+@Injectable()
+export class TeamService {
+    constructor(private readonly prisma: PrismaService) {}
+
+    async findAll(workspaceId: string, userId: string) {
+        const membership = await this.prisma.workspaceMember.findFirst({
+            where: {
+                workspaceId,
+                userId,
+                status: 'ACTIVE',
+            },
+            select: { id: true },
+        })
+
+        if (!membership) {
+            throw new ForbiddenException(
+                'You do not have access to this workspace',
+            )
+        }
+
+        const members = await this.prisma.workspaceMember.findMany({
+            where: {
+                workspaceId,
+                status: 'ACTIVE',
+            },
+            select: {
+                role: true,
+                user: {
+                    select: {
+                        id: true,
+                        username: true,
+                        firstName: true,
+                        lastName: true,
+                        assignedTasks: {
+                            where: {
+                                task: {
+                                    deletedAt: null,
+                                    project: {
+                                        workspaceId,
+                                        OR: [
+                                            { visibility: 'WORKSPACE' },
+                                            {
+                                                visibility: 'RESTRICTED',
+                                                members: {
+                                                    some: { userId },
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            },
+                            select: {
+                                isMain: true,
+                                task: {
+                                    select: {
+                                        id: true,
+                                        title: true,
+                                        status: true,
+                                        priority: true,
+                                        dueDate: true,
+                                        createdAt: true,
+                                        project: {
+                                            select: {
+                                                id: true,
+                                                name: true,
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+            orderBy: [
+                { user: { firstName: 'asc' } },
+                { user: { lastName: 'asc' } },
+            ],
+        })
+
+        return members.map(({ role, user }) => {
+            const tasks = user.assignedTasks.map(
+                ({ isMain, task }) => ({
+                    ...task,
+                    isMain,
+                }),
+            )
+
+            const workload = {
+                total: tasks.length,
+                todo: tasks.filter(
+                    (task) => task.status === 'TODO',
+                ).length,
+                inProgress: tasks.filter(
+                    (task) => task.status === 'IN_PROGRESS',
+                ).length,
+                done: tasks.filter(
+                    (task) => task.status === 'DONE',
+                ).length,
+            }
+
+            return {
+                user: {
+                    id: user.id,
+                    username: user.username,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
+                },
+                role,
+                workload: {
+                    ...workload,
+                    current: workload.todo + workload.inProgress,
+                },
+                tasks,
+            }
+        })
+    }
+}

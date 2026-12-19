@@ -2,6 +2,7 @@ import { BadRequestException, ForbiddenException, NotFoundException } from '@nes
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { PrismaService } from '../prisma/prisma.service.js'
+import { parseCreateTaskDto } from './dto/create-task.dto.js'
 import { TasksService } from './tasks.service.js'
 
 describe('TasksService', () => {
@@ -42,6 +43,8 @@ describe('TasksService', () => {
             title: 'Implement task management',
             description: 'Create the initial task API',
             priority: 'IMPORTANT' as const,
+            assignees: [],
+            mainAssigneeId: null,
         }
 
         const task = {
@@ -120,7 +123,7 @@ describe('TasksService', () => {
                 workspaceId,
                 projectId,
                 userId,
-                inputWithoutPriority as typeof input,
+                parseCreateTaskDto(inputWithoutPriority),
             )
 
             expect(prismaMock.task.create).toHaveBeenCalledWith({
@@ -128,7 +131,7 @@ describe('TasksService', () => {
                     projectId,
                     title: inputWithoutPriority.title,
                     description: undefined,
-                    priority: undefined,
+                    priority: 'NOT_URGENT',
                     createdById: userId,
                 },
                 include: includeAssignees,
