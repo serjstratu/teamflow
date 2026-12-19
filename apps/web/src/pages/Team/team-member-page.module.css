@@ -1,0 +1,280 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    color: var(--color-text-secondary, #64748b);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.backLink:hover {
+    color: var(--color-primary, #16a36a);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e8ecef;
+    border-radius: 12px;
+}
+
+.profileMain {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.memberInfo {
+    min-width: 0;
+}
+
+.memberInfo h1 {
+    margin: 0;
+    color: #172b24;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.memberInfo p {
+    margin: 5px 0 0;
+    color: #7b8790;
+    font-size: 14px;
+}
+
+.workloadSection,
+.tasksSection {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.sectionHeader h2 {
+    margin: 0;
+    color: #172b24;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.sectionHeader p {
+    margin: 5px 0 0;
+    color: #84909a;
+    font-size: 13px;
+}
+
+.currentWorkload,
+.taskCount {
+    flex-shrink: 0;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.statCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e8ecef;
+    border-radius: 10px;
+}
+
+.statIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #159b63;
+    background: #eaf7f0;
+    border-radius: 8px;
+}
+
+.statValue {
+    color: #172b24;
+    font-size: 25px;
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+.statLabel {
+    color: #84909a;
+    font-size: 13px;
+}
+
+.tasksSection {
+    min-width: 0;
+}
+
+.tableWrapper {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #e8ecef;
+    border-radius: 10px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.table th {
+    padding: 13px 16px;
+    color: #84909a;
+    background: #fafbfc;
+    border-bottom: 1px solid #e8ecef;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eef1f3;
+    color: #34443d;
+    font-size: 13px;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background: #fafcfb;
+}
+
+.taskTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #24352d;
+    font-weight: 500;
+}
+
+.projectName {
+    display: block;
+    margin-top: 5px;
+    color: #84909a;
+    font-size: 12px;
+}
+
+.dateCell {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #64748b !important;
+}
+
+.emptyState,
+.stateCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 40px 24px;
+    color: #84909a;
+    background: #fff;
+    border: 1px solid #e8ecef;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.emptyState p,
+.stateCard p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.stateIcon {
+    color: #159b63;
+}
+
+.retryButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    color: #fff;
+    background: #159b63;
+    border: none;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.retryButton:hover {
+    background: #118653;
+}
+
+@media (max-width: 768px) {
+    .statsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile {
+        padding: 18px;
+    }
+
+    .memberInfo h1 {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page {
+        gap: 20px;
+    }
+
+    .profile {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .sectionHeader {
+        align-items: flex-start;
+    }
+
+    .statCard {
+        padding: 14px;
+    }
+
+    .statValue {
+        font-size: 22px;
+    }
+}

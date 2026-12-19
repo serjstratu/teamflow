@@ -1,9 +1,11 @@
 import { RotateCw, Users } from 'lucide-react'
-import type { TeamMember } from '../types/team.types.ts'
+import { Link } from 'react-router-dom'
 import { Avatar, Badge } from '../../../shared/components'
+import type { TeamMember } from '../types/team.types.ts'
 import styles from './team-list.module.css'
 
 interface TeamListProps {
+    workspaceId: string
     team: TeamMember[]
     isLoading: boolean
     error: string
@@ -16,7 +18,7 @@ const roleVariants = {
     MEMBER: 'default',
 } as const
 
-export function TeamList({team, isLoading, error, onRetry,}: TeamListProps) {
+export function TeamList({workspaceId, team, isLoading, error, onRetry,}: TeamListProps) {
     if (isLoading) {
         return (
             <div className={styles.stateCard}>
@@ -70,7 +72,10 @@ export function TeamList({team, isLoading, error, onRetry,}: TeamListProps) {
                     {team.map((member) => (
                         <tr key={member.user.id}>
                             <td>
-                                <div className={styles.member}>
+                                <Link
+                                    to={`/team/${encodeURIComponent(workspaceId)}/members/${encodeURIComponent(member.user.id)}`}
+                                    className={styles.memberLink}
+                                >
                                     <Avatar
                                         firstName={member.user.firstName}
                                         lastName={member.user.lastName}
@@ -78,12 +83,12 @@ export function TeamList({team, isLoading, error, onRetry,}: TeamListProps) {
                                     />
 
                                     <div className={styles.memberInfo}>
-                                            <span>
-                                                {member.user.firstName} {member.user.lastName}
-                                            </span>
+                                        <span>
+                                            {member.user.firstName} {member.user.lastName}
+                                        </span>
                                         <small>@{member.user.username}</small>
                                     </div>
-                                </div>
+                                </Link>
                             </td>
 
                             <td>

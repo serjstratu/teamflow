@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getWorkspaceTeam } from './team.service.ts'
+import { getWorkspaceTeam, getWorkspaceTeamMember } from './team.service.ts'
 
 describe('getWorkspaceTeam', () => {
     const workspaceId = 'workspace-123'
@@ -105,6 +105,43 @@ describe('getWorkspaceTeam', () => {
 
         await expect(getWorkspaceTeam(workspaceId)).rejects.toThrow(
             'Unable to load team members. Please try again.',
+        )
+    })
+})
+
+describe('getWorkspaceTeamMember', () => {
+    beforeEach(() => {
+        vi.stubGlobal('fetch', vi.fn())
+    })
+
+    afterEach(() => {
+        vi.restoreAllMocks()
+        vi.unstubAllGlobals()
+    })
+
+    it('requests only the selected member with encoded IDs', async () => {
+        const body = { member: { user: { id: 'user-1' } } }
+        vi.mocked(fetch).mockResolvedValue({
+            ok: true,
+            json: vi.fn().mockResolvedValue(body),
+        } as unknown as Response)
+
+        await expect(getWorkspaceTeamMember('workspace/1', 'user/1')).resolves.toEqual(body)
+        expect(fetch).toHaveBeenCalledWith(
+            '/api/workspaces/workspace%2F1/team/user%2F1',
+            { credentials: 'include' },
+        )
+    })
+
+    it('returns null when the member is not found', async () => {
+        vi.mocked(fetch).mockResolvedValue({ ok: false, status: 404 } as Response)
+        await expect(getWorkspaceTeamMember('w1', 'u1')).resolves.toBeNull()
+    })
+
+    it('propagates access errors', async () => {
+        vi.mocked(fetch).mockResolvedValue({ ok: false, status: 403 } as Response)
+        await expect(getWorkspaceTeamMember('w1', 'u1')).rejects.toThrow(
+            'You do not have access to this workspace.',
         )
     })
 })

@@ -1,5 +1,6 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getWorkspaces } from '../../features/workspaces/services/workspaces.service.ts'
@@ -31,6 +32,10 @@ const member: TeamMember = {
   tasks: [],
 }
 
+function renderPage() {
+  return render(<MemoryRouter><TeamPage /></MemoryRouter>)
+}
+
 describe('TeamPage', () => {
   beforeEach(() => {
     vi.mocked(getWorkspaces).mockReset()
@@ -42,7 +47,7 @@ describe('TeamPage', () => {
   it('loads the first workspace and displays members and workload', async () => {
     vi.mocked(getWorkspaces).mockResolvedValue({ workspaces: [workspace('w1', 'Acme')] })
     vi.mocked(getWorkspaceTeam).mockResolvedValue({ team: [member] })
-    render(<TeamPage />)
+    renderPage()
 
     expect(screen.getByRole('heading', { name: 'Team' })).toBeInTheDocument()
     const row = await screen.findByRole('row', { name: /Alex Smith/ })
@@ -55,7 +60,7 @@ describe('TeamPage', () => {
 
   it('shows an empty state when there are no workspaces', async () => {
     vi.mocked(getWorkspaces).mockResolvedValue({ workspaces: [] })
-    render(<TeamPage />)
+    renderPage()
 
     expect(await screen.findByText('Create or join a workspace first')).toBeInTheDocument()
     expect(getWorkspaceTeam).not.toHaveBeenCalled()
@@ -68,7 +73,7 @@ describe('TeamPage', () => {
       .mockResolvedValueOnce({ workspaces: [workspace('w1', 'Acme')] })
     vi.mocked(getWorkspaceTeam).mockResolvedValue({ team: [member] })
     const user = userEvent.setup()
-    render(<TeamPage />)
+    renderPage()
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Workspace unavailable')
     await user.click(screen.getByRole('button', { name: 'Try again' }))
@@ -82,7 +87,7 @@ describe('TeamPage', () => {
       .mockRejectedValueOnce(new Error('Team unavailable'))
       .mockResolvedValueOnce({ team: [member] })
     const user = userEvent.setup()
-    render(<TeamPage />)
+    renderPage()
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Team unavailable')
     await user.click(screen.getByRole('button', { name: 'Try again' }))
@@ -98,7 +103,7 @@ describe('TeamPage', () => {
       .mockResolvedValueOnce({ team: [member] })
       .mockResolvedValueOnce({ team: [] })
     const user = userEvent.setup()
-    render(<TeamPage />)
+    renderPage()
 
     expect(await screen.findByText('Alex Smith')).toBeInTheDocument()
     await user.click(screen.getByRole('combobox', { name: 'Select workspace' }))

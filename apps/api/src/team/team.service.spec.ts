@@ -1,4 +1,4 @@
-import { ForbiddenException } from '@nestjs/common'
+import { ForbiddenException, NotFoundException } from '@nestjs/common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { PrismaService } from '../prisma/prisma.service.js'
@@ -307,6 +307,40 @@ describe('TeamService', () => {
                     id: true,
                 },
             })
+        })
+    })
+
+    describe('findOne', () => {
+        it('returns the requested member and their workload', async () => {
+            const task = createTask()
+            prismaMock.workspaceMember.findMany.mockResolvedValue([
+                createMember('user-1', [{ isMain: true, task }]),
+            ])
+
+            const result = await service.findOne(workspaceId, viewerId, 'user-1')
+
+            expect(result.user.id).toBe('user-1')
+            expect(result.workload).toEqual({
+                total: 1, todo: 1, inProgress: 0, done: 0, current: 1,
+            })
+            expect(result.tasks).toEqual([{ ...task, isMain: true }])
+            expect(prismaMock.workspaceMember.findMany).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    where: { workspaceId, userId: 'user-1', status: 'ACTIVE' },
+                }),
+            )
+        })
+
+        it('returns not found for a missing or inactive member', async () => {
+            await expect(service.findOne(workspaceId, viewerId, 'missing'))
+                .rejects.toThrow(NotFoundException)
+        })
+
+        it('rejects viewers outside the workspace', async () => {
+            prismaMock.workspaceMember.findFirst.mockResolvedValue(null)
+            await expect(service.findOne(workspaceId, viewerId, 'user-1'))
+                .rejects.toThrow(ForbiddenException)
+            expect(prismaMock.workspaceMember.findMany).not.toHaveBeenCalled()
         })
     })
 })

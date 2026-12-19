@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { TeamMember } from '../types/team.types.ts'
@@ -29,7 +30,7 @@ describe('TeamList', () => {
     afterEach(cleanup)
 
     it('shows loading before other states', () => {
-        render(<TeamList team={members} isLoading error="Request failed" onRetry={vi.fn()} />)
+        render(<TeamList workspaceId="w1" team={members} isLoading error="Request failed" onRetry={vi.fn()} />)
 
         expect(screen.getByText('Loading team...')).toBeInTheDocument()
         expect(screen.queryByRole('alert')).not.toBeInTheDocument()
@@ -38,7 +39,7 @@ describe('TeamList', () => {
 
     it('shows the error and retries when requested', () => {
         const onRetry = vi.fn()
-        render(<TeamList team={[]} isLoading={false} error="Request failed" onRetry={onRetry} />)
+        render(<TeamList workspaceId="w1" team={[]} isLoading={false} error="Request failed" onRetry={onRetry} />)
 
         const alert = screen.getByRole('alert')
         expect(alert).toHaveTextContent('Request failed')
@@ -47,14 +48,18 @@ describe('TeamList', () => {
     })
 
     it('shows an empty state when there are no members', () => {
-        render(<TeamList team={[]} isLoading={false} error="" onRetry={vi.fn()} />)
+        render(<TeamList workspaceId="w1" team={[]} isLoading={false} error="" onRetry={vi.fn()} />)
 
         expect(screen.getByRole('heading', { name: 'No team members found' })).toBeInTheDocument()
         expect(screen.queryByRole('table')).not.toBeInTheDocument()
     })
 
     it('renders members, roles and workload in the table', () => {
-        render(<TeamList team={members} isLoading={false} error="" onRetry={vi.fn()} />)
+        render(
+            <MemoryRouter>
+                <TeamList workspaceId="w1" team={members} isLoading={false} error="" onRetry={vi.fn()} />
+            </MemoryRouter>,
+        )
 
         expect(screen.getByRole('heading', { name: 'Workspace members' })).toBeInTheDocument()
         expect(screen.getByText('3 members')).toBeInTheDocument()
@@ -67,6 +72,9 @@ describe('TeamList', () => {
                 name: new RegExp(member.user.firstName + ' ' + member.user.lastName),
             })
             expect(within(row).getByText('@' + member.user.username)).toBeInTheDocument()
+            expect(within(row).getByRole('link')).toHaveAttribute(
+                'href', '/team/w1/members/' + member.user.id,
+            )
             const cells = within(row).getAllByRole('cell')
             expect(cells[1]).toHaveTextContent(member.role)
             expect(cells[2]).toHaveTextContent(String(member.workload.total))

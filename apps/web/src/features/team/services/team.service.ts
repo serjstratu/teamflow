@@ -1,4 +1,4 @@
-import type { TeamResponse } from '../types/team.types.ts'
+import type { TeamMemberResponse, TeamResponse } from '../types/team.types.ts'
 
 const API_URL = '/api/workspaces'
 
@@ -37,6 +37,24 @@ export async function getWorkspaceTeam(
             response,
             'Unable to load team members. Please try again.',
         )
+    }
+
+    return response.json()
+}
+
+export async function getWorkspaceTeamMember(
+    workspaceId: string,
+    userId: string,
+): Promise<TeamMemberResponse | null> {
+    const response = await fetch(
+        `${API_URL}/${encodeURIComponent(workspaceId)}/team/${encodeURIComponent(userId)}`,
+        { credentials: 'include' },
+    )
+
+    if (response.status === 404) return null
+
+    if (!response.ok) {
+        throw await parseError(response, 'Unable to load team member. Please try again.')
     }
 
     return response.json()

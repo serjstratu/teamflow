@@ -39,3 +39,7 @@ export interface TeamMember {
 export interface TeamResponse {
     team: TeamMember[]
 }
+
+export interface TeamMemberResponse {
+    member: TeamMember
+}

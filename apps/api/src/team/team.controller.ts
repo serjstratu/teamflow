@@ -25,4 +25,14 @@ export class TeamController {
 
         return { team }
     }
+
+    @Get(':userId')
+    async findOne(
+        @Param('id', ParseUUIDPipe) workspaceId: string,
+        @Param('userId', ParseUUIDPipe) memberId: string,
+        @CurrentUser() user: AuthUser,
+    ) {
+        const member = await this.teamService.findOne(workspaceId, user.id, memberId)
+        return { member }
+    }
 }

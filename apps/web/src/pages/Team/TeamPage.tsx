@@ -140,6 +140,7 @@ export function TeamPage() {
             </section>
         ) : (
             <TeamList
+                workspaceId={selectedWorkspaceId}
                 team={team}
                 isLoading={isLoadingWorkspaces || isLoadingTeam}
                 error={teamError}

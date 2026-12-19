@@ -1,6 +1,7 @@
 import {
     ForbiddenException,
-    Injectable
+    Injectable,
+    NotFoundException,
 } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service.js'
@@ -10,6 +11,20 @@ export class TeamService {
     constructor(private readonly prisma: PrismaService) {}
 
     async findAll(workspaceId: string, userId: string) {
+        return this.getMembers(workspaceId, userId)
+    }
+
+    async findOne(workspaceId: string, viewerId: string, memberId: string) {
+        const [member] = await this.getMembers(workspaceId, viewerId, memberId)
+
+        if (!member) {
+            throw new NotFoundException('Team member not found')
+        }
+
+        return member
+    }
+
+    private async getMembers(workspaceId: string, userId: string, memberId?: string) {
         const membership = await this.prisma.workspaceMember.findFirst({
             where: {
                 workspaceId,
@@ -29,6 +44,7 @@ export class TeamService {
             where: {
                 workspaceId,
                 status: 'ACTIVE',
+                ...(memberId !== undefined ? { userId: memberId } : {}),
             },
             select: {
                 role: true,
