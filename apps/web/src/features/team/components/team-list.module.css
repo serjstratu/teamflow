@@ -1,0 +1,115 @@
+.container {
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.listHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+.listHeader h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.listHeader p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.tableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    padding: 12px 22px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 14px 22px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 13px;
+}
+
+.member {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.memberInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.memberInfo span {
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.memberInfo small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.currentWorkload {
+    font-weight: 600;
+}
+
+.stateCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 180px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    text-align: center;
+    color: #64748b;
+}
+
+.stateCard h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.stateCard p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.stateCard button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
