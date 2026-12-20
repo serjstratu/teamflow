@@ -11,6 +11,12 @@ export interface CreateUserInput {
   lastName: string
 }
 
+export interface UpdateProfileInput {
+  username: string
+  firstName: string
+  lastName: string
+}
+
 @Injectable()
 export class UsersService {
   constructor(
@@ -72,6 +78,39 @@ export class UsersService {
         error.code === 'P2002'
       ) {
         throw new ConflictException('Username or email already exists')
+      }
+
+      throw error
+    }
+  }
+
+  async updateProfile(userId: string, input: UpdateProfileInput) {
+    try {
+      return await this.prisma.user.update({
+        where: { id: userId },
+        data: {
+          username: input.username,
+          firstName: input.firstName,
+          lastName: input.lastName,
+        },
+        select: {
+          id: true,
+          username: true,
+          email: true,
+          firstName: true,
+          lastName: true,
+          role: true,
+          emailVerifiedAt: true,
+        },
+      })
+    } catch (error) {
+      if (
+          typeof error === 'object' &&
+          error !== null &&
+          'code' in error &&
+          error.code === 'P2002'
+      ) {
+        throw new ConflictException('Username already exists')
       }
 
       throw error

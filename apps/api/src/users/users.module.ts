@@ -6,9 +6,11 @@ import { PlatformAdminGuard } from './platform-admin.guard.js'
 import { UsersController } from './users.controller.js'
 import { UsersService } from './users.service.js'
 
+import { ProfileController } from './profile.controller.js'
+
 @Module({
   imports: [PrismaModule, EmailModule],
-  controllers: [UsersController],
+  controllers: [UsersController, ProfileController],
   providers: [UsersService, PlatformAdminGuard],
   exports: [UsersService],
 })

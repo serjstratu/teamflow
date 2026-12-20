@@ -9,7 +9,11 @@ describe('UsersService', () => {
 
   const prismaMock = {
     $transaction: vi.fn(),
+    user: {
+      update: vi.fn(),
+    },
   }
+
   const emailServiceMock = {
     sendVerificationEmail: vi.fn().mockResolvedValue(undefined),
   }
@@ -165,6 +169,74 @@ describe('UsersService', () => {
 
       expect(result.user).not.toHaveProperty('passwordHash')
       expect(result.user).not.toHaveProperty('emailVerificationTokens')
+    })
+  })
+
+  describe('updateProfile', () => {
+    const userId = 'user-1'
+
+    const profileInput = {
+      username: 'john.doe',
+      firstName: 'John',
+      lastName: 'Doe',
+    }
+
+    const updatedUser = {
+      id: userId,
+      ...profileInput,
+      email: 'john@example.com',
+      role: 'USER',
+      emailVerifiedAt: new Date(),
+    }
+
+    it('should update the current user profile', async () => {
+      prismaMock.user.update.mockResolvedValue(updatedUser)
+
+      const result = await service.updateProfile(userId, profileInput)
+
+      expect(result).toEqual(updatedUser)
+
+      expect(prismaMock.user.update).toHaveBeenCalledWith({
+        where: { id: userId },
+        data: profileInput,
+        select: {
+          id: true,
+          username: true,
+          email: true,
+          firstName: true,
+          lastName: true,
+          role: true,
+          emailVerifiedAt: true,
+        },
+      })
+    })
+
+    it('should not select passwordHash', async () => {
+      prismaMock.user.update.mockResolvedValue(updatedUser)
+
+      await service.updateProfile(userId, profileInput)
+
+      const query = prismaMock.user.update.mock.calls[0][0]
+
+      expect(query.select).not.toHaveProperty('passwordHash')
+    })
+
+    it('should throw ConflictException when username already exists', async () => {
+      prismaMock.user.update.mockRejectedValue({ code: 'P2002' })
+
+      await expect(
+          service.updateProfile(userId, profileInput),
+      ).rejects.toThrow(ConflictException)
+    })
+
+    it('should propagate unexpected database errors', async () => {
+      const error = new Error('Database unavailable')
+
+      prismaMock.user.update.mockRejectedValue(error)
+
+      await expect(
+          service.updateProfile(userId, profileInput),
+      ).rejects.toThrow(error)
     })
   })
 })
