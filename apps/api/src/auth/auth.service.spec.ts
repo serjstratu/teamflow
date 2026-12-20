@@ -319,4 +319,172 @@ describe('AuthService', () => {
       expect(passwordHasher.hash).not.toHaveBeenCalled();
     });
   });
+
+  describe('changePassword', () => {
+    const userId = 'user-123'
+    const currentPassword = 'current-password'
+    const newPassword = 'new-password-123'
+    const currentPasswordHash = 'current-password-hash'
+    const newPasswordHash = 'new-password-hash'
+
+    const account = {
+      id: userId,
+      passwordHash: currentPasswordHash,
+    }
+
+    it('should change password successfully', async () => {
+      prisma.user.findUnique.mockResolvedValue(account)
+
+      passwordHasher.verify
+          .mockResolvedValueOnce(true)
+          .mockResolvedValueOnce(false)
+
+      passwordHasher.hash.mockResolvedValue(newPasswordHash)
+      prisma.user.updateMany.mockResolvedValue({ count: 1 })
+
+      const result = await service.changePassword(
+          userId,
+          currentPassword,
+          newPassword,
+      )
+
+      expect(result).toEqual({ passwordChanged: true })
+
+      expect(prisma.user.findUnique).toHaveBeenCalledWith({
+        where: { id: userId },
+        select: {
+          id: true,
+          passwordHash: true,
+        },
+      })
+
+      expect(passwordHasher.verify).toHaveBeenNthCalledWith(
+          1,
+          currentPassword,
+          currentPasswordHash,
+      )
+
+      expect(passwordHasher.verify).toHaveBeenNthCalledWith(
+          2,
+          newPassword,
+          currentPasswordHash,
+      )
+
+      expect(passwordHasher.hash).toHaveBeenCalledWith(newPassword)
+
+      expect(prisma.user.updateMany).toHaveBeenCalledWith({
+        where: {
+          id: userId,
+          passwordHash: currentPasswordHash,
+        },
+        data: {
+          passwordHash: newPasswordHash,
+        },
+      })
+    })
+
+    it('should throw UnauthorizedException when user does not exist', async () => {
+      prisma.user.findUnique.mockResolvedValue(null)
+
+      await expect(
+          service.changePassword(userId, currentPassword, newPassword),
+      ).rejects.toThrow('Invalid current password')
+
+      expect(passwordHasher.verify).not.toHaveBeenCalled()
+      expect(passwordHasher.hash).not.toHaveBeenCalled()
+      expect(prisma.user.updateMany).not.toHaveBeenCalled()
+    })
+
+    it('should throw UnauthorizedException when user has no password hash', async () => {
+      prisma.user.findUnique.mockResolvedValue({
+        id: userId,
+        passwordHash: null,
+      })
+
+      await expect(
+          service.changePassword(userId, currentPassword, newPassword),
+      ).rejects.toThrow('Invalid current password')
+
+      expect(passwordHasher.verify).not.toHaveBeenCalled()
+      expect(passwordHasher.hash).not.toHaveBeenCalled()
+    })
+
+    it('should throw UnauthorizedException when current password is incorrect', async () => {
+      prisma.user.findUnique.mockResolvedValue(account)
+      passwordHasher.verify.mockResolvedValueOnce(false)
+
+      await expect(
+          service.changePassword(userId, 'wrong-password', newPassword),
+      ).rejects.toThrow('Invalid current password')
+
+      expect(passwordHasher.verify).toHaveBeenCalledOnce()
+      expect(passwordHasher.hash).not.toHaveBeenCalled()
+      expect(prisma.user.updateMany).not.toHaveBeenCalled()
+    })
+
+    it('should throw BadRequestException when new password is the same as current password', async () => {
+      prisma.user.findUnique.mockResolvedValue(account)
+
+      passwordHasher.verify
+          .mockResolvedValueOnce(true)
+          .mockResolvedValueOnce(true)
+
+      await expect(
+          service.changePassword(userId, currentPassword, currentPassword),
+      ).rejects.toThrow(
+          'New password must be different from the current password',
+      )
+
+      expect(passwordHasher.hash).not.toHaveBeenCalled()
+      expect(prisma.user.updateMany).not.toHaveBeenCalled()
+    })
+
+    it('should throw ConflictException when password was changed concurrently', async () => {
+      prisma.user.findUnique.mockResolvedValue(account)
+
+      passwordHasher.verify
+          .mockResolvedValueOnce(true)
+          .mockResolvedValueOnce(false)
+
+      passwordHasher.hash.mockResolvedValue(newPasswordHash)
+      prisma.user.updateMany.mockResolvedValue({ count: 0 })
+
+      await expect(
+          service.changePassword(userId, currentPassword, newPassword),
+      ).rejects.toThrow(
+          'Password was changed by another request. Please try again.',
+      )
+
+      expect(prisma.user.updateMany).toHaveBeenCalledOnce()
+    })
+
+    it('should propagate Prisma errors', async () => {
+      const databaseError = new Error('Database connection failed')
+
+      prisma.user.findUnique.mockRejectedValue(databaseError)
+
+      await expect(
+          service.changePassword(userId, currentPassword, newPassword),
+      ).rejects.toThrow(databaseError)
+
+      expect(passwordHasher.verify).not.toHaveBeenCalled()
+    })
+
+    it('should propagate password hashing errors', async () => {
+      prisma.user.findUnique.mockResolvedValue(account)
+
+      passwordHasher.verify
+          .mockResolvedValueOnce(true)
+          .mockResolvedValueOnce(false)
+
+      const hashingError = new Error('Hashing failed')
+      passwordHasher.hash.mockRejectedValue(hashingError)
+
+      await expect(
+          service.changePassword(userId, currentPassword, newPassword),
+      ).rejects.toThrow(hashingError)
+
+      expect(prisma.user.updateMany).not.toHaveBeenCalled()
+    })
+  })
 });

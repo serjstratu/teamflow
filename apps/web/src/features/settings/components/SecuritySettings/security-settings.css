@@ -1,0 +1,119 @@
+.security-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.security-settings__section {
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.security-settings__section-header {
+    margin-bottom: 24px;
+}
+
+.security-settings__section-header h2 {
+    margin: 0 0 6px;
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.security-settings__section-header p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+.security-settings__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 520px;
+}
+
+.security-settings__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.security-settings__password-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-background);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.security-settings__password-wrapper:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.security-settings__password-wrapper input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 400;
+}
+
+.security-settings__password-wrapper button {
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.security-settings__password-wrapper button:hover {
+    color: var(--color-primary-hover);
+}
+
+.security-settings__field small {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.security-settings__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.security-settings__actions button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.security-settings__actions button:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+.security-settings__actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}

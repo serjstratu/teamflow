@@ -8,11 +8,16 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Patch,
   Post,
   UnauthorizedException,
 } from '@nestjs/common';
 
 import { AuthService } from './auth.service.js';
+
+import {
+  isChangePasswordDto,
+} from './dto/change-password.dto.js'
 
 interface LoginBody {
   username: string;
@@ -124,5 +129,24 @@ export class AuthController {
     if (!(await this.signInService.signOut())) {
       throw new UnauthorizedException();
     }
+  }
+
+  @Patch('change-password')
+  @HttpCode(HttpStatus.OK)
+  changePassword(
+      @Body() body: unknown,
+      @CurrentUser() user: AuthUser,
+  ) {
+    if (!isChangePasswordDto(body)) {
+      throw new BadRequestException(
+          'A current password and a new password between 8 and 1024 characters are required',
+      )
+    }
+
+    return this.authService.changePassword(
+        user.id,
+        body.currentPassword,
+        body.newPassword,
+    )
   }
 }

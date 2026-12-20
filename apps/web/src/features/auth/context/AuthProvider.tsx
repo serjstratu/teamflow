@@ -14,6 +14,7 @@ interface AuthContextValue {
   isLoading: boolean
   login: (credentials: LoginCredentials) => Promise<void>
   logout: () => Promise<void>
+  updateUser: (user: AuthUser) => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)
@@ -55,6 +56,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser(null)
   }, [])
 
+  const updateUser = useCallback((updatedUser: AuthUser) => {
+    setUser(updatedUser)
+  }, [])
+
   return (
     <AuthContext.Provider
       value={{
@@ -63,6 +68,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         isLoading,
         login,
         logout,
+        updateUser,
       }}
     >
       {children}

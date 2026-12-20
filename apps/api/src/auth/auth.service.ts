@@ -173,4 +173,60 @@ export class AuthService {
       role: account.role,
     };
   }
+
+  async changePassword(
+      userId: string,
+      currentPassword: string,
+      newPassword: string,
+  ) {
+    const account = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        passwordHash: true,
+      },
+    })
+
+    if (!account?.passwordHash) {
+      throw new UnauthorizedException('Invalid current password')
+    }
+
+    const passwordMatches = await this.passwordHasher.verify(
+        currentPassword,
+        account.passwordHash,
+    )
+
+    if (!passwordMatches) {
+      throw new UnauthorizedException('Invalid current password')
+    }
+
+    const samePassword = await this.passwordHasher.verify(
+        newPassword,
+        account.passwordHash,
+    )
+
+    if (samePassword) {
+      throw new BadRequestException(
+          'New password must be different from the current password',
+      )
+    }
+
+    const passwordHash = await this.passwordHasher.hash(newPassword)
+
+    const updated = await this.prisma.user.updateMany({
+      where: {
+        id: userId,
+        passwordHash: account.passwordHash,
+      },
+      data: { passwordHash },
+    })
+
+    if (updated.count !== 1) {
+      throw new ConflictException(
+          'Password was changed by another request. Please try again.',
+      )
+    }
+
+    return { passwordChanged: true }
+  }
 }
