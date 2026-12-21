@@ -21,11 +21,11 @@ export default defineConfig({
 
   webServer: [
     {
-      command: 'pnpm --filter api run dev',
-      url: 'http://localhost:3100/',
+      command: 'pnpm --filter api e2e:server',
+      url: 'http://localhost:3100/api/docs',
       env: { PORT: '3100' },
       reuseExistingServer: false,
-      timeout: 60_000,
+      timeout: 120_000,
     },
     {
       command: 'pnpm --filter web exec vite --port 5187 --bypass-lock',

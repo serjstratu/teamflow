@@ -23,7 +23,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
+    "test:e2e": "node scripts/run-e2e.mjs api",
+    "e2e:server": "node scripts/run-e2e.mjs server"
   },
   "dependencies": {
     "@nestjs/authentication": "^0.1.8",
