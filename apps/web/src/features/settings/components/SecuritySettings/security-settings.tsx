@@ -76,6 +76,7 @@ export function SecuritySettings() {
 
                         <div className="security-settings__password-wrapper">
                             <input
+                                aria-label="Current password"
                                 type={showCurrentPassword ? 'text' : 'password'}
                                 value={currentPassword}
                                 onChange={(event) => setCurrentPassword(event.target.value)}
@@ -98,6 +99,7 @@ export function SecuritySettings() {
 
                         <div className="security-settings__password-wrapper">
                             <input
+                                aria-label="New password"
                                 type={showNewPassword ? 'text' : 'password'}
                                 value={newPassword}
                                 onChange={(event) => setNewPassword(event.target.value)}
@@ -123,6 +125,7 @@ export function SecuritySettings() {
 
                         <div className="security-settings__password-wrapper">
                             <input
+                                aria-label="Confirm new password"
                                 type={showConfirmPassword ? 'text' : 'password'}
                                 value={confirmPassword}
                                 onChange={(event) => setConfirmPassword(event.target.value)}
