@@ -72,17 +72,26 @@
 }
 
 .security-settings__password-wrapper button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
     padding: 8px 12px;
     border: none;
     background: transparent;
-    color: var(--color-primary);
-    font-size: 13px;
-    font-weight: 600;
+    color: var(--color-text-secondary);
     cursor: pointer;
+    transition: color 0.2s ease;
 }
 
 .security-settings__password-wrapper button:hover {
-    color: var(--color-primary-hover);
+    color: var(--color-text);
+}
+
+.security-settings__password-wrapper button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -3px;
+    border-radius: var(--radius-sm);
 }
 
 .security-settings__field small {

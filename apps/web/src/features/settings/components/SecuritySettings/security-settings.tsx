@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 
 import { changePassword } from '../../services/settings.service.ts'
+import { Eye, EyeOff } from 'lucide-react'
 
 import './security-settings.css'
 
@@ -88,8 +89,9 @@ export function SecuritySettings() {
                             <button
                                 type="button"
                                 onClick={() => setShowCurrentPassword((value) => !value)}
+                                aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
                             >
-                                {showCurrentPassword ? 'Hide' : 'Show'}
+                                {showCurrentPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                             </button>
                         </div>
                     </label>
@@ -112,8 +114,9 @@ export function SecuritySettings() {
                             <button
                                 type="button"
                                 onClick={() => setShowNewPassword((value) => !value)}
+                                aria-label={showNewPassword ? 'Hide password' : 'Show password'}
                             >
-                                {showNewPassword ? 'Hide' : 'Show'}
+                                {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                             </button>
                         </div>
 
@@ -137,8 +140,9 @@ export function SecuritySettings() {
                             <button
                                 type="button"
                                 onClick={() => setShowConfirmPassword((value) => !value)}
+                                aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                             >
-                                {showConfirmPassword ? 'Hide' : 'Show'}
+                                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                             </button>
                         </div>
                     </label>
