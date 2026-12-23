@@ -1,4 +1,4 @@
-import type { WorkspaceListItem } from '../../features/workspaces/types/workspace.types'
+import type { WorkspaceListItem } from '@/features/workspaces/types/workspace.types.ts'
 
 import type { FormEvent } from 'react'
 
@@ -7,8 +7,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { WorkspaceCard } from '../../features/workspaces/components/WorkspaceCard'
-import { createWorkspace, getWorkspaces } from '../../features/workspaces/services/workspaces.service'
-import { Dialog } from '../../shared/components'
+import { createWorkspace, getWorkspaces } from '@/features/workspaces/services/workspaces.service.ts'
+import { Dialog, Loader } from '@/shared/components'
 import styles from './workspaces-page.module.css'
 
 export function WorkspacesPage() {
@@ -102,8 +102,8 @@ export function WorkspacesPage() {
       </Dialog>
 
       {isLoading ? (
-        <div className={styles.state} role="status">
-          Loading your workspaces...
+        <div className={styles.state}>
+          <Loader label="Loading your workspaces" />
         </div>
       ) : error ? (
         <div className={styles.error} role="alert">

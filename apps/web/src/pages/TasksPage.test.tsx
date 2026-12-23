@@ -45,6 +45,18 @@ describe('TasksPage assignments', () => {
     vi.mocked(updateTask).mockResolvedValue(task)
   })
 
+  it('shows the workspace loader while workspaces are loading', () => {
+    vi.mocked(getWorkspaces).mockReturnValue(new Promise(() => {}))
+    render(<MemoryRouter><TasksPage /></MemoryRouter>)
+    expect(screen.getByRole('status', { name: 'Loading workspaces' })).toBeInTheDocument()
+  })
+
+  it('shows the task loader while tasks are loading', async () => {
+    vi.mocked(getTasks).mockReturnValue(new Promise(() => {}))
+    render(<MemoryRouter><TasksPage /></MemoryRouter>)
+    expect(await screen.findByRole('status', { name: 'Loading tasks' })).toBeInTheDocument()
+  })
+
   it('shows the main assignee on the card and submits multiple selected members', async () => {
     const user = userEvent.setup()
     render(<MemoryRouter><TasksPage /></MemoryRouter>)

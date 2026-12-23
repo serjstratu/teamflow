@@ -1,7 +1,8 @@
-import type { Project, ProjectStatus } from '../../../types'
+import type { Project, ProjectStatus } from '@/types'
 
 import { FolderKanban, Plus, RotateCw } from 'lucide-react'
 
+import { Loader } from '@/shared/components'
 import { ProjectCard } from './ProjectCard.tsx'
 import styles from '../projects-page.module.css'
 
@@ -29,7 +30,7 @@ export function ProjectsList({
   onStatusChange,
 }: ProjectsListProps) {
   if (isLoading) {
-    return <section className={styles.stateCard} role="status">Loading projects…</section>
+    return <section className={styles.stateCard}><Loader label="Loading projects" /></section>
   }
 
   if (error) {

@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react'
-import type { Project } from '../types'
+import type { Project } from '@/types'
 import type { Task, TaskPerson, TaskPriority, TaskStatus } from '../features/tasks/types/task.types'
 import type { WorkspaceListItem } from '../features/workspaces/types/workspace.types'
 
@@ -11,7 +11,7 @@ import { toast } from 'sonner'
 import { getProjects } from '../features/projects/services/projects.service'
 import { createTask, deleteTask, getAssignableMembers, getTasks, updateTask } from '../features/tasks/services/tasks.service'
 import { getWorkspaces } from '../features/workspaces/services/workspaces.service'
-import { Dialog, Select } from '../shared/components'
+import { Dialog, Loader, Select } from '@/shared/components'
 import styles from './tasks-page.module.css'
 
 const columns = [
@@ -310,10 +310,10 @@ export function TasksPage() {
 
       {error ? <section className={styles.state} role="alert"><p>{error}</p>
         <button className={styles.secondaryButton} onClick={() => { setError(''); setWorkspaceLoading(true); setReloadKey((value) => value + 1); setRevision((value) => value + 1) }}>Try again</button>
-      </section> : workspaceLoading ? <p role="status">Loading workspaces…</p>
+      </section> : workspaceLoading ? <Loader label="Loading workspaces" />
         : !workspaces.length ? <section className={styles.state}><ListTodo size={26} /><h2>No workspaces yet</h2><p>Create a workspace to start planning tasks.</p><Link to="/workspaces">Go to workspaces</Link></section>
         : !activeProjectId && projectWorkspaceId === workspaceId ? <section className={styles.state}><FolderKanban size={26} /><h2>No projects yet</h2><p>Create a project to start adding tasks.</p><Link to="/projects">Go to projects</Link></section>
-        : !activeProjectId || loadedTaskKey !== taskKey ? <p role="status">Loading tasks…</p>
+        : !activeProjectId || loadedTaskKey !== taskKey ? <Loader label="Loading tasks" />
         : <section className={styles.board} aria-label="Task board">
           {columns.map(({ status, label, icon: Icon }) => {
             const items = visibleTasks.filter((task) => task.status === status)

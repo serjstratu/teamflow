@@ -32,7 +32,7 @@ describe('TeamList', () => {
     it('shows loading before other states', () => {
         render(<TeamList workspaceId="w1" team={members} isLoading error="Request failed" onRetry={vi.fn()} />)
 
-        expect(screen.getByText('Loading team...')).toBeInTheDocument()
+        expect(screen.getByRole('status', { name: 'Loading team' })).toBeInTheDocument()
         expect(screen.queryByRole('alert')).not.toBeInTheDocument()
         expect(screen.queryByRole('table')).not.toBeInTheDocument()
     })

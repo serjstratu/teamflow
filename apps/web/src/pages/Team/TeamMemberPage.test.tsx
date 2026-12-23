@@ -2,8 +2,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getWorkspaceTeamMember } from '../../features/team/services/team.service.ts'
-import type { TeamMember } from '../../features/team/types/team.types.ts'
+import { getWorkspaceTeamMember } from '@/features/team/services/team.service.ts'
+import type { TeamMember } from '@/features/team/types/team.types.ts'
 import { TeamMemberPage } from './TeamMemberPage'
 
 vi.mock('../../features/team/services/team.service.ts', () => ({
@@ -32,8 +32,14 @@ function renderPage() {
 }
 
 describe('TeamMemberPage', () => {
-    beforeEach(() => vi.mocked(getWorkspaceTeamMember).mockReset())
+    beforeEach(() => { vi.mocked(getWorkspaceTeamMember).mockReset() })
     afterEach(cleanup)
+
+    it('shows the loader while the member is loading', () => {
+        vi.mocked(getWorkspaceTeamMember).mockReturnValue(new Promise(() => {}))
+        renderPage()
+        expect(screen.getByRole('status', { name: 'Loading team member' })).toBeInTheDocument()
+    })
 
     it('loads the selected member and displays tasks', async () => {
         vi.mocked(getWorkspaceTeamMember).mockResolvedValue({ member })

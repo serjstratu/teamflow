@@ -2,8 +2,8 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createProject, getProjects, updateProject } from '../../features/projects/services/projects.service.ts'
-import { getWorkspaces } from '../../features/workspaces/services/workspaces.service.ts'
+import { createProject, getProjects, updateProject } from '@/features/projects/services/projects.service.ts'
+import { getWorkspaces } from '@/features/workspaces/services/workspaces.service.ts'
 import { ProjectsPage } from './ProjectsPage.tsx'
 
 vi.mock('../../features/projects/services/projects.service.ts', () => ({
@@ -51,6 +51,14 @@ describe('ProjectsPage', () => {
     vi.mocked(updateProject).mockResolvedValue({
       project: { ...project, status: 'COMPLETED' },
     })
+  })
+
+  it('shows the loader while projects are loading', async () => {
+    vi.mocked(getProjects).mockReturnValue(new Promise(() => {}))
+    render(<ProjectsPage />)
+
+    expect(await screen.findByRole('status', { name: 'Loading projects' })).toBeInTheDocument()
+    expect(screen.queryByText('No projects yet')).not.toBeInTheDocument()
   })
 
   it('loads and displays projects for the first workspace', async () => {

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getWorkspaces } from '../../features/workspaces/services/workspaces.service'
+import { getWorkspaces } from '@/features/workspaces/services/workspaces.service.ts'
 import { WorkspacesPage } from './workspaces-page'
 
 vi.mock('../../features/workspaces/services/workspaces.service', () => ({
@@ -41,7 +41,7 @@ describe('WorkspacesPage', () => {
 
     renderWorkspacesPage()
 
-    expect(screen.getByRole('status')).toHaveTextContent('Loading your workspaces...')
+    expect(screen.getByRole('status', { name: 'Loading your workspaces' })).toBeInTheDocument()
   })
 
   it('displays workspace cards and the correct workspace count', async () => {

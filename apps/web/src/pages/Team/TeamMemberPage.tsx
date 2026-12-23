@@ -10,9 +10,9 @@ import {
     RefreshCw,
 } from 'lucide-react'
 
-import { getWorkspaceTeamMember } from '../../features/team/services/team.service.ts'
-import type { TeamMember, TeamTask } from '../../features/team/types/team.types.ts'
-import { Avatar, Badge } from '../../shared/components'
+import { getWorkspaceTeamMember } from '@/features/team/services/team.service.ts'
+import type { TeamMember, TeamTask } from '@/features/team/types/team.types.ts'
+import { Avatar, Badge, Loader } from '@/shared/components'
 import styles from './team-member-page.module.css'
 
 const statusLabels = {
@@ -164,8 +164,7 @@ export function TeamMemberPage() {
     if (isLoading) {
         return (
             <div className={styles.stateCard}>
-                <RefreshCw className={styles.stateIcon} size={22} />
-                <p>Loading team member...</p>
+                <Loader label="Loading team member" />
             </div>
         )
     }
