@@ -1,0 +1,87 @@
+.zone {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.zone h2 {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 20px;
+}
+
+.zone p {
+  margin: 5px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.row, .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.row {
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.dangerButton, .cancelButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dangerButton {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.dangerButton:hover:not(:disabled) {
+  background: var(--color-danger-light);
+}
+
+.dangerButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form label, .form input {
+  display: block;
+  width: 100%;
+}
+
+.form label {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.form input {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.zone .error {
+  color: var(--color-danger);
+}

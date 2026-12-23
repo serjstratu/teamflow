@@ -7,7 +7,7 @@ import { router } from './router'
 export function App() {
   return (
     <AuthProvider>
-      <Toaster position="top-right" />
+      <Toaster position="top-right" richColors />
       <RouterProvider router={router} />
     </AuthProvider>
   )

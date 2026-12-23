@@ -246,4 +246,30 @@ export class WorkspacesService {
 
     return { invited: true, workspaceId: workspace.id }
   }
+
+  async remove(workspaceId: string, userId: string) {
+    const workspace = await this.prisma.workspace.findUnique({
+      where: { id: workspaceId },
+      select: {
+        id: true,
+        ownerId: true,
+      },
+    })
+
+    if (!workspace) {
+      throw new NotFoundException('Workspace not found')
+    }
+
+    if (workspace.ownerId !== userId) {
+      throw new ForbiddenException(
+          'Only the workspace owner can delete this workspace',
+      )
+    }
+
+    await this.prisma.workspace.delete({
+      where: { id: workspaceId },
+    })
+
+    return { deleted: true }
+  }
 }

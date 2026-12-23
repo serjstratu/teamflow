@@ -315,6 +315,12 @@
 }
 
 @media (max-width: 640px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
   .page {
     gap: 24px;
     padding: 24px 18px;

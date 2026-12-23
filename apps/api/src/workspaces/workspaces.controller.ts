@@ -4,7 +4,7 @@ import { CurrentUser } from '@nestjs/authentication'
 import {
   BadRequestException,
   Body,
-  Controller,
+  Controller, Delete,
   Get,
   Param,
   Post,
@@ -146,5 +146,15 @@ export class WorkspacesController {
   ) {
     const input = parseInviteWorkspaceMemberBody(body)
     return this.workspacesService.inviteMember(id, user.id, input)
+  }
+
+  @Delete(':id')
+  async remove(
+      @Param('id') id: string,
+      @CurrentUser() user: AuthUser,
+  ) {
+    await this.workspacesService.remove(id, user.id)
+
+    return { deleted: true }
   }
 }

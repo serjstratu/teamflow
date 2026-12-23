@@ -87,3 +87,16 @@ export async function getWorkspace(id: string): Promise<WorkspaceResponse> {
 
   return response.json()
 }
+
+export async function deleteWorkspace(id: string): Promise<void> {
+  const response = await fetch(`${API_URL}/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    credentials: 'include',
+  })
+
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as { message?: string | string[] } | null
+    const message = Array.isArray(body?.message) ? body.message.join(' ') : body?.message
+    throw new Error(message || 'Unable to delete workspace. Please try again.')
+  }
+}

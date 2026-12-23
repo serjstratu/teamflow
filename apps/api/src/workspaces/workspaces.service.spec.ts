@@ -13,6 +13,8 @@ describe('WorkspacesService', () => {
       create: vi.fn(),
       findMany: vi.fn(),
       findFirst: vi.fn(),
+      findUnique: vi.fn(),
+      delete: vi.fn(),
     },
     workspaceMember: {
       create: vi.fn(),
@@ -310,6 +312,73 @@ describe('WorkspacesService', () => {
         service.inviteMember('workspace-1', 'member-1', input),
       ).rejects.toThrow(ForbiddenException)
       expect(prismaMock.$transaction).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('remove', () => {
+    const workspaceId = 'workspace-1'
+    const ownerId = 'owner-1'
+
+    it('should delete a workspace when requested by its owner', async () => {
+      prismaMock.workspace.findUnique.mockResolvedValue({
+        id: workspaceId,
+        ownerId,
+      })
+      prismaMock.workspace.delete.mockResolvedValue({
+        id: workspaceId,
+      })
+
+      const result = await service.remove(workspaceId, ownerId)
+
+      expect(result).toEqual({ deleted: true })
+
+      expect(prismaMock.workspace.findUnique).toHaveBeenCalledWith({
+        where: { id: workspaceId },
+        select: {
+          id: true,
+          ownerId: true,
+        },
+      })
+
+      expect(prismaMock.workspace.delete).toHaveBeenCalledWith({
+        where: { id: workspaceId },
+      })
+    })
+
+    it('should throw NotFoundException when the workspace does not exist', async () => {
+      prismaMock.workspace.findUnique.mockResolvedValue(null)
+
+      await expect(
+          service.remove(workspaceId, ownerId),
+      ).rejects.toThrow(NotFoundException)
+
+      expect(prismaMock.workspace.delete).not.toHaveBeenCalled()
+    })
+
+    it('should throw ForbiddenException when requested by an admin', async () => {
+      prismaMock.workspace.findUnique.mockResolvedValue({
+        id: workspaceId,
+        ownerId,
+      })
+
+      await expect(
+          service.remove(workspaceId, 'admin-1'),
+      ).rejects.toThrow(ForbiddenException)
+
+      expect(prismaMock.workspace.delete).not.toHaveBeenCalled()
+    })
+
+    it('should throw ForbiddenException when requested by a member', async () => {
+      prismaMock.workspace.findUnique.mockResolvedValue({
+        id: workspaceId,
+        ownerId,
+      })
+
+      await expect(
+          service.remove(workspaceId, 'member-1'),
+      ).rejects.toThrow(ForbiddenException)
+
+      expect(prismaMock.workspace.delete).not.toHaveBeenCalled()
     })
   })
 })

@@ -13,6 +13,7 @@ describe('WorkspacesController', () => {
     findAll: vi.fn(),
     create: vi.fn(),
     inviteMember: vi.fn(),
+    remove: vi.fn(),
   }
 
   const currentUser = {
@@ -95,5 +96,17 @@ describe('WorkspacesController', () => {
   ])('should reject invalid invitation details: %s', async (body) => {
     await expect(controller.inviteMember('workspace-1', body, currentUser)).rejects.toThrow(BadRequestException)
     expect(workspacesServiceMock.inviteMember).not.toHaveBeenCalled()
+  })
+
+  it('should delete a workspace', async () => {
+    const result = { deleted: true }
+    workspacesServiceMock.remove.mockResolvedValue(result)
+
+    expect(await controller.remove('workspace-1', currentUser)).toEqual(result)
+
+    expect(workspacesServiceMock.remove).toHaveBeenCalledWith(
+        'workspace-1',
+        currentUser.id,
+    )
   })
 })

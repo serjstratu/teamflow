@@ -51,6 +51,14 @@
     box-shadow: var(--shadow-card);
 }
 
+.settings-page__tabs button.danger {
+    color: var(--color-danger);
+}
+
+.settings-page__tabs button.danger.active {
+    background: var(--color-danger-light);
+}
+
 .settings-page__content {
     min-width: 0;
 }
