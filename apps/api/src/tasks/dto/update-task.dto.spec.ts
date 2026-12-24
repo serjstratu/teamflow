@@ -188,4 +188,41 @@ describe('parseUpdateTaskDto', () => {
       )
     },
   )
+
+    it('allows replacing task labels', () => {
+        expect(
+            parseUpdateTaskDto({
+                labelIds: ['label-1', 'label-2'],
+            }),
+        ).toEqual({
+            labelIds: ['label-1', 'label-2'],
+        })
+    })
+
+    it('allows removing all task labels', () => {
+        expect(
+            parseUpdateTaskDto({
+                labelIds: [],
+            }),
+        ).toEqual({
+            labelIds: [],
+        })
+    })
+
+    it('rejects duplicate label IDs', () => {
+        expect(() =>
+            parseUpdateTaskDto({
+                labelIds: ['label-1', 'label-1'],
+            }),
+        ).toThrow(BadRequestException)
+    })
+
+    it.each([null, 'label-1', 123, [null], [''], ['   ']])(
+        'rejects invalid label IDs: %s',
+        labelIds => {
+            expect(() =>
+                parseUpdateTaskDto({ labelIds }),
+            ).toThrow(BadRequestException)
+        },
+    )
 })

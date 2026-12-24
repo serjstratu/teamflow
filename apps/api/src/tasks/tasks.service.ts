@@ -105,6 +105,40 @@ export class TasksService {
         }
     }
 
+    private async validateLabels(
+        workspaceId: string,
+        labelIds: string[],
+    ) {
+        if (!labelIds.length) return
+
+        const labels = await this.prisma.workspaceLabel.findMany({
+            where: {
+                id: { in: labelIds },
+                workspaceId,
+            },
+            select: {
+                id: true,
+                category: true,
+            },
+        })
+
+        if (labels.length !== labelIds.length) {
+            throw new BadRequestException(
+                'Labels must belong to this workspace',
+            )
+        }
+
+        const typeLabels = labels.filter(
+            (label) => label.category === 'TYPE',
+        )
+
+        if (typeLabels.length > 1) {
+            throw new BadRequestException(
+                'A task can have only one TYPE label',
+            )
+        }
+    }
+
     async create(
         workspaceId: string,
         projectId: string,
@@ -112,22 +146,75 @@ export class TasksService {
         input: CreateTaskDto,
     ) {
         const project = await this.checkProjectAccess(workspaceId, projectId, userId)
-        await this.validateAssignees(workspaceId, projectId, project.visibility, input.assignees ?? [], input.mainAssigneeId ?? null)
 
-        return this.prisma.task.create({
+        await this.validateAssignees(
+            workspaceId,
+            projectId,
+            project.visibility,
+            input.assignees ?? [],
+            input.mainAssigneeId ?? null,
+        )
+
+        await this.validateLabels(
+            workspaceId,
+            input.labelIds ?? [],
+        )
+
+        const task = await this.prisma.task.create({
             data: {
                 projectId,
                 title: input.title,
                 description: input.description,
                 priority: input.priority,
                 createdById: userId,
-                ...(input.dueDate ? { dueDate: new Date(`${input.dueDate}T00:00:00.000Z`) } : {}),
-                ...(input.assignees?.length ? {
-                    assignees: { create: input.assignees.map((userId) => ({ userId, isMain: userId === input.mainAssigneeId })) },
-                } : {}),
+                ...(input.dueDate
+                    ? { dueDate: new Date(`${input.dueDate}T00:00:00.000Z`) }
+                    : {}),
+                ...(input.assignees?.length
+                    ? {
+                        assignees: {
+                            create: input.assignees.map((userId) => ({
+                                userId,
+                                isMain: userId === input.mainAssigneeId,
+                            })),
+                        },
+                    }
+                    : {}),
+                ...(input.labelIds?.length
+                    ? {
+                        labels: {
+                            create: input.labelIds.map((labelId) => ({
+                                label: {
+                                    connect: { id: labelId },
+                                },
+                            })),
+                        },
+                    }
+                    : {}),
             },
-            include: { assignees: assigneeInclude },
+            include: {
+                assignees: assigneeInclude,
+                labels: {
+                    include: {
+                        label: {
+                            select: {
+                                id: true,
+                                name: true,
+                                color: true,
+                                category: true,
+                            },
+                        },
+                    },
+                },
+            },
         })
+
+        const { labels, ...taskData } = task
+
+        return {
+            ...taskData,
+            labels: labels.map(({ label }) => label),
+        }
     }
 
     async findAll(
@@ -137,7 +224,7 @@ export class TasksService {
     ) {
         await this.checkProjectAccess(workspaceId, projectId, userId)
 
-        return this.prisma.task.findMany({
+        const tasks = await this.prisma.task.findMany({
             where: {
                 projectId,
                 deletedAt: null,
@@ -145,8 +232,27 @@ export class TasksService {
             orderBy: {
                 createdAt: 'desc',
             },
-            include: { assignees: assigneeInclude },
+            include: {
+                assignees: assigneeInclude,
+                labels: {
+                    include: {
+                        label: {
+                            select: {
+                                id: true,
+                                name: true,
+                                color: true,
+                                category: true,
+                            },
+                        },
+                    },
+                },
+            },
         })
+
+        return tasks.map(({ labels, ...task }) => ({
+            ...task,
+            labels: labels.map(({ label }) => label),
+        }))
     }
 
     async findOne(
@@ -163,14 +269,33 @@ export class TasksService {
                 projectId,
                 deletedAt: null,
             },
-            include: { assignees: assigneeInclude },
+            include: {
+                assignees: assigneeInclude,
+                labels: {
+                    include: {
+                        label: {
+                            select: {
+                                id: true,
+                                name: true,
+                                color: true,
+                                category: true,
+                            },
+                        },
+                    },
+                },
+            },
         })
 
         if (!task) {
             throw new NotFoundException('Task not found')
         }
 
-        return task
+        const { labels, ...taskData } = task
+
+        return {
+            ...taskData,
+            labels: labels.map(({ label }) => label),
+        }
     }
 
     async update(
@@ -210,7 +335,14 @@ export class TasksService {
             assignments = ids.map((userId) => ({ userId, isMain: userId === main }))
         }
 
-        return this.prisma.task.update({
+        if (input.labelIds !== undefined) {
+            await this.validateLabels(
+                workspaceId,
+                input.labelIds,
+            )
+        }
+
+        const updatedTask = await this.prisma.task.update({
             where: { id: task.id },
             data: {
                 title: input.title,
@@ -218,12 +350,58 @@ export class TasksService {
                 status: input.status,
                 priority: input.priority,
                 ...(input.dueDate !== undefined ? {
-                    dueDate: input.dueDate ? new Date(`${input.dueDate}T00:00:00.000Z`) : null,
+                    dueDate: input.dueDate
+                        ? new Date(`${input.dueDate}T00:00:00.000Z`)
+                        : null,
                 } : {}),
-                ...(assignments !== undefined ? { assignees: { deleteMany: {}, create: assignments } } : {}),
+                ...(assignments !== undefined
+                    ? {
+                        assignees: {
+                            deleteMany: {},
+                            create: assignments,
+                        },
+                    }
+                    : {}),
+                ...(input.labelIds !== undefined
+                    ? {
+                        labels: {
+                            deleteMany: {},
+                            ...(input.labelIds.length > 0
+                                ? {
+                                    create: input.labelIds.map((labelId) => ({
+                                        label: {
+                                            connect: { id: labelId },
+                                        },
+                                    })),
+                                }
+                                : {}),
+                        },
+                    }
+                    : {}),
             },
-            include: { assignees: assigneeInclude },
+            include: {
+                assignees: assigneeInclude,
+                labels: {
+                    include: {
+                        label: {
+                            select: {
+                                id: true,
+                                name: true,
+                                color: true,
+                                category: true,
+                            },
+                        },
+                    },
+                },
+            },
         })
+
+        const { labels, ...taskData } = updatedTask
+
+        return {
+            ...taskData,
+            labels: labels.map(({ label }) => label),
+        }
     }
 
     async remove(

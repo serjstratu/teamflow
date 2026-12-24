@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common'
 import { parseTaskDueDate } from './task-due-date.js'
+import { parseTaskLabelIds } from './task-label-ids.js'
 
 export interface UpdateTaskDto {
     title?: string
@@ -9,6 +10,7 @@ export interface UpdateTaskDto {
     assignees?: string[]
     mainAssigneeId?: string | null
     dueDate?: string | null
+    labelIds?: string[]
 }
 
 export function parseUpdateTaskDto(body: unknown): UpdateTaskDto {
@@ -29,6 +31,7 @@ export function parseUpdateTaskDto(body: unknown): UpdateTaskDto {
                     'assignees',
                     'mainAssigneeId',
                     'dueDate',
+                    'labelIds',
                 ].includes(key),
         )
     ) {
@@ -111,6 +114,10 @@ export function parseUpdateTaskDto(body: unknown): UpdateTaskDto {
             typeof candidate.mainAssigneeId === 'string'
                 ? candidate.mainAssigneeId.trim()
                 : null
+    }
+
+    if ('labelIds' in candidate) {
+        result.labelIds = parseTaskLabelIds(candidate.labelIds)
     }
 
     if (

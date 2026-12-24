@@ -7,13 +7,41 @@ import { TasksService } from './tasks.service.js'
 
 describe('TasksService', () => {
     let service: TasksService
-    const includeAssignees = {
-        assignees: { include: { user: { select: { id: true, username: true, firstName: true, lastName: true } } } },
+    const assigneesInclude = {
+        include: {
+            user: {
+                select: {
+                    id: true,
+                    username: true,
+                    firstName: true,
+                    lastName: true,
+                },
+            },
+        },
+    }
+
+    const includeTaskRelations = {
+        assignees: assigneesInclude,
+        labels: {
+            include: {
+                label: {
+                    select: {
+                        id: true,
+                        name: true,
+                        color: true,
+                        category: true,
+                    },
+                },
+            },
+        },
     }
 
     const prismaMock = {
         workspaceMember: {
             findFirst: vi.fn(),
+            findMany: vi.fn(),
+        },
+        workspaceLabel: {
             findMany: vi.fn(),
         },
         project: {
@@ -55,6 +83,7 @@ describe('TasksService', () => {
             status: 'TODO',
             priority: input.priority,
             createdById: userId,
+            labels: [],
         }
 
         beforeEach(() => {
@@ -108,7 +137,7 @@ describe('TasksService', () => {
                     priority: input.priority,
                     createdById: userId,
                 },
-                include: includeAssignees,
+                include: includeTaskRelations,
             })
 
             expect(task.status).toBe('TODO')
@@ -134,7 +163,7 @@ describe('TasksService', () => {
                     priority: 'NOT_URGENT',
                     createdById: userId,
                 },
-                include: includeAssignees,
+                include: includeTaskRelations,
             })
         })
 
@@ -204,6 +233,102 @@ describe('TasksService', () => {
 
             expect(prismaMock.task.create).not.toHaveBeenCalled()
         })
+
+        it('should allow multiple AREA and DISCIPLINE labels', async () => {
+            prismaMock.workspaceLabel.findMany.mockResolvedValue([
+                { id: 'label-1', category: 'AREA' },
+                { id: 'label-2', category: 'AREA' },
+                { id: 'label-3', category: 'DISCIPLINE' },
+            ])
+
+            await service.create(workspaceId, projectId, userId, {
+                ...input,
+                labelIds: ['label-1', 'label-2', 'label-3'],
+            })
+
+            expect(prismaMock.workspaceLabel.findMany).toHaveBeenCalledWith({
+                where: {
+                    id: { in: ['label-1', 'label-2', 'label-3'] },
+                    workspaceId,
+                },
+                select: { id: true, category: true },
+            })
+        })
+
+        it('should allow only one TYPE label', async () => {
+            prismaMock.workspaceLabel.findMany.mockResolvedValue([
+                { id: 'label-1', category: 'TYPE' },
+            ])
+
+            await service.create(workspaceId, projectId, userId, {
+                ...input,
+                labelIds: ['label-1'],
+            })
+        })
+
+        it('should reject labels from another workspace or missing labels', async () => {
+            prismaMock.workspaceLabel.findMany.mockResolvedValue([
+                { id: 'label-1', category: 'AREA' },
+            ])
+
+            await expect(
+                service.create(workspaceId, projectId, userId, {
+                    ...input,
+                    labelIds: ['label-1', 'label-2'],
+                }),
+            ).rejects.toThrow(BadRequestException)
+
+            expect(prismaMock.task.create).not.toHaveBeenCalled()
+        })
+
+        it('should reject multiple TYPE labels', async () => {
+            prismaMock.workspaceLabel.findMany.mockResolvedValue([
+                { id: 'label-1', category: 'TYPE' },
+                { id: 'label-2', category: 'TYPE' },
+            ])
+
+            await expect(
+                service.create(workspaceId, projectId, userId, {
+                    ...input,
+                    labelIds: ['label-1', 'label-2'],
+                }),
+            ).rejects.toThrow(BadRequestException)
+
+            expect(prismaMock.task.create).not.toHaveBeenCalled()
+        })
+
+        it('should create task with labels', async () => {
+            prismaMock.workspaceLabel.findMany.mockResolvedValue([
+                { id: 'label-1', category: 'AREA' },
+                { id: 'label-2', category: 'DISCIPLINE' },
+            ])
+
+            await service.create(workspaceId, projectId, userId, {
+                ...input,
+                labelIds: ['label-1', 'label-2'],
+            })
+
+            expect(prismaMock.task.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    data: expect.objectContaining({
+                        labels: {
+                            create: [
+                                {
+                                    label: {
+                                        connect: { id: 'label-1' },
+                                    },
+                                },
+                                {
+                                    label: {
+                                        connect: { id: 'label-2' },
+                                    },
+                                },
+                            ],
+                        },
+                    }),
+                }),
+            )
+        })
     })
 
     describe('findAll', () => {
@@ -217,12 +342,14 @@ describe('TasksService', () => {
                 projectId,
                 title: 'First task',
                 deletedAt: null,
+                labels: [],
             },
             {
                 id: 'task-2',
                 projectId,
                 title: 'Second task',
                 deletedAt: null,
+                labels: [],
             },
         ]
 
@@ -251,7 +378,21 @@ describe('TasksService', () => {
                 orderBy: {
                     createdAt: 'desc',
                 },
-                include: includeAssignees,
+                include: {
+                    assignees: assigneesInclude,
+                    labels: {
+                        include: {
+                            label: {
+                                select: {
+                                    id: true,
+                                    name: true,
+                                    color: true,
+                                    category: true,
+                                },
+                            },
+                        },
+                    },
+                },
             })
         })
 
@@ -281,7 +422,13 @@ describe('TasksService', () => {
         const projectId = 'project-1'
         const taskId = 'task-1'
         const userId = 'user-1'
-        const task = { id: taskId, projectId, title: 'Task', deletedAt: null }
+        const task = {
+            id: taskId,
+            projectId,
+            title: 'Task',
+            deletedAt: null,
+            labels: [],
+        }
 
         beforeEach(() => {
             prismaMock.workspaceMember.findFirst.mockResolvedValue({ id: 'membership-1' })
@@ -296,7 +443,21 @@ describe('TasksService', () => {
 
             expect(prismaMock.task.findFirst).toHaveBeenCalledWith({
                 where: { id: taskId, projectId, deletedAt: null },
-                include: includeAssignees,
+                include: {
+                    assignees: assigneesInclude,
+                    labels: {
+                        include: {
+                            label: {
+                                select: {
+                                    id: true,
+                                    name: true,
+                                    color: true,
+                                    category: true,
+                                },
+                            },
+                        },
+                    },
+                },
             })
         })
 
@@ -317,6 +478,38 @@ describe('TasksService', () => {
 
             expect(prismaMock.task.findFirst).not.toHaveBeenCalled()
         })
+
+        it('should flatten task labels', async () => {
+            const taskWithLabels = {
+                ...task,
+                labels: [
+                    {
+                        label: {
+                            id: 'label-1',
+                            name: 'Frontend',
+                            color: '#22C55E',
+                            category: 'AREA',
+                        },
+                    },
+                ],
+            }
+
+            prismaMock.task.findFirst.mockResolvedValue(taskWithLabels)
+
+            await expect(
+                service.findOne(workspaceId, projectId, taskId, userId),
+            ).resolves.toEqual({
+                ...task,
+                labels: [
+                    {
+                        id: 'label-1',
+                        name: 'Frontend',
+                        color: '#22C55E',
+                        category: 'AREA',
+                    },
+                ],
+            })
+        })
     })
 
     describe('update', () => {
@@ -330,7 +523,12 @@ describe('TasksService', () => {
             status: 'IN_PROGRESS' as const,
             priority: 'URGENT' as const,
         }
-        const updatedTask = { id: taskId, projectId, ...input }
+        const updatedTask = {
+            id: taskId,
+            projectId,
+            ...input,
+            labels: [],
+        }
 
         beforeEach(() => {
             prismaMock.workspaceMember.findFirst.mockResolvedValue({ id: 'membership-1' })
@@ -351,7 +549,7 @@ describe('TasksService', () => {
             expect(prismaMock.task.update).toHaveBeenCalledWith({
                 where: { id: taskId },
                 data: input,
-                include: includeAssignees,
+                include: includeTaskRelations,
             })
         })
 
@@ -386,6 +584,106 @@ describe('TasksService', () => {
             ).rejects.toThrow(NotFoundException)
 
             expect(prismaMock.task.update).not.toHaveBeenCalled()
+        })
+
+        it('should replace task labels', async () => {
+            prismaMock.workspaceLabel.findMany.mockResolvedValue([
+                { id: 'label-1', category: 'AREA' },
+                { id: 'label-2', category: 'DISCIPLINE' },
+            ])
+
+            await service.update(workspaceId, projectId, taskId, userId, {
+                labelIds: ['label-1', 'label-2'],
+            })
+
+            expect(prismaMock.workspaceLabel.findMany).toHaveBeenCalledWith({
+                where: {
+                    id: { in: ['label-1', 'label-2'] },
+                    workspaceId,
+                },
+                select: {
+                    id: true,
+                    category: true,
+                },
+            })
+
+            expect(prismaMock.task.update).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    data: expect.objectContaining({
+                        labels: {
+                            deleteMany: {},
+                            create: [
+                                { label: { connect: { id: 'label-1' } } },
+                                { label: { connect: { id: 'label-2' } } },
+                            ],
+                        },
+                    }),
+                }),
+            )
+        })
+
+        it('should clear task labels when an empty array is provided', async () => {
+            await service.update(workspaceId, projectId, taskId, userId, {
+                labelIds: [],
+            })
+
+            expect(prismaMock.workspaceLabel.findMany).not.toHaveBeenCalled()
+
+            expect(prismaMock.task.update).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    data: expect.objectContaining({
+                        labels: {
+                            deleteMany: {},
+                        },
+                    }),
+                }),
+            )
+        })
+
+        it('should reject labels that do not belong to the workspace', async () => {
+            prismaMock.workspaceLabel.findMany.mockResolvedValue([
+                { id: 'label-1', category: 'AREA' },
+            ])
+
+            await expect(
+                service.update(workspaceId, projectId, taskId, userId, {
+                    labelIds: ['label-1', 'label-2'],
+                }),
+            ).rejects.toThrow(BadRequestException)
+
+            expect(prismaMock.task.update).not.toHaveBeenCalled()
+        })
+
+        it('should return flattened task labels', async () => {
+            const updatedTaskWithLabels = {
+                ...updatedTask,
+                labels: [
+                    {
+                        label: {
+                            id: 'label-1',
+                            name: 'Frontend',
+                            color: '#22C55E',
+                            category: 'AREA',
+                        },
+                    },
+                ],
+            }
+
+            prismaMock.task.update.mockResolvedValue(updatedTaskWithLabels)
+
+            await expect(
+                service.update(workspaceId, projectId, taskId, userId, input),
+            ).resolves.toEqual({
+                ...updatedTask,
+                labels: [
+                    {
+                        id: 'label-1',
+                        name: 'Frontend',
+                        color: '#22C55E',
+                        category: 'AREA',
+                    },
+                ],
+            })
         })
     })
 

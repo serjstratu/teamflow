@@ -169,4 +169,47 @@ describe('parseCreateTaskDto', () => {
       ).toThrow(BadRequestException)
     },
   )
+
+    it('accepts multiple label IDs', () => {
+        expect(
+            parseCreateTaskDto({
+                title: 'Prepare release',
+                labelIds: ['label-1', 'label-2'],
+            }),
+        ).toMatchObject({
+            labelIds: ['label-1', 'label-2'],
+        })
+    })
+
+    it('allows creating a task without labels', () => {
+        expect(
+            parseCreateTaskDto({
+                title: 'Prepare release',
+                labelIds: [],
+            }),
+        ).toMatchObject({
+            labelIds: [],
+        })
+    })
+
+    it('rejects duplicate label IDs', () => {
+        expect(() =>
+            parseCreateTaskDto({
+                title: 'Prepare release',
+                labelIds: ['label-1', 'label-1'],
+            }),
+        ).toThrow(BadRequestException)
+    })
+
+    it.each([null, 'label-1', 123, [null], [''], ['   ']])(
+        'rejects invalid label IDs: %s',
+        labelIds => {
+            expect(() =>
+                parseCreateTaskDto({
+                    title: 'Prepare release',
+                    labelIds,
+                }),
+            ).toThrow(BadRequestException)
+        },
+    )
 })
