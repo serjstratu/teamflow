@@ -173,8 +173,8 @@ The web app has account activation, sign-in, Workspace list/detail and member
 views, a basic Projects page, and a project Task board at `/tasks`. The board
 supports creating, editing, filtering, and deleting tasks. The board shows
 assignees and lets users select a main assignee. Task details open from the board
-and support editing the title, description, status, priority, assignees, and due
-date.
+and support editing the title, description, status, priority, assignees, labels,
+and due date. A task can have several workspace labels but only one `TYPE` label.
 
 ## 10. Implementation roadmap
 

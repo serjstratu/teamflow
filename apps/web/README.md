@@ -26,17 +26,34 @@ PostgreSQL must also be running; see the [API README](../api/README.md) and the
 | `/login` | Sign in | Public |
 | `/activate?token=...` | Verify email and set an account password | Public |
 | `/dashboard` | Dashboard | Signed in |
-| `/tasks` | Task page placeholder | Signed in |
+| `/tasks` | Task board: create, edit, filter, label, assign, and delete tasks | Signed in |
 | `/projects` | Browse and manage workspace projects | Signed in |
-| `/team` | Team page | Signed in |
+| `/team` | Team members and their workload | Signed in |
+| `/team/:workspaceId/members/:userId` | One team member and their tasks | Signed in |
 | `/workspaces` | List accessible workspaces | Signed in |
-| `/workspaces/:id` | View one workspace, its active members, and invite members | Signed in |
-| `/settings` | Settings page | Signed in |
+| `/workspaces/:id` | View one workspace, invite members, and manage labels | Signed in |
+| `/settings` | Profile, password, and workspace deletion | Signed in |
 
 Signed-in routes are wrapped by `ProtectedRoute` and share `DashboardLayout`.
 The workspace list lives in `src/pages/workspaces`; a single workspace page
-lives in `src/pages/workspace`. Shared domain types, API calls, and components
-belong in `src/features`.
+lives in `src/pages/workspace`. Domain types, API calls, and
+domain components belong in `src/features`; generic UI components such as
+`Dialog`, `Select`, and `Loader` belong in `src/shared/components`. Import from
+`src` with the `@/` alias.
+
+## Task board
+
+The board lives in `src/pages/Task`:
+
+- `TasksPage.tsx` loads data, keeps page state, and saves changes.
+- `components/` contains the toolbar, board, column, card, labels, details, and
+  create/edit dialog, with a test file next to each component.
+- `constants/` and `utils/` hold status and priority options and formatting helpers.
+- `test/task.fixtures.ts` contains shared test data.
+
+Users can assign several workspace labels to a task but only one `TYPE` label;
+choosing another `TYPE` label replaces the previous one. Workspace owners and
+admins manage the available labels on `/workspaces/:id`.
 
 ## Authentication and API calls
 
@@ -72,7 +89,7 @@ pnpm --filter web test:coverage
 Tests use Vitest, jsdom, and React Testing Library. For a single test file:
 
 ```bash
-pnpm --filter web exec vitest run src/pages/workspaces/workspaces-page.test.tsx
+pnpm --filter web exec vitest run src/pages/Task/TasksPage.test.tsx
 ```
 
 The Playwright browser suite is configured at the repository root and is run

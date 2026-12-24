@@ -4,7 +4,7 @@ TeamFlow is a workspace and project management app for small teams. The reposito
 
 ## What’s in the repo
 
-- `apps/api` — NestJS REST API, Prisma ORM, PostgreSQL, authentication, workspaces, invitations, and projects.
+- `apps/api` — NestJS REST API, Prisma ORM, PostgreSQL, authentication, workspaces, invitations, labels, projects, tasks, and team workload.
 - `apps/web` — React + Vite frontend.
 - `e2e` — Playwright end-to-end tests.
 - `compose.yaml` — local PostgreSQL service.
@@ -12,7 +12,7 @@ TeamFlow is a workspace and project management app for small teams. The reposito
 
 ## Requirements
 
-- Node.js
+- Node.js 24 (the version used in CI)
 - pnpm `^11.17.0`
 - Docker, for the local PostgreSQL database
 
@@ -36,16 +36,23 @@ Create the API environment file and set SMTP credentials. The example targets a 
 cp apps/api/.env.example apps/api/.env
 ```
 
-Set `DATABASE_URL` in `apps/api/.env` to:
+Add `DATABASE_URL` to `apps/api/.env`; the example file does not include it:
 
 ```text
 postgresql://teamflow:teamflow_local@127.0.0.1:5434/teamflow?schema=public
 ```
 
-Apply database migrations:
+Generate the Prisma client and apply database migrations:
 
 ```bash
+pnpm --filter api exec prisma generate
 pnpm --filter api db:migrate
+```
+
+Optionally add the local demo users described in the [API README](apps/api/README.md#local-demo-users):
+
+```bash
+pnpm --filter api db:seed
 ```
 
 Start the API and web app in watch mode:
@@ -68,6 +75,10 @@ pnpm lint
 # Type-check all packages
 pnpm type-check
 
+# Format the repository, or only check formatting
+pnpm format
+pnpm format:check
+
 # Run API unit tests
 pnpm --filter api test
 
@@ -83,6 +94,9 @@ pnpm test:e2e
 # Open the Playwright report
 pnpm test:e2e:report
 ```
+
+Husky runs `pnpm lint` and `pnpm type-check` before each commit, and the API and
+web unit tests before each push.
 
 ## E2E database
 
@@ -108,7 +122,16 @@ its own PostgreSQL service and the same test database name.
 
 Sign-in uses an HTTP session cookie. Email activation links open `/activate?token=...`, where users confirm their email and set a password. Workspace owners and admins can invite teammates from a workspace page.
 
+## Workspace labels
+
+Workspace owners and admins manage labels on the workspace page. Each label has a
+name, a color, and a category: `TYPE`, `AREA`, or `DISCIPLINE`. Labels can be
+assigned to tasks on the Task board. A task can have several labels, but only one
+from the `TYPE` category.
+
 ## More documentation
 
+- [Product requirements](PROJECT.md)
+- [Agent instructions](AGENTS.md)
 - [API README](apps/api/README.md)
 - [Web README](apps/web/README.md)

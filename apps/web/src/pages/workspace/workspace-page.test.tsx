@@ -3,11 +3,14 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { useAuth } from '../../features/auth/hooks/useAuth'
+import { useAuth } from '@/features/auth/hooks/useAuth.ts'
 import {
+  createWorkspaceLabel,
   getWorkspace,
+  getWorkspaceLabels,
   inviteWorkspaceMember,
-} from '../../features/workspaces/services/workspaces.service'
+  updateWorkspaceLabel,
+} from '@/features/workspaces/services/workspaces.service.ts'
 import { WorkspacePage } from './workspace-page.tsx'
 
 vi.mock('../../features/auth/hooks/useAuth', () => ({
@@ -15,7 +18,11 @@ vi.mock('../../features/auth/hooks/useAuth', () => ({
 }))
 
 vi.mock('../../features/workspaces/services/workspaces.service', () => ({
+  createWorkspaceLabel: vi.fn(),
+  deleteWorkspaceLabel: vi.fn(),
   getWorkspace: vi.fn(),
+  getWorkspaceLabels: vi.fn(),
+  updateWorkspaceLabel: vi.fn(),
   inviteWorkspaceMember: vi.fn(),
 }))
 
@@ -79,6 +86,7 @@ describe('WorkspacePage', () => {
     vi.clearAllMocks()
     vi.mocked(useAuth).mockReturnValue({ user: { id: 'owner-1' } } as ReturnType<typeof useAuth>)
     vi.mocked(getWorkspace).mockResolvedValue({ workspace })
+    vi.mocked(getWorkspaceLabels).mockResolvedValue([])
     vi.mocked(inviteWorkspaceMember).mockResolvedValue(undefined)
   })
 
@@ -155,5 +163,45 @@ describe('WorkspacePage', () => {
 
     await screen.findByTestId('workspace-title')
     expect(screen.queryByTestId('workspace-invite-button')).not.toBeInTheDocument()
+  })
+
+  it('creates a label with the category chosen in the select', async () => {
+    vi.mocked(createWorkspaceLabel).mockResolvedValue({
+      label: { id: 'label-1', name: 'Bug', color: '#64748B', category: 'TYPE' },
+    })
+    const user = userEvent.setup()
+    renderWorkspacePage()
+    await user.click(await screen.findByTestId('workspace-create-label'))
+    const dialog = within(await screen.findByRole('dialog', { name: 'Create label' }))
+    expect(dialog.getByRole('combobox', { name: 'Category' })).toHaveTextContent('Area')
+    await user.type(dialog.getByLabelText('Name'), 'Bug')
+    await user.click(dialog.getByRole('combobox', { name: 'Category' }))
+    await user.click(screen.getByRole('option', { name: 'Type' }))
+    await user.click(dialog.getByRole('button', { name: 'Create label' }))
+
+    await waitFor(() => expect(createWorkspaceLabel).toHaveBeenCalledWith(workspace.id, {
+      name: 'Bug', color: '#64748b', category: 'TYPE',
+    }))
+    expect(await screen.findByRole('button', { name: 'Edit Bug' })).toBeInTheDocument()
+  })
+
+  it('keeps the category when a label is edited', async () => {
+    const label = { id: 'label-1', name: 'Bug', color: '#ff0000', category: 'TYPE' as const }
+    vi.mocked(getWorkspaceLabels).mockResolvedValue([label])
+    vi.mocked(updateWorkspaceLabel).mockResolvedValue({ label: { ...label, name: 'Defect' } })
+    const user = userEvent.setup()
+    renderWorkspacePage()
+    await user.click(await screen.findByRole('button', { name: 'Edit Bug' }))
+    const dialog = within(await screen.findByRole('dialog', { name: 'Edit label' }))
+    expect(dialog.getByRole('combobox', { name: 'Category' })).toHaveTextContent('Type')
+    expect(dialog.getByRole('combobox', { name: 'Category' })).toBeDisabled()
+    await user.clear(dialog.getByLabelText('Name'))
+    await user.type(dialog.getByLabelText('Name'), 'Defect')
+    await user.click(dialog.getByRole('button', { name: 'Save changes' }))
+
+    await waitFor(() => expect(updateWorkspaceLabel).toHaveBeenCalledWith(workspace.id, 'label-1', {
+      name: 'Defect', color: '#ff0000', category: 'TYPE',
+    }))
+    expect(await screen.findByText('Defect')).toBeInTheDocument()
   })
 })

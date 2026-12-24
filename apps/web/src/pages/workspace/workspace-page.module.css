@@ -314,6 +314,149 @@
   color: var(--color-text-secondary);
 }
 
+.labelForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.labelForm label,
+.labelSelect {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.labelSelect > button {
+  width: 100%;
+  min-height: 42px;
+}
+
+.labelForm input:not([type='color']) {
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  outline: none;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-size: 13px;
+}
+
+.labelForm input[type='color'] {
+  width: 64px;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.labelForm input:focus {
+  border-color: var(--color-primary);
+}
+
+.labelHeadingActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.labelCategories {
+  display: flex;
+  flex-direction: column;
+}
+
+.labelCategory {
+  padding: 18px 22px;
+}
+
+.labelCategory + .labelCategory {
+  border-top: 1px solid var(--color-border);
+}
+
+.labelCategory h3 {
+  margin: 0 0 12px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.labelList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.labelRow {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-background);
+}
+
+.labelColor {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.labelName {
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.labelActions {
+  display: flex;
+  gap: 3px;
+  margin-left: 4px;
+}
+
+.labelActions button {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  color: var(--color-text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.labelActions button:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.labelError {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .labelCategory {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .labelHeadingActions {
+    gap: 8px;
+  }
+}
+
 @media (max-width: 640px) {
   .header {
     align-items: flex-start;

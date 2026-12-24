@@ -1,5 +1,6 @@
 export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'DONE'
 export type TaskPriority = 'URGENT' | 'IMPORTANT' | 'NOT_URGENT'
+export type LabelCategory = 'TYPE' | 'AREA' | 'DISCIPLINE'
 
 export interface TaskPerson {
   id: string
@@ -26,6 +27,7 @@ export interface Task {
   createdAt: string
   updatedAt: string
   assignees: TaskAssignee[]
+  labels: TaskLabel[]
 }
 
 export interface CreateTaskInput {
@@ -35,6 +37,7 @@ export interface CreateTaskInput {
   dueDate?: string | null
   assignees: string[]
   mainAssigneeId: string | null
+  labelIds?: string[]
 }
 
 export interface UpdateTaskInput {
@@ -45,4 +48,12 @@ export interface UpdateTaskInput {
   dueDate?: string | null
   assignees?: string[]
   mainAssigneeId?: string | null
+  labelIds?: string[]
+}
+
+export interface TaskLabel {
+  id: string
+  name: string
+  color: string
+  category: LabelCategory
 }

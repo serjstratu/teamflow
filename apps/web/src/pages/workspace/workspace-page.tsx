@@ -1,14 +1,40 @@
-import type { Workspace } from '../../features/workspaces/types/workspace.types'
+import type { Workspace } from '@/features/workspaces/types/workspace.types.ts'
 
-import { ArrowLeft, CalendarDays, UserPlus, UserRound, Users } from 'lucide-react'
+import {
+  ArrowLeft,
+  CalendarDays,
+  Layers,
+  Pencil,
+  Plus,
+  Tag,
+  Trash2,
+  UserPlus,
+  UserRound,
+  Users,
+  Wrench,
+} from 'lucide-react'
 import { toast } from 'sonner'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
-import { useAuth } from '../../features/auth/hooks/useAuth'
-import { getWorkspace, inviteWorkspaceMember } from '../../features/workspaces/services/workspaces.service'
-import { Dialog } from '../../shared/components'
+import { useAuth } from '@/features/auth/hooks/useAuth.ts'
+import {
+  createWorkspaceLabel,
+  deleteWorkspaceLabel,
+  getWorkspace,
+  getWorkspaceLabels,
+  inviteWorkspaceMember,
+  updateWorkspaceLabel,
+} from '@/features/workspaces/services/workspaces.service.ts'
+import { Dialog, Select, type SelectOption } from '@/shared/components'
 import styles from './workspace-page.module.css'
+import type { WorkspaceLabel } from '@/features/workspaces/types/workspace-label.types.ts'
+
+const labelCategoryOptions: SelectOption<WorkspaceLabel['category']>[] = [
+  { value: 'TYPE', label: 'Type', icon: Tag },
+  { value: 'AREA', label: 'Area', icon: Layers },
+  { value: 'DISCIPLINE', label: 'Discipline', icon: Wrench },
+]
 
 export function WorkspacePage() {
   const { id } = useParams()
@@ -21,6 +47,14 @@ export function WorkspacePage() {
   const [inviteError, setInviteError] = useState('')
   const [inviteMode, setInviteMode] = useState<'existing' | 'new'>('existing')
   const [reloadKey, setReloadKey] = useState(0)
+
+  const [labels, setLabels] = useState<WorkspaceLabel[]>([])
+  const [labelsLoading, setLabelsLoading] = useState(true)
+  const [labelDialogOpen, setLabelDialogOpen] = useState(false)
+  const [editingLabel, setEditingLabel] = useState<WorkspaceLabel | null>(null)
+  const [labelCategory, setLabelCategory] = useState<WorkspaceLabel['category']>('AREA')
+  const [labelBusy, setLabelBusy] = useState(false)
+  const [labelError, setLabelError] = useState('')
 
   useEffect(() => {
     let isActive = true
@@ -53,6 +87,98 @@ export function WorkspacePage() {
       isActive = false
     }
   }, [id, reloadKey])
+
+  useEffect(() => {
+    if (!id) return
+
+    let isActive = true
+
+    async function loadLabels() {
+      try {
+        setLabelsLoading(true)
+        const result = await getWorkspaceLabels(id!)
+
+        if (isActive) setLabels(result)
+      } catch (cause) {
+        if (isActive) {
+          toast.error(
+              cause instanceof Error ? cause.message : 'Unable to load workspace labels.',
+          )
+        }
+      } finally {
+        if (isActive) setLabelsLoading(false)
+      }
+    }
+
+    void loadLabels()
+
+    return () => {
+      isActive = false
+    }
+  }, [id])
+
+  function openLabelDialog(label: WorkspaceLabel | null = null) {
+    setEditingLabel(label)
+    setLabelCategory(label?.category ?? 'AREA')
+    setLabelError('')
+    setLabelDialogOpen(true)
+  }
+
+  async function handleLabelSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!id) return
+
+    const form = new FormData(event.currentTarget)
+
+    const input = {
+      name: String(form.get('name') ?? '').trim(),
+      color: String(form.get('color') ?? '#64748b'),
+      category: labelCategory,
+    }
+
+    if (!input.name) {
+      setLabelError('Label name is required.')
+      return
+    }
+
+    setLabelBusy(true)
+    setLabelError('')
+
+    try {
+      if (editingLabel) {
+        const updated = await updateWorkspaceLabel(id, editingLabel.id, input)
+
+        setLabels((current) =>
+            current.map((label) => label.id === updated.label.id ? updated.label : label),
+        )
+        toast.success('Label updated')
+      } else {
+        const created = await createWorkspaceLabel(id, input)
+
+        setLabels((current) => [...current, created.label])
+        toast.success('Label created')
+      }
+
+      setLabelDialogOpen(false)
+      setEditingLabel(null)
+    } catch (cause) {
+      setLabelError(cause instanceof Error ? cause.message : 'Unable to save label.')
+    } finally {
+      setLabelBusy(false)
+    }
+  }
+
+  async function handleLabelDelete(label: WorkspaceLabel) {
+    if (!id || !window.confirm(`Delete label "${label.name}"?`)) return
+
+    try {
+      await deleteWorkspaceLabel(id, label.id)
+      setLabels((current) => current.filter((item) => item.id !== label.id))
+      toast.success('Label deleted')
+    } catch (cause) {
+      toast.error(cause instanceof Error ? cause.message : 'Unable to delete label.')
+    }
+  }
 
   async function handleInvite(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -181,6 +307,75 @@ export function WorkspacePage() {
           </form>
       </Dialog>
 
+      <Dialog
+          open={labelDialogOpen}
+          onOpenChange={(open) => {
+            setLabelDialogOpen(open)
+            if (!open) {
+              setEditingLabel(null)
+              setLabelError('')
+            }
+          }}
+          title={editingLabel ? 'Edit label' : 'Create label'}
+          description="Manage labels used to organize tasks in this workspace."
+          size="medium"
+      >
+        <form className={styles.labelForm} onSubmit={handleLabelSubmit}>
+          <label>
+            Name
+            <input
+                name="name"
+                type="text"
+                maxLength={50}
+                defaultValue={editingLabel?.name ?? ''}
+                required
+                disabled={labelBusy}
+                autoFocus
+                placeholder="e.g. Bug, Frontend, Feature"
+            />
+          </label>
+
+          <div className={styles.labelSelect}>
+            <span>Category</span>
+            <Select
+                ariaLabel="Category"
+                value={labelCategory}
+                onChange={setLabelCategory}
+                options={labelCategoryOptions}
+                disabled={labelBusy || Boolean(editingLabel)}
+            />
+          </div>
+
+          <label>
+            Color
+            <input
+                name="color"
+                type="color"
+                defaultValue={editingLabel?.color ?? '#64748b'}
+                disabled={labelBusy}
+            />
+          </label>
+
+          {labelError && (
+              <p className={styles.labelError} role="alert">
+                {labelError}
+              </p>
+          )}
+
+          <button
+              type="submit"
+              className={styles.inviteSubmit}
+              disabled={labelBusy}
+          >
+            {labelBusy
+                ? 'Saving…'
+                : editingLabel
+                    ? 'Save changes'
+                    : 'Create label'}
+          </button>
+        </form>
+      </Dialog>
+
       <section className={styles.stats} aria-label="Workspace details" data-testid="workspace-stats">
         <article className={styles.statCard}>
           <div className={styles.statIcon}>
@@ -220,6 +415,97 @@ export function WorkspacePage() {
             <strong>{currentMembership?.role ?? 'Unknown'}</strong>
           </div>
         </article>
+      </section>
+
+      <section
+          className={styles.membersSection}
+          aria-labelledby="workspace-labels-title"
+          data-testid="workspace-labels"
+      >
+        <div className={styles.membersHeading}>
+          <div>
+            <h2 id="workspace-labels-title">Workspace labels</h2>
+            <p>Labels available for tasks across this workspace.</p>
+          </div>
+
+          <div className={styles.labelHeadingActions}>
+            <span className={styles.memberCount}>{labels.length}</span>
+
+            {(currentMembership?.role === 'OWNER' ||
+                currentMembership?.role === 'ADMIN') && (
+                <button
+                    type="button"
+                    className={styles.inviteButton}
+                    onClick={() => openLabelDialog()}
+                    data-testid="workspace-create-label"
+                >
+                  <Plus size={16} />
+                  Add label
+                </button>
+            )}
+          </div>
+        </div>
+
+        {labelsLoading ? (
+            <p className={styles.noMembers} role="status">
+              Loading labels…
+            </p>
+        ) : labels.length === 0 ? (
+            <p className={styles.noMembers}>
+              No labels created yet.
+            </p>
+        ) : (
+            <div className={styles.labelCategories}>
+              {(['TYPE', 'AREA', 'DISCIPLINE'] as const).map((category) => {
+                const categoryLabels = labels.filter(
+                    (label) => label.category === category,
+                )
+
+                if (categoryLabels.length === 0) return null
+
+                return (
+                    <div className={styles.labelCategory} key={category}>
+                      <h3>{category}</h3>
+
+                      <div className={styles.labelList}>
+                        {categoryLabels.map((label) => (
+                            <div className={styles.labelRow} key={label.id}>
+                  <span
+                      className={styles.labelColor}
+                      style={{ backgroundColor: label.color }}
+                      aria-hidden="true"
+                  />
+
+                              <span className={styles.labelName}>{label.name}</span>
+
+                              {(currentMembership?.role === 'OWNER' ||
+                                  currentMembership?.role === 'ADMIN') && (
+                                  <div className={styles.labelActions}>
+                                    <button
+                                        type="button"
+                                        aria-label={`Edit ${label.name}`}
+                                        onClick={() => openLabelDialog(label)}
+                                    >
+                                      <Pencil size={15} />
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        aria-label={`Delete ${label.name}`}
+                                        onClick={() => void handleLabelDelete(label)}
+                                    >
+                                      <Trash2 size={15} />
+                                    </button>
+                                  </div>
+                              )}
+                            </div>
+                        ))}
+                      </div>
+                    </div>
+                )
+              })}
+            </div>
+        )}
       </section>
 
       <section className={styles.membersSection} aria-labelledby="workspace-members-title" data-testid="workspace-members">
