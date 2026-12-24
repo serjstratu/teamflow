@@ -46,14 +46,24 @@ domain components belong in `src/features`; generic UI components such as
 The board lives in `src/pages/Task`:
 
 - `TasksPage.tsx` loads data, keeps page state, and saves changes.
-- `components/` contains the toolbar, board, column, card, labels, details, and
-  create/edit dialog, with a test file next to each component.
+- `components/` contains the toolbar, board, column, card, labels, assignees,
+  details, and create/edit dialog. Each has its own CSS module and test file.
+- `tasks-page.module.css` styles the page itself; `task-shared.module.css` holds the
+  buttons and form actions used by the page and its dialogs.
 - `constants/` and `utils/` hold status and priority options and formatting helpers.
 - `test/task.fixtures.ts` contains shared test data.
 
 Users can assign several workspace labels to a task but only one `TYPE` label;
 choosing another `TYPE` label replaces the previous one. Workspace owners and
 admins manage the available labels on `/workspaces/:id`.
+
+## Workspace page
+
+The single workspace page in `src/pages/workspace` follows the same structure:
+`workspace-page.tsx` loads the workspace, `hooks/use-workspace-labels.ts` loads and
+changes its labels, and `components/` contains the stats, labels, members, and the
+invite and label dialogs. `workspace-shared.module.css` holds the panel and button
+styles used by several of them.
 
 ## Authentication and API calls
 

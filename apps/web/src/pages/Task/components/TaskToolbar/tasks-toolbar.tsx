@@ -6,7 +6,7 @@ import { Building2, Flag, FolderKanban, Search } from 'lucide-react'
 import { Select } from '@/shared/components'
 
 import { priorityOptions } from '../../constants/task.constants.ts'
-import styles from '../../tasks-page.module.css'
+import styles from './tasks-toolbar.module.css'
 
 interface TasksToolbarProps {
   workspaces: WorkspaceListItem[]

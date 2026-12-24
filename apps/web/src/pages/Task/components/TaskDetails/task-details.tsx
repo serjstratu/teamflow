@@ -2,12 +2,13 @@ import type { Task } from '@/features/tasks/types/task.types.ts'
 
 import { Pencil } from 'lucide-react'
 
-import { TaskLabels } from '@/pages/Task/components'
+import { TaskAssignees, TaskLabels } from '@/pages/Task/components'
 import { Dialog } from '@/shared/components'
 
 import { columns, priorities } from '../../constants/task.constants.ts'
-import styles from '../../tasks-page.module.css'
-import { formatDate, isOverdue, personName } from '../../utils/task.utils.ts'
+import shared from '../../task-shared.module.css'
+import { formatDate, isOverdue } from '../../utils/task.utils.ts'
+import styles from './task-details.module.css'
 
 interface TaskDetailsProps {
   task: Task
@@ -43,7 +44,7 @@ export function TaskDetails({ task, onClose, onEdit }: TaskDetailsProps) {
 
           <div>
             <span>Due date</span>
-            <strong className={isOverdue(task) ? styles.errorText : undefined}>
+            <strong className={isOverdue(task) ? styles.overdue : undefined}>
               {task.dueDate ? formatDate(task.dueDate) : 'No due date'}
             </strong>
           </div>
@@ -65,26 +66,14 @@ export function TaskDetails({ task, onClose, onEdit }: TaskDetailsProps) {
           <h3>Assignees</h3>
 
           {task.assignees.length ? (
-            <div className={styles.cardMembers}>
-              {task.assignees.map(({ user, isMain }) => (
-                <span key={user.id} className={styles.person}>
-                  <span className={styles.avatar} aria-hidden="true">
-                    {(user.firstName[0] ?? '') + (user.lastName[0] ?? '')}
-                  </span>
-
-                  {personName(user)}
-
-                  {isMain && <span className={styles.mainBadge}>Main</span>}
-                </span>
-              ))}
-            </div>
+            <TaskAssignees assignees={task.assignees} />
           ) : (
             <p className={styles.detailDescription}>No assignees.</p>
           )}
         </section>
 
-        <div className={styles.formActions}>
-          <button className={styles.primaryButton} type="button" onClick={onEdit}>
+        <div className={shared.formActions}>
+          <button className={shared.primaryButton} type="button" onClick={onEdit}>
             <Pencil size={16} />
             Edit task
           </button>

@@ -1,7 +1,7 @@
 import type { Task, TaskStatus } from '@/features/tasks/types/task.types.ts'
 
-import styles from '../../tasks-page.module.css'
 import { TaskCard } from '../TaskCard/task-card.tsx'
+import styles from './task-column.module.css'
 
 interface TaskColumnProps {
   status: TaskStatus

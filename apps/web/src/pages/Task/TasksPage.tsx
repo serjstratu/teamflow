@@ -18,6 +18,7 @@ import { getWorkspaces } from '@/features/workspaces/services/workspaces.service
 import { Loader } from '@/shared/components'
 
 import { TaskDetails, TaskDialog, TasksBoard, TasksToolbar } from './components'
+import shared from './task-shared.module.css'
 import styles from './tasks-page.module.css'
 
 export function TasksPage() {
@@ -157,7 +158,7 @@ export function TasksPage() {
           <p>Plan and track work across your project.</p>
         </div>
         <button
-          className={styles.primaryButton}
+          className={shared.primaryButton}
           disabled={!activeProjectId}
           onClick={() => setDialog({ task: null, editing: true })}
         >
@@ -191,7 +192,7 @@ export function TasksPage() {
         <section className={styles.state} role="alert">
           <p>{error}</p>
           <button
-            className={styles.secondaryButton}
+            className={shared.secondaryButton}
             onClick={() => {
               setError('')
               setWorkspaceLoading(true)

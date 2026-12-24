@@ -1,0 +1,19 @@
+.cardLabels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.taskLabel {
+  /* Default color; TaskLabels overrides it inline with the label's own color. */
+  --label-color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--label-color) 30%, transparent);
+  border-radius: 6px;
+  color: var(--label-color);
+  background: color-mix(in srgb, var(--label-color) 10%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+}

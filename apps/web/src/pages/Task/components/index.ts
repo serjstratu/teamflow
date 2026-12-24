@@ -1,3 +1,4 @@
+export * from './TaskAssignees/task-assignees.tsx'
 export * from './TaskBoard/tasks-board.tsx'
 export * from './TaskCard/task-card.tsx'
 export * from './TaskColumn/task-column.tsx'

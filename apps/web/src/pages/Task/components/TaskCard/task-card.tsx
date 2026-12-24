@@ -2,11 +2,11 @@ import type { Task } from '@/features/tasks/types/task.types.ts'
 
 import { CalendarDays } from 'lucide-react'
 
-import { TaskLabels } from '@/pages/Task/components'
+import { TaskAssignees, TaskLabels } from '@/pages/Task/components'
 
 import { priorities } from '../../constants/task.constants.ts'
-import styles from '../../tasks-page.module.css'
-import { formatDate, isOverdue, personName } from '../../utils/task.utils.ts'
+import { formatDate, isOverdue } from '../../utils/task.utils.ts'
+import styles from './task-card.module.css'
 
 interface TaskCardProps {
   task: Task
@@ -33,21 +33,7 @@ export function TaskCard({ task, onClick }: TaskCardProps) {
         </span>
       )}
 
-      {!!task.assignees?.length && (
-        <span className={styles.cardMembers}>
-          {task.assignees.map(({ user, isMain }) => (
-            <span key={user.id} className={styles.person}>
-              <span className={styles.avatar} aria-hidden="true">
-                {(user.firstName[0] ?? '') + (user.lastName[0] ?? '')}
-              </span>
-
-              {personName(user)}
-
-              {isMain && <span className={styles.mainBadge}>Main</span>}
-            </span>
-          ))}
-        </span>
-      )}
+      <TaskAssignees assignees={task.assignees} />
 
       <span className={styles.cardDate}>
         Updated{' '}

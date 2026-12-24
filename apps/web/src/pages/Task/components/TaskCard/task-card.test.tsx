@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-import styles from '../../tasks-page.module.css'
 import { anna, bug, makeTask, sam } from '../../test/task.fixtures.ts'
+import styles from './task-card.module.css'
 import { TaskCard } from './task-card.tsx'
 
 describe('TaskCard', () => {

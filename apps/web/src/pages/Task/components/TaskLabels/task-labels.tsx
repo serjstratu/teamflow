@@ -1,7 +1,7 @@
 import type { TaskLabel } from '@/features/tasks/types/task.types.ts'
 import type { CSSProperties } from 'react'
 
-import styles from '../../tasks-page.module.css'
+import styles from './task-labels.module.css'
 
 interface TaskLabelsProps {
   labels: TaskLabel[]

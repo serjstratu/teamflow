@@ -3,7 +3,7 @@ import type { Task } from '@/features/tasks/types/task.types.ts'
 import { TaskColumn } from '@/pages/Task/components'
 
 import { columns } from '../../constants/task.constants.ts'
-import styles from '../../tasks-page.module.css'
+import styles from './tasks-board.module.css'
 
 interface TasksBoardProps {
   tasks: Task[]

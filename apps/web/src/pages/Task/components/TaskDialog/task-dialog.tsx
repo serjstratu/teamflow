@@ -15,8 +15,9 @@ import { getWorkspaceLabels } from '@/features/workspaces/services/workspaces.se
 import { Dialog, Select } from '@/shared/components'
 
 import { noMainAssignee, priorityOptions, statusOptions } from '../../constants/task.constants.ts'
-import styles from '../../tasks-page.module.css'
+import shared from '../../task-shared.module.css'
 import { personName } from '../../utils/task.utils.ts'
+import styles from './task-dialog.module.css'
 
 interface TaskDialogProps {
   task: Task | null
@@ -328,10 +329,10 @@ export function TaskDialog({
         {confirmDelete && (
           <p className={styles.errorText}>Delete this task? This removes it from the board.</p>
         )}
-        <div className={styles.formActions}>
+        <div className={shared.formActions}>
           {task && (
             <button
-              className={styles.deleteButton}
+              className={shared.deleteButton}
               type="button"
               disabled={busy}
               onClick={() => (confirmDelete ? void remove() : setConfirmDelete(true))}
@@ -340,7 +341,7 @@ export function TaskDialog({
             </button>
           )}
           <button
-            className={styles.primaryButton}
+            className={shared.primaryButton}
             type="submit"
             disabled={
               busy ||

@@ -1,0 +1,51 @@
+.labelForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.labelForm label,
+.labelSelect {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.labelSelect > button {
+  width: 100%;
+  min-height: 42px;
+}
+
+.labelForm input:not([type='color']) {
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  outline: none;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-size: 13px;
+}
+
+.labelForm input[type='color'] {
+  width: 64px;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.labelForm input:focus {
+  border-color: var(--color-primary);
+}
+
+.labelError {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 13px;
+}

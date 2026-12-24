@@ -11,6 +11,7 @@ import {
   inviteWorkspaceMember,
   updateWorkspaceLabel,
 } from '@/features/workspaces/services/workspaces.service.ts'
+
 import { WorkspacePage } from './workspace-page.tsx'
 
 vi.mock('../../features/auth/hooks/useAuth', () => ({
@@ -135,10 +136,17 @@ describe('WorkspacePage', () => {
     renderWorkspacePage()
     await user.click(await screen.findByTestId('workspace-invite-button'))
     const dialog = within(await screen.findByRole('dialog', { name: 'Invite a teammate' }))
-    expect(dialog.getByRole('button', { name: 'Existing account' })).toHaveAttribute('aria-pressed', 'true')
+    expect(dialog.getByRole('button', { name: 'Existing account' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
     await user.type(dialog.getByLabelText('Email'), 'ALEX@EXAMPLE.COM')
     await user.click(dialog.getByRole('button', { name: 'Send invitation' }))
-    await waitFor(() => expect(inviteWorkspaceMember).toHaveBeenCalledWith(workspace.id, { email: 'alex@example.com' }))
+    await waitFor(() =>
+      expect(inviteWorkspaceMember).toHaveBeenCalledWith(workspace.id, {
+        email: 'alex@example.com',
+      }),
+    )
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
@@ -179,9 +187,13 @@ describe('WorkspacePage', () => {
     await user.click(screen.getByRole('option', { name: 'Type' }))
     await user.click(dialog.getByRole('button', { name: 'Create label' }))
 
-    await waitFor(() => expect(createWorkspaceLabel).toHaveBeenCalledWith(workspace.id, {
-      name: 'Bug', color: '#64748b', category: 'TYPE',
-    }))
+    await waitFor(() =>
+      expect(createWorkspaceLabel).toHaveBeenCalledWith(workspace.id, {
+        name: 'Bug',
+        color: '#64748b',
+        category: 'TYPE',
+      }),
+    )
     expect(await screen.findByRole('button', { name: 'Edit Bug' })).toBeInTheDocument()
   })
 
@@ -199,9 +211,13 @@ describe('WorkspacePage', () => {
     await user.type(dialog.getByLabelText('Name'), 'Defect')
     await user.click(dialog.getByRole('button', { name: 'Save changes' }))
 
-    await waitFor(() => expect(updateWorkspaceLabel).toHaveBeenCalledWith(workspace.id, 'label-1', {
-      name: 'Defect', color: '#ff0000', category: 'TYPE',
-    }))
+    await waitFor(() =>
+      expect(updateWorkspaceLabel).toHaveBeenCalledWith(workspace.id, 'label-1', {
+        name: 'Defect',
+        color: '#ff0000',
+        category: 'TYPE',
+      }),
+    )
     expect(await screen.findByText('Defect')).toBeInTheDocument()
   })
 })
