@@ -50,6 +50,7 @@ function formatDate(value: string | null): string {
         day: 'numeric',
         month: 'short',
         year: 'numeric',
+        timeZone: 'UTC',
     }).format(date)
 }
 

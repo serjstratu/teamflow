@@ -73,6 +73,27 @@ test.describe('Profile settings', () => {
         await expect(page.getByLabel('Username')).toHaveValue('jane.smith')
     })
 
+    test('should keep saved changes after switching tabs', async ({ page }) => {
+        await page.route('**/api/users/me', async (route) => {
+            await route.fulfill({
+                status: 200,
+                json: { user: { ...mockUser, firstName: 'Jane' } },
+            })
+        })
+
+        await page.getByLabel('First name').fill('Jane')
+        await page.getByRole('button', { name: 'Save changes' }).click()
+        await expect(
+            page.getByText('Profile updated successfully.'),
+        ).toBeVisible()
+
+        await page.getByRole('button', { name: 'Security' }).click()
+        await expect(page.getByLabel('First name')).toHaveCount(0)
+        await page.getByRole('button', { name: 'Profile', exact: true }).click()
+
+        await expect(page.getByLabel('First name')).toHaveValue('Jane')
+    })
+
     test('should not submit empty required fields', async ({ page }) => {
         let requestSent = false
 

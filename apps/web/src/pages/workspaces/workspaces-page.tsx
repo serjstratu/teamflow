@@ -21,9 +21,18 @@ export function WorkspacesPage() {
   const [isCreating, setIsCreating] = useState(false)
   const [createError, setCreateError] = useState<string | null>(null)
 
+  function handleCreateOpenChange(open: boolean) {
+    setCreateOpen(open)
+    if (!open) setCreateError(null)
+  }
+
   async function handleCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const name = String(new FormData(event.currentTarget).get('name') ?? '').trim()
+    if (!name) {
+      setCreateError('Workspace name is required.')
+      return
+    }
     setIsCreating(true)
     setCreateError(null)
     try {
@@ -90,7 +99,7 @@ export function WorkspacesPage() {
         </section>
       )}
 
-      <Dialog open={createOpen} onOpenChange={setCreateOpen} title="Create a workspace" description="Set up a space for your company and team." size="small">
+      <Dialog open={createOpen} onOpenChange={handleCreateOpenChange} title="Create a workspace" description="Set up a space for your company and team." size="small">
         <form className={styles.createForm} onSubmit={handleCreate}>
           <label htmlFor="workspace-name">Workspace name</label>
           <input id="workspace-name" name="name" maxLength={100} placeholder="e.g. Acme Studio" required autoFocus disabled={isCreating} />

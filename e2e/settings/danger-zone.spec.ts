@@ -75,3 +75,57 @@ test('shows an error and allows retry after a failed deletion', async ({ page })
   await expect(page.getByText('Workspace deleted.')).toBeVisible()
   expect(attempts).toBe(2)
 })
+
+test('lists only workspaces owned by the user', async ({ page }) => {
+  await page.route('**/api/workspaces', (route) => route.fulfill({ json: { workspaces: [
+    workspace,
+    { ...workspace, id: 'workspace-2', name: 'Admin team', members: [{ role: 'ADMIN' }] },
+    { ...workspace, id: 'workspace-3', name: 'Member team', members: [{ role: 'MEMBER' }] },
+  ] } }))
+  await page.reload()
+  await page.getByRole('button', { name: 'Danger zone' }).click()
+
+  await expect(page.getByText(workspace.name, { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Delete workspace' })).toHaveCount(1)
+  await expect(page.getByText('Admin team')).toHaveCount(0)
+  await expect(page.getByText('Member team')).toHaveCount(0)
+})
+
+test('recovers after workspaces fail to load', async ({ page }) => {
+  let shouldFail = true
+  await page.route('**/api/workspaces', (route) => route.fulfill(shouldFail
+    ? { status: 500, json: { message: 'Server error' } }
+    : { json: { workspaces: [workspace] } }))
+  await page.reload()
+  await page.getByRole('button', { name: 'Danger zone' }).click()
+  await expect(page.getByRole('alert')).toContainText('Unable to load workspaces. Please try again.')
+  await expect(page.getByRole('button', { name: 'Delete workspace' })).toHaveCount(0)
+
+  shouldFail = false
+  await page.getByRole('button', { name: 'Retry' }).click()
+  await expect(page.getByText(workspace.name, { exact: true })).toBeVisible()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})
+
+test('locks the dialog while deletion is in progress', async ({ page }) => {
+  let release = () => {}
+  const pending = new Promise<void>((resolve) => { release = resolve })
+  await page.route('**/api/workspaces/workspace-1', async (route) => {
+    await pending
+    await route.fulfill({ status: 204 })
+  })
+
+  await page.getByRole('button', { name: 'Delete workspace' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Delete workspace' })
+  await dialog.getByLabel(/Type Design team to confirm/).fill(workspace.name)
+  await dialog.getByRole('button', { name: 'Delete workspace' }).click()
+
+  await expect(dialog.getByRole('button', { name: 'Deleting…' })).toBeDisabled()
+  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeDisabled()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeVisible()
+
+  release()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.getByText('Workspace deleted.')).toBeVisible()
+})

@@ -1,7 +1,7 @@
 import type { CreateWorkspaceLabelInput } from '@/features/workspaces/services/workspaces.service.ts'
 import type { WorkspaceLabel } from '@/features/workspaces/types/workspace-label.types.ts'
 
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { Pencil, Plus, RotateCw, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
 import { LabelDialog } from '@/pages/workspace/components'
@@ -12,6 +12,8 @@ import styles from './workspace-labels.module.css'
 interface WorkspaceLabelsProps {
   labels: WorkspaceLabel[]
   loading: boolean
+  error: string
+  onRetry: () => void
   canManage: boolean
   onSave: (input: CreateWorkspaceLabelInput, labelId?: string) => Promise<void>
   onDelete: (labelId: string) => Promise<void>
@@ -20,6 +22,8 @@ interface WorkspaceLabelsProps {
 export function WorkspaceLabels({
   labels,
   loading,
+  error,
+  onRetry,
   canManage,
   onSave,
   onDelete,
@@ -42,27 +46,37 @@ export function WorkspaceLabels({
           <p>Labels available for tasks across this workspace.</p>
         </div>
 
-        <div className={styles.labelHeadingActions}>
-          <span className={shared.count}>{labels.length}</span>
+        {!error && (
+          <div className={styles.labelHeadingActions}>
+            <span className={shared.count}>{labels.length}</span>
 
-          {canManage && (
-            <button
-              type="button"
-              className={shared.primaryButton}
-              onClick={() => setDialog({ label: null })}
-              data-testid="workspace-create-label"
-            >
-              <Plus size={16} />
-              Add label
-            </button>
-          )}
-        </div>
+            {canManage && (
+              <button
+                type="button"
+                className={shared.primaryButton}
+                onClick={() => setDialog({ label: null })}
+                data-testid="workspace-create-label"
+              >
+                <Plus size={16} />
+                Add label
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {loading ? (
         <p className={shared.empty} role="status">
           Loading labels…
         </p>
+      ) : error ? (
+        <div className={styles.loadError} role="alert">
+          <p>{error}</p>
+          <button type="button" className={shared.primaryButton} onClick={onRetry}>
+            <RotateCw size={15} aria-hidden="true" />
+            Try again
+          </button>
+        </div>
       ) : labels.length === 0 ? (
         <p className={shared.empty}>No labels created yet.</p>
       ) : (

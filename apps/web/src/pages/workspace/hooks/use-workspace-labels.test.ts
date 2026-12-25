@@ -52,11 +52,15 @@ describe('useWorkspaceLabels', () => {
     expect(result.current.labels).toEqual([frontend])
   })
 
-  it('reports a load error', async () => {
-    vi.mocked(getWorkspaceLabels).mockRejectedValue(new Error('Load failed'))
+  it('reports a load error and recovers on reload', async () => {
+    vi.mocked(getWorkspaceLabels).mockRejectedValueOnce(new Error('Load failed'))
     const result = await setup()
-    expect(toast.error).toHaveBeenCalledWith('Load failed')
+    expect(result.current.error).toBe('Load failed')
     expect(result.current.labels).toEqual([])
+
+    act(() => result.current.reload())
+    await waitFor(() => expect(result.current.labels).toEqual([bug]))
+    expect(result.current.error).toBe('')
   })
 
   it('keeps the label when deletion fails', async () => {

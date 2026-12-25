@@ -20,7 +20,14 @@ export function WorkspacePage() {
   const [error, setError] = useState<string | null>(null)
   const [inviteOpen, setInviteOpen] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
-  const { labels, loading: labelsLoading, saveLabel, deleteLabel } = useWorkspaceLabels(id)
+  const {
+    labels,
+    loading: labelsLoading,
+    error: labelsError,
+    reload: reloadLabels,
+    saveLabel,
+    deleteLabel,
+  } = useWorkspaceLabels(id)
 
   useEffect(() => {
     let isActive = true
@@ -116,6 +123,8 @@ export function WorkspacePage() {
       <WorkspaceLabels
         labels={labels}
         loading={labelsLoading}
+        error={labelsError}
+        onRetry={reloadLabels}
         canManage={canManage}
         onSave={saveLabel}
         onDelete={deleteLabel}

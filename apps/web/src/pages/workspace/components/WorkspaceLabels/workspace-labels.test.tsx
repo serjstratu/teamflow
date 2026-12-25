@@ -14,6 +14,8 @@ function setup(overrides: Partial<ComponentProps<typeof WorkspaceLabels>> = {}) 
     <WorkspaceLabels
       labels={[bug, frontend]}
       loading={false}
+      error=""
+      onRetry={vi.fn()}
       canManage
       onSave={onSave}
       onDelete={onDelete}
@@ -38,6 +40,16 @@ describe('WorkspaceLabels', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Loading labels…')
     setup({ labels: [] })
     expect(screen.getByText('No labels created yet.')).toBeInTheDocument()
+  })
+
+  it('shows a load error with retry instead of the empty state', async () => {
+    const onRetry = vi.fn()
+    const { user } = setup({ labels: [], error: 'Load failed', onRetry })
+    expect(screen.getByRole('alert')).toHaveTextContent('Load failed')
+    expect(screen.queryByText('No labels created yet.')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Add label' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(onRetry).toHaveBeenCalledOnce()
   })
 
   it('hides management actions from regular members', () => {

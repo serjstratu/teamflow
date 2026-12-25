@@ -14,6 +14,8 @@ import {
 export function useWorkspaceLabels(workspaceId: string | undefined) {
   const [labels, setLabels] = useState<WorkspaceLabel[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
     if (!workspaceId) return
@@ -23,12 +25,13 @@ export function useWorkspaceLabels(workspaceId: string | undefined) {
     async function loadLabels(id: string) {
       try {
         setLoading(true)
+        setError('')
         const result = await getWorkspaceLabels(id)
 
         if (isActive) setLabels(result)
       } catch (cause) {
         if (isActive) {
-          toast.error(cause instanceof Error ? cause.message : 'Unable to load workspace labels.')
+          setError(cause instanceof Error ? cause.message : 'Unable to load workspace labels.')
         }
       } finally {
         if (isActive) setLoading(false)
@@ -40,7 +43,11 @@ export function useWorkspaceLabels(workspaceId: string | undefined) {
     return () => {
       isActive = false
     }
-  }, [workspaceId])
+  }, [workspaceId, reloadKey])
+
+  function reload() {
+    setReloadKey((key) => key + 1)
+  }
 
   async function saveLabel(input: CreateWorkspaceLabelInput, labelId?: string) {
     if (!workspaceId) return
@@ -68,5 +75,5 @@ export function useWorkspaceLabels(workspaceId: string | undefined) {
     }
   }
 
-  return { labels, loading, saveLabel, deleteLabel }
+  return { labels, loading, error, reload, saveLabel, deleteLabel }
 }

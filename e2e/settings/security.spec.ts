@@ -73,16 +73,28 @@ test.describe('Security settings', () => {
     })
 
     test('should reject passwords shorter than 8 characters', async ({ page }) => {
+        let requestSent = false
+
+        await page.route('**/api/auth/change-password', async (route) => {
+            requestSent = true
+            await route.fulfill({ json: { passwordChanged: true } })
+        })
+
         await currentPasswordField(page).fill('old-password')
-        await newPasswordField(page).fill('short')
-        await confirmPasswordField(page).fill('short')
+        await newPasswordField(page).pressSequentially('1234567')
+        await confirmPasswordField(page).fill('1234567')
 
-        await expect(newPasswordField(page)).toHaveAttribute('minlength', '8')
-        await expect(newPasswordField(page)).toHaveValue('short')
+        await page.getByRole('button', { name: 'Change password' }).click()
 
-        await expect(
-            page.getByRole('button', { name: 'Change password' }),
-        ).toBeEnabled()
+        // The browser focuses the first invalid field when it blocks submission.
+        await expect(newPasswordField(page)).toBeFocused()
+        expect(
+            await newPasswordField(page).evaluate(
+                (input: HTMLInputElement) => input.validity.tooShort,
+            ),
+        ).toBe(true)
+        await expect(newPasswordField(page)).toHaveValue('1234567')
+        expect(requestSent).toBe(false)
     })
 
     test('should limit new password to 1024 characters', async ({ page }) => {
