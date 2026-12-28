@@ -15,6 +15,7 @@ describe('TasksService', () => {
                     username: true,
                     firstName: true,
                     lastName: true,
+                    avatar: { select: { id: true } },
                 },
             },
         },

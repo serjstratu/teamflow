@@ -8,6 +8,7 @@ import { createHash, randomBytes } from 'node:crypto'
 
 import { EmailService } from '../email/email.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { avatarSelect } from '../users/avatar/avatar-image.js'
 
 interface InviteWorkspaceMemberInput {
   username: string
@@ -124,6 +125,7 @@ export class WorkspacesService {
                 username: true,
                 firstName: true,
                 lastName: true,
+                avatar: avatarSelect,
               },
             },
           },

@@ -8,10 +8,11 @@ import {
 import type { CreateTaskDto } from './dto/create-task.dto.js'
 import {UpdateTaskDto} from "./dto/update-task.dto.js";
 import { PrismaService } from '../prisma/prisma.service.js'
+import { avatarSelect } from '../users/avatar/avatar-image.js'
 
 const assigneeInclude = {
     include: {
-        user: { select: { id: true, username: true, firstName: true, lastName: true } },
+        user: { select: { id: true, username: true, firstName: true, lastName: true, avatar: avatarSelect } },
     },
 } as const
 
@@ -76,7 +77,7 @@ export class TasksService {
                     ? { user: { projectMemberships: { some: { projectId } } } }
                     : {}),
             },
-            select: { user: { select: { id: true, username: true, firstName: true, lastName: true } } },
+            select: { user: { select: { id: true, username: true, firstName: true, lastName: true, avatar: avatarSelect } } },
             orderBy: [{ user: { firstName: 'asc' } }, { user: { lastName: 'asc' } }],
         })
         return members.map(({ user }) => user)

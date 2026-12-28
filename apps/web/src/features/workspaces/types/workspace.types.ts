@@ -24,6 +24,7 @@ export interface WorkspaceMember {
     username: string
     firstName: string
     lastName: string
+    avatar?: { id: string } | null
   }
 }
 

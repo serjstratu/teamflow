@@ -9,3 +9,7 @@ export interface UpdateProfilePayload {
 export interface UpdateProfileResponse {
     user: AuthUser
 }
+
+export interface AvatarResponse {
+    avatar: { id: string }
+}

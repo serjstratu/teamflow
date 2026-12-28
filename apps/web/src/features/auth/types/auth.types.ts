@@ -7,6 +7,7 @@ export interface AuthUser {
   firstName: string
   lastName: string
   role: UserRole
+  avatar?: { id: string } | null
 }
 
 export interface LoginCredentials {

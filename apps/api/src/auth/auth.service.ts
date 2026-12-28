@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
+import { avatarSelect } from '../users/avatar/avatar-image.js';
 
 @Injectable()
 export class AuthService {
@@ -132,6 +133,7 @@ export class AuthService {
         firstName: true,
         lastName: true,
         role: true,
+        avatar: avatarSelect,
         passwordHash: true,
       },
     });
@@ -171,6 +173,7 @@ export class AuthService {
       firstName: account.firstName,
       lastName: account.lastName,
       role: account.role,
+      avatar: account.avatar,
     };
   }
 

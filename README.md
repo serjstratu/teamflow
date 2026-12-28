@@ -132,6 +132,5 @@ from the `TYPE` category.
 ## More documentation
 
 - [Product requirements](PROJECT.md)
-- [Agent instructions](AGENTS.md)
 - [API README](apps/api/README.md)
 - [Web README](apps/web/README.md)

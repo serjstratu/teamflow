@@ -1,8 +1,8 @@
 import { BadRequestException } from '@nestjs/common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { AuthUser } from '../auth/auth.types.js'
-import { UsersService } from './users.service.js'
+import type { AuthUser } from '../../auth/auth.types.js'
+import { UsersService } from '../users.service.js'
 import { ProfileController } from './profile.controller.js'
 
 describe('ProfileController', () => {
@@ -20,6 +20,7 @@ describe('ProfileController', () => {
         firstName: 'John',
         lastName: 'Doe',
         role: 'USER',
+        avatar: null,
     } satisfies AuthUser
 
     const validBody = {

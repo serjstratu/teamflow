@@ -3,6 +3,7 @@ import { createHash, randomBytes } from 'node:crypto'
 
 import { EmailService } from '../email/email.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { avatarSelect } from './avatar/avatar-image.js'
 
 export interface CreateUserInput {
   username: string
@@ -101,6 +102,7 @@ export class UsersService {
           lastName: true,
           role: true,
           emailVerifiedAt: true,
+          avatar: avatarSelect,
         },
       })
     } catch (error) {

@@ -1,9 +1,11 @@
 import type {
+    AvatarResponse,
     UpdateProfilePayload,
     UpdateProfileResponse,
 } from '../types/settings.types'
 
 const PROFILE_API_URL = '/api/users/me'
+const AVATAR_API_URL = `${PROFILE_API_URL}/avatar`
 const AUTH_API_URL = '/api/auth/change-password'
 
 interface ChangePasswordPayload {
@@ -56,6 +58,34 @@ export async function updateProfile(
     }
 
     return response.json()
+}
+
+export async function uploadAvatar(image: Blob): Promise<AvatarResponse> {
+    const body = new FormData()
+    body.append('file', image, 'avatar')
+
+    const response = await fetch(AVATAR_API_URL, {
+        method: 'PUT',
+        credentials: 'include',
+        body,
+    })
+
+    if (!response.ok) {
+        throw await parseError(response)
+    }
+
+    return response.json()
+}
+
+export async function deleteAvatar(): Promise<void> {
+    const response = await fetch(AVATAR_API_URL, {
+        method: 'DELETE',
+        credentials: 'include',
+    })
+
+    if (!response.ok) {
+        throw await parseError(response)
+    }
 }
 
 export async function changePassword(

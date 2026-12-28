@@ -12,18 +12,6 @@
   font-size: 11px;
 }
 
-.avatar {
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--color-primary);
-  background: var(--color-primary-light);
-  font-size: 10px;
-  font-weight: 700;
-}
-
 .mainBadge {
   padding: 2px 5px;
   border-radius: 5px;

@@ -24,6 +24,7 @@ export interface TeamMember {
         username: string
         firstName: string
         lastName: string
+        avatar?: { id: string } | null
     }
     role: WorkspaceRole
     workload: {

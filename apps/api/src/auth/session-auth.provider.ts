@@ -8,6 +8,7 @@ import {
 import { Injectable } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service.js'
+import { avatarSelect } from '../users/avatar/avatar-image.js'
 
 @Injectable()
 export class SessionAuthProvider extends SessionCookieProvider<AuthUser> {
@@ -30,6 +31,7 @@ export class SessionAuthProvider extends SessionCookieProvider<AuthUser> {
         firstName: true,
         lastName: true,
         role: true,
+        avatar: avatarSelect,
       },
     })
   }

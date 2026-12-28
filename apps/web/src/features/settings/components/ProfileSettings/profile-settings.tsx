@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { toast } from 'sonner'
 import { useAuth } from '../../../auth/hooks/useAuth.ts'
 import { updateProfile } from '../../services/settings.service.ts'
-import { toast } from 'sonner'
-import {Avatar} from "../../../../shared/components";
+import { AvatarSettings } from '../AvatarSettings/avatar-settings.tsx'
 import './profile-settings.css'
 
 export function ProfileSettings() {
@@ -13,13 +13,15 @@ export function ProfileSettings() {
     const [username, setUsername] = useState(user?.username ?? '')
     const [isSaving, setIsSaving] = useState(false)
 
-    useEffect(() => {
-        if (!user) return
+    const savedFirstName = user?.firstName
+    const savedLastName = user?.lastName
+    const savedUsername = user?.username
 
-        setFirstName(user.firstName)
-        setLastName(user.lastName)
-        setUsername(user.username)
-    }, [user])
+    useEffect(() => {
+        setFirstName(savedFirstName ?? '')
+        setLastName(savedLastName ?? '')
+        setUsername(savedUsername ?? '')
+    }, [savedFirstName, savedLastName, savedUsername])
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
@@ -60,17 +62,10 @@ export function ProfileSettings() {
     return (
         <form className="profile-settings" onSubmit={handleSubmit}>
             <section className="profile-settings__section">
-                <div className="profile-settings__avatar">
-                    <Avatar
-                        firstName={firstName}
-                        lastName={lastName}
-                        size="lg"
-                    />
-                    <div>
-                        <h3>Profile picture</h3>
-                        <p>Avatar upload will be available later.</p>
-                    </div>
-                </div>
+                <AvatarSettings
+                    user={user}
+                    onChange={(avatar) => updateUser({ avatar })}
+                />
             </section>
 
             <section className="profile-settings__section">

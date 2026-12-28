@@ -7,6 +7,7 @@ export interface TaskPerson {
   username: string
   firstName: string
   lastName: string
+  avatar?: { id: string } | null
 }
 
 export interface TaskAssignee {

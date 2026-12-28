@@ -45,6 +45,15 @@ describe('Avatar', () => {
         expect(screen.getByRole('img')).toHaveTextContent('SS')
     })
 
+    it('tries again when the image changes after a failure', () => {
+        const { rerender } = render(<Avatar firstName="Serghei" lastName="Stratu" src="/old.jpg" />)
+        fireEvent.error(screen.getByRole('img').querySelector('img')!)
+
+        rerender(<Avatar firstName="Serghei" lastName="Stratu" src="/new.jpg" />)
+
+        expect(screen.getByRole('img').querySelector('img')).toHaveAttribute('src', '/new.jpg')
+    })
+
     it('uses md size by default', () => {
         render(<Avatar firstName="Serghei" lastName="Stratu" />)
 

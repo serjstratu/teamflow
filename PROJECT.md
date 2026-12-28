@@ -71,7 +71,7 @@ Project membership must be validated against Workspace membership.
 
 ## 5. Domain model
 
-The current Prisma schema contains `User`, `EmailVerificationToken`,
+The current Prisma schema contains `User`, `UserAvatar`, `EmailVerificationToken`,
 `Workspace`, `WorkspaceMember`, `Project`, `ProjectMember`, and `Task`.
 
 Current project fields include `visibility`, `status`, and `createdById`.
@@ -158,6 +158,10 @@ Implemented in the repository:
 
 - Session-based sign-in, current-user lookup, sign-out, email verification, and
   password setup for account activation.
+- Profile pictures. Users upload or remove their own picture in Settings; the
+  web app crops it to a square of at most 512 px. The API accepts JPG, PNG, and
+  WebP up to 2 MB and stores the image in PostgreSQL (`UserAvatar`). A picture
+  is visible only to its owner and to people who share an active Workspace.
 - Workspace creation, listing, detail view, active member list, and email
   invitations. Workspace owners and admins can invite members.
 - Project creation, listing, detail lookup, update, and project-member service

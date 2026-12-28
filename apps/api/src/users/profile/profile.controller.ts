@@ -1,4 +1,4 @@
-import type { AuthUser } from '../auth/auth.types.js'
+import type { AuthUser } from '../../auth/auth.types.js'
 
 import { CurrentUser } from '@nestjs/authentication'
 import {
@@ -8,7 +8,7 @@ import {
     Patch,
 } from '@nestjs/common'
 
-import { UsersService, type UpdateProfileInput } from './users.service.js'
+import { UsersService, type UpdateProfileInput } from '../users.service.js'
 
 const allowedFields = new Set(['username', 'firstName', 'lastName'])
 const usernamePattern = /^[a-z0-9._-]{3,32}$/

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import styles from './avatar.module.css'
 
-export type AvatarSize = 'sm' | 'md' | 'lg'
+export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg'
 
 interface AvatarProps {
     firstName?: string
@@ -13,7 +13,7 @@ interface AvatarProps {
 }
 
 export function Avatar({firstName, lastName, src, alt, size = 'md', className}: AvatarProps) {
-    const [imageError, setImageError] = useState(false)
+    const [failedSrc, setFailedSrc] = useState<string | null>(null)
 
     const initials = `${firstName?.[0] ?? ''}${lastName?.[0] ?? ''}`
         .toUpperCase()
@@ -27,23 +27,23 @@ export function Avatar({firstName, lastName, src, alt, size = 'md', className}: 
         .join(' ')
 
     return (
-        <div
+        <span
             className={classNames}
             role="img"
             aria-label={alt ?? (`${firstName ?? ''} ${lastName ?? ''}`.trim() || 'User avatar')}
         >
-            {src && !imageError ? (
+            {src && src !== failedSrc ? (
                 <img
                     src={src}
                     alt=""
                     className={styles.image}
-                    onError={() => setImageError(true)}
+                    onError={() => setFailedSrc(src)}
                 />
             ) : (
                 <span className={styles.initials} aria-hidden="true">
                     {initials || '?'}
                 </span>
             )}
-        </div>
+        </span>
     )
 }

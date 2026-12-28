@@ -74,6 +74,7 @@ describe('AuthService', () => {
         firstName: account.firstName,
         lastName: account.lastName,
         role: account.role,
+        avatar: account.avatar,
       });
 
       expect(prisma.user.findUnique).toHaveBeenCalledWith({
@@ -86,6 +87,7 @@ describe('AuthService', () => {
           firstName: true,
           lastName: true,
           role: true,
+          avatar: { select: { id: true } },
           passwordHash: true,
         },
       });

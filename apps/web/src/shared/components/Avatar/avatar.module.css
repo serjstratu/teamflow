@@ -11,6 +11,12 @@
     user-select: none;
 }
 
+.xs {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+}
+
 .sm {
     width: 28px;
     height: 28px;

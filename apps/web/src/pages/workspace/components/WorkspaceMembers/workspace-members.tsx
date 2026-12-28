@@ -1,7 +1,9 @@
 import type { WorkspaceMember } from '@/features/workspaces/types/workspace.types.ts'
 
-import shared from '../../workspace-shared.module.css'
+import { Avatar } from '@/shared/components'
 import styles from './workspace-members.module.css'
+import {avatarUrl} from "@/utils/avatar-url.ts";
+import shared from '../../workspace-shared.module.css'
 
 interface WorkspaceMembersProps {
   members: WorkspaceMember[]
@@ -26,10 +28,13 @@ export function WorkspaceMembers({ members }: WorkspaceMembersProps) {
         <ul className={styles.memberList}>
           {members.map(({ id, role, user }) => (
             <li className={styles.memberRow} key={id} data-testid="workspace-member-row">
-              <div className={styles.memberAvatar} aria-hidden="true">
-                {user.firstName.charAt(0)}
-                {user.lastName.charAt(0)}
-              </div>
+              <span aria-hidden="true">
+                <Avatar
+                  firstName={user.firstName}
+                  lastName={user.lastName}
+                  src={avatarUrl(user.avatar)}
+                />
+              </span>
               <div className={styles.memberIdentity}>
                 <strong>
                   {user.firstName} {user.lastName}

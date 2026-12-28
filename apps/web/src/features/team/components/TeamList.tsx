@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Avatar, Badge, Loader } from '@/shared/components'
 import type { TeamMember } from '../types/team.types.ts'
 import styles from './team-list.module.css'
+import { avatarUrl } from "@/utils/avatar-url.ts";
 
 interface TeamListProps {
     workspaceId: string
@@ -79,6 +80,7 @@ export function TeamList({workspaceId, team, isLoading, error, onRetry,}: TeamLi
                                     <Avatar
                                         firstName={member.user.firstName}
                                         lastName={member.user.lastName}
+                                        src={avatarUrl(member.user.avatar)}
                                         size="md"
                                     />
 

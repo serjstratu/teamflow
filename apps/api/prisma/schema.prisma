@@ -79,6 +79,18 @@ model User {
   projectMemberships ProjectMember[]
   createdTasks       Task[]          @relation("TaskCreator")
   assignedTasks      TaskAssignee[]
+
+  avatar UserAvatar?
+}
+
+model UserAvatar {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  contentType String
+  data        Bytes
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model EmailVerificationToken {

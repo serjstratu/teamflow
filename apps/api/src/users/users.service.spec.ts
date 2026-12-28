@@ -207,6 +207,7 @@ describe('UsersService', () => {
           lastName: true,
           role: true,
           emailVerifiedAt: true,
+          avatar: { select: { id: true } },
         },
       })
     })

@@ -14,7 +14,7 @@ interface AuthContextValue {
   isLoading: boolean
   login: (credentials: LoginCredentials) => Promise<void>
   logout: () => Promise<void>
-  updateUser: (user: AuthUser) => void
+  updateUser: (changes: Partial<AuthUser>) => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)
@@ -56,8 +56,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser(null)
   }, [])
 
-  const updateUser = useCallback((updatedUser: AuthUser) => {
-    setUser(updatedUser)
+  const updateUser = useCallback((changes: Partial<AuthUser>) => {
+    setUser((current) => (current ? { ...current, ...changes } : current))
   }, [])
 
   return (

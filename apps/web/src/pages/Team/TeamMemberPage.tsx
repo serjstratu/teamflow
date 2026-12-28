@@ -14,6 +14,7 @@ import { getWorkspaceTeamMember } from '@/features/team/services/team.service.ts
 import type { TeamMember, TeamTask } from '@/features/team/types/team.types.ts'
 import { Avatar, Badge, Loader } from '@/shared/components'
 import styles from './team-member-page.module.css'
+import { avatarUrl } from "@/utils/avatar-url.ts";
 
 const statusLabels = {
     TODO: 'To do',
@@ -213,6 +214,7 @@ export function TeamMemberPage() {
                     <Avatar
                         firstName={member.user.firstName}
                         lastName={member.user.lastName}
+                        src={avatarUrl(member.user.avatar)}
                         size="lg"
                     />
 

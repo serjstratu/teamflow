@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service.js'
+import { avatarSelect } from '../users/avatar/avatar-image.js'
 
 @Injectable()
 export class TeamService {
@@ -54,6 +55,7 @@ export class TeamService {
                         username: true,
                         firstName: true,
                         lastName: true,
+                        avatar: avatarSelect,
                         assignedTasks: {
                             where: {
                                 task: {
@@ -128,6 +130,7 @@ export class TeamService {
                     username: user.username,
                     firstName: user.firstName,
                     lastName: user.lastName,
+                    avatar: user.avatar,
                 },
                 role,
                 workload: {
