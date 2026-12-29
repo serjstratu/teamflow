@@ -9,7 +9,7 @@ export function parseTaskLabelIds(value: unknown): string[] {
         throw new BadRequestException('Invalid label ID')
     }
 
-    const labelIds = value.map(id => (id as string).trim())
+    const labelIds: string[] = value.map(id => (id as string).trim())
 
     if (new Set(labelIds).size !== labelIds.length) {
         throw new BadRequestException('Duplicate labels are not allowed')

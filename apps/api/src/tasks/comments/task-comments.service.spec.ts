@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { PrismaService } from '../prisma/prisma.service.js'
-import { TasksService } from './tasks.service.js'
+import { PrismaService } from '../../prisma/prisma.service.js'
+import { TasksService } from '../tasks.service.js'
 import { TaskCommentsService } from './task-comments.service.js'
 
 describe('TaskCommentsService', () => {
@@ -316,54 +316,43 @@ describe('TaskCommentsService', () => {
         })
     })
 
-    describe('update', () => {
+    describe('remove', () => {
         const workspaceId = 'workspace-1'
         const projectId = 'project-1'
         const taskId = 'task-1'
         const commentId = 'comment-1'
         const userId = 'user-1'
 
-        const input = {
-            content: 'Updated comment',
-        }
-
         const comment = {
             id: commentId,
             taskId,
             userId,
-            content: 'Old comment',
-        }
-
-        const updatedComment = {
-            ...comment,
-            content: input.content,
-            updatedAt: new Date('2026-12-29T11:00:00.000Z'),
-            user: {
-                id: userId,
-                username: 'serj',
-                firstName: 'Serj',
-                lastName: 'Admin',
-                avatar: null,
-            },
+            content: 'Comment to delete',
         }
 
         beforeEach(() => {
             tasksServiceMock.findOne.mockResolvedValue({ id: taskId })
             prismaMock.taskComment.findFirst.mockResolvedValue(comment)
-            prismaMock.taskComment.update.mockResolvedValue(updatedComment)
+            prismaMock.taskComment.delete.mockResolvedValue(comment)
         })
 
-        it('should updates a comment owned by the current user', async () => {
+        it('should deletes a comment owned by the current user', async () => {
             await expect(
-                service.update(
+                service.remove(
                     workspaceId,
                     projectId,
                     taskId,
                     commentId,
                     userId,
-                    input,
                 ),
-            ).resolves.toEqual(updatedComment)
+            ).resolves.toEqual({ success: true })
+
+            expect(tasksServiceMock.findOne).toHaveBeenCalledWith(
+                workspaceId,
+                projectId,
+                taskId,
+                userId,
+            )
 
             expect(prismaMock.taskComment.findFirst).toHaveBeenCalledWith({
                 where: {
@@ -372,22 +361,8 @@ describe('TaskCommentsService', () => {
                 },
             })
 
-            expect(prismaMock.taskComment.update).toHaveBeenCalledWith({
+            expect(prismaMock.taskComment.delete).toHaveBeenCalledWith({
                 where: { id: commentId },
-                data: {
-                    content: input.content,
-                },
-                include: {
-                    user: {
-                        select: {
-                            id: true,
-                            username: true,
-                            firstName: true,
-                            lastName: true,
-                            avatar: { select: { id: true } },
-                        },
-                    },
-                },
             })
         })
 
@@ -395,57 +370,54 @@ describe('TaskCommentsService', () => {
             prismaMock.taskComment.findFirst.mockResolvedValue(null)
 
             await expect(
-                service.update(
+                service.remove(
                     workspaceId,
                     projectId,
                     taskId,
                     commentId,
                     userId,
-                    input,
                 ),
             ).rejects.toThrow('Comment not found')
 
-            expect(prismaMock.taskComment.update).not.toHaveBeenCalled()
+            expect(prismaMock.taskComment.delete).not.toHaveBeenCalled()
         })
 
-        it('throws ForbiddenException when the comment belongs to another user', async () => {
+        it('should throws ForbiddenException when the comment belongs to another user', async () => {
             prismaMock.taskComment.findFirst.mockResolvedValue({
                 ...comment,
                 userId: 'another-user',
             })
 
             await expect(
-                service.update(
+                service.remove(
                     workspaceId,
                     projectId,
                     taskId,
                     commentId,
                     userId,
-                    input,
                 ),
-            ).rejects.toThrow('You can only edit your own comments')
+            ).rejects.toThrow('You can only delete your own comments')
 
-            expect(prismaMock.taskComment.update).not.toHaveBeenCalled()
+            expect(prismaMock.taskComment.delete).not.toHaveBeenCalled()
         })
 
-        it('rejects when the user does not have access to the task', async () => {
+        it('should rejects when the user does not have access to the task', async () => {
             tasksServiceMock.findOne.mockRejectedValue(
                 new Error('Access denied'),
             )
 
             await expect(
-                service.update(
+                service.remove(
                     workspaceId,
                     projectId,
                     taskId,
                     commentId,
                     userId,
-                    input,
                 ),
             ).rejects.toThrow('Access denied')
 
             expect(prismaMock.taskComment.findFirst).not.toHaveBeenCalled()
-            expect(prismaMock.taskComment.update).not.toHaveBeenCalled()
+            expect(prismaMock.taskComment.delete).not.toHaveBeenCalled()
         })
     })
 })

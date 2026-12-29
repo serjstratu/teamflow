@@ -11,8 +11,8 @@ import {
 } from '@nestjs/common'
 import type { Request } from 'express'
 
-import type { AuthUser } from '../auth/auth.types.js'
-import { parseCreateTaskCommentDto, parseUpdateTaskCommentDto } from './dto/index.js'
+import type { AuthUser } from '../../auth/auth.types.js'
+import { parseCreateTaskCommentDto, parseUpdateTaskCommentDto } from '../dto/index.js'
 import { TaskCommentsService } from './task-comments.service.js'
 
 @Controller([

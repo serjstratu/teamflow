@@ -1,6 +1,6 @@
 import { BadRequestException } from '@nestjs/common'
-import { parseTaskDueDate } from './task-due-date.js'
-import { parseTaskLabelIds } from './task-label-ids.js'
+import { parseTaskDueDate } from '../utils/task-due-date.js'
+import { parseTaskLabelIds } from '../utils/task-label-ids.js'
 
 export interface CreateTaskDto {
     title: string

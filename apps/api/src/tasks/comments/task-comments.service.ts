@@ -1,9 +1,9 @@
 import {ForbiddenException, Injectable, NotFoundException} from '@nestjs/common'
 
-import { PrismaService } from '../prisma/prisma.service.js'
-import { avatarSelect } from '../users/avatar/avatar-image.js'
-import { TasksService } from './tasks.service.js'
-import { CreateTaskCommentDto, UpdateTaskCommentDto } from "./dto/index.js";
+import { PrismaService } from '../../prisma/prisma.service.js'
+import { avatarSelect } from '../../users/avatar/avatar-image.js'
+import { TasksService } from '../tasks.service.js'
+import { CreateTaskCommentDto, UpdateTaskCommentDto } from "../dto/index.js";
 
 @Injectable()
 export class TaskCommentsService {

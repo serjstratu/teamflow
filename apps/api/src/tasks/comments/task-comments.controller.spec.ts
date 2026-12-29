@@ -2,7 +2,7 @@ import { BadRequestException } from '@nestjs/common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Request } from 'express'
 
-import type { AuthUser } from '../auth/auth.types.js'
+import type { AuthUser } from '../../auth/auth.types.js'
 import { TaskCommentsController } from './task-comments.controller.js'
 import { TaskCommentsService } from './task-comments.service.js'
 
