@@ -79,6 +79,7 @@ model User {
   projectMemberships ProjectMember[]
   createdTasks       Task[]          @relation("TaskCreator")
   assignedTasks      TaskAssignee[]
+  comments TaskComment[]
 
   avatar UserAvatar?
 }
@@ -122,6 +123,39 @@ model Workspace {
   @@index([ownerId])
 }
 
+model WorkspaceLabel {
+  id          String        @id @default(uuid())
+  workspaceId String
+  name        String
+  color       String
+  category    LabelCategory
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tasks     TaskLabel[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([workspaceId, category, name])
+  @@index([workspaceId])
+}
+
+model WorkspaceMember {
+  id          String        @id @default(uuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole @default(MEMBER)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  status    MembershipStatus @default(ACTIVE)
+  workspace Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+}
+
 model Project {
   id          String  @id @default(uuid())
   workspaceId String
@@ -160,22 +194,6 @@ model ProjectMember {
   @@index([userId])
 }
 
-model WorkspaceMember {
-  id          String        @id @default(uuid())
-  workspaceId String
-  userId      String
-  role        WorkspaceRole @default(MEMBER)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-
-  status    MembershipStatus @default(ACTIVE)
-  workspace Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([workspaceId, userId])
-  @@index([userId])
-}
-
 model Task {
   id          String       @id @default(uuid())
   projectId   String
@@ -192,29 +210,14 @@ model Task {
   assignees TaskAssignee[]
   labels    TaskLabel[]
 
+  comments TaskComment[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([projectId, status])
   @@index([projectId, deletedAt])
   @@index([createdById])
-}
-
-model WorkspaceLabel {
-  id          String        @id @default(uuid())
-  workspaceId String
-  name        String
-  color       String
-  category    LabelCategory
-
-  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  tasks     TaskLabel[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([workspaceId, category, name])
-  @@index([workspaceId])
 }
 
 model TaskAssignee {
@@ -239,4 +242,20 @@ model TaskLabel {
 
   @@id([taskId, labelId])
   @@index([labelId])
+}
+
+model TaskComment {
+  id        String   @id @default(uuid())
+  taskId    String
+  userId    String
+  content   String   @db.Text
+
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([taskId, createdAt])
+  @@index([userId])
 }
