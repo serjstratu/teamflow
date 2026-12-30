@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getProjects } from '@/features/projects/services/projects.service.ts'
+import { getTaskComments } from '@/features/tasks/services/task-comments.service.ts'
 import {
   createTask,
   getAssignableMembers,
@@ -29,6 +30,9 @@ vi.mock('@/features/tasks/services/tasks.service.ts', () => ({
   deleteTask: vi.fn(),
   getTasks: vi.fn(),
   getAssignableMembers: vi.fn(),
+}))
+vi.mock('@/features/tasks/services/task-comments.service.ts', () => ({
+  getTaskComments: vi.fn(),
 }))
 vi.mock('sonner', () => ({ toast: { success: vi.fn() } }))
 
@@ -84,6 +88,7 @@ describe('TasksPage assignments', () => {
       ],
     })
     vi.mocked(getTasks).mockResolvedValue([task])
+    vi.mocked(getTaskComments).mockResolvedValue([])
     vi.mocked(getAssignableMembers).mockResolvedValue({ assignees: people })
     vi.mocked(getWorkspaceLabels).mockResolvedValue([bug, feature, frontend])
     vi.mocked(createTask).mockResolvedValue(task)
@@ -150,6 +155,8 @@ describe('TasksPage assignments', () => {
     const details = within(await screen.findByRole('dialog', { name: 'Prepare release' }))
     expect(details.getByText('Dec 31, 2026')).toBeInTheDocument()
     expect(details.getByText('Bug')).toBeInTheDocument()
+    expect(await details.findByText('No comments yet.')).toBeInTheDocument()
+    expect(getTaskComments).toHaveBeenCalledWith('workspace-1', 'project-1', 'task-1')
     await user.click(details.getByRole('button', { name: 'Edit task' }))
     const edit = within(await screen.findByRole('dialog', { name: 'Edit task' }))
     await user.click(await edit.findByRole('checkbox', { name: 'Feature' }))

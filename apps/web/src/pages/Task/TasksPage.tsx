@@ -228,11 +228,13 @@ export function TasksPage() {
         />
       )}
       {dialog?.task && !dialog.editing && (
-        <TaskDetails
-          task={dialog.task}
-          onClose={() => setDialog(null)}
-          onEdit={() => setDialog({ ...dialog, editing: true })}
-        />
+          <TaskDetails
+              task={dialog.task}
+              workspaceId={workspaceId}
+              projectId={activeProjectId}
+              onClose={() => setDialog(null)}
+              onEdit={() => setDialog({ ...dialog, editing: true })}
+          />
       )}
 
       {dialog?.editing && (

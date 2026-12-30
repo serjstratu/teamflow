@@ -1,0 +1,164 @@
+.comments {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comments h3 {
+    margin: 0;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comment {
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.commentHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.commentHeader strong {
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.commentHeader time {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.content {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.error {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: 13px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form textarea {
+    width: 100%;
+    resize: vertical;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 8px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.form textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+.form textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 13%, transparent);
+}
+
+.formActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.formActions span {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.editActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Compact version of the shared task buttons. */
+.comments .smallButton {
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+}
+
+.comments .smallButton:disabled {
+    cursor: not-allowed;
+}
+
+.commentActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.commentActions span {
+    color: var(--color-text-secondary);
+}
+
+.commentActions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    color: var(--color-text-secondary);
+    background: none;
+}
+
+.commentActions button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.commentActions button:hover {
+    color: var(--color-text);
+}
+
+.commentActions button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.comment .error {
+    margin-top: 8px;
+}
+
+.commentActions .dangerAction,
+.commentActions .dangerAction:hover {
+    color: var(--color-danger);
+}

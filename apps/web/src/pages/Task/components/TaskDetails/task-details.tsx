@@ -2,7 +2,7 @@ import type { Task } from '@/features/tasks/types/task.types.ts'
 
 import { Pencil } from 'lucide-react'
 
-import { TaskAssignees, TaskLabels } from '@/pages/Task/components'
+import {TaskAssignees, TaskComments, TaskLabels} from '@/pages/Task/components'
 import { Dialog } from '@/shared/components'
 
 import { columns, priorities } from '../../constants/task.constants.ts'
@@ -12,11 +12,13 @@ import styles from './task-details.module.css'
 
 interface TaskDetailsProps {
   task: Task
+  workspaceId: string
+  projectId: string
   onClose: () => void
   onEdit: () => void
 }
 
-export function TaskDetails({ task, onClose, onEdit }: TaskDetailsProps) {
+export function TaskDetails({ task, workspaceId, projectId, onClose, onEdit }: TaskDetailsProps) {
   const statusLabel = columns.find((column) => column.status === task.status)?.label
 
   const priorityLabel = priorities.find((priority) => priority.value === task.priority)?.label
@@ -71,6 +73,14 @@ export function TaskDetails({ task, onClose, onEdit }: TaskDetailsProps) {
             <p className={styles.detailDescription}>No assignees.</p>
           )}
         </section>
+
+        <>
+          <TaskComments
+              workspaceId={workspaceId}
+              projectId={projectId}
+              taskId={task.id}
+          />
+        </>
 
         <div className={shared.formActions}>
           <button className={shared.primaryButton} type="button" onClick={onEdit}>
